@@ -1,0 +1,75 @@
+{
+  "_description": "Dummy metadata GeoTIFF Sentinel-2 untuk Jakarta — sebagai contoh struktur output RasterReader.read_metadata()",
+  "available": true,
+  "file_path": "/storage/uploads/rasters/jakarta_sentinel2_2024_01_15.tif",
+  "file_size_bytes": 134217728,
+  "driver": "GTiff",
+  "crs": "EPSG:4326",
+  "crs_epsg": 4326,
+  "width": 2048,
+  "height": 2048,
+  "n_bands": 4,
+  "dtype": "float32",
+  "nodata": -9999.0,
+  "resolution_x": 0.0001,
+  "resolution_y": 0.0001,
+  "bounding_box": {
+    "min_x": 106.7,
+    "min_y": -6.3,
+    "max_x": 106.9,
+    "max_y": -6.1,
+    "_explanation": "Jakarta area (DKI Jakarta + sekitarnya). Perhatikan bahwa min_y < max_y untuk lat (Jakarta di selatan equator)."
+  },
+  "transform": [0.0001, 0, 106.7, 0, -0.0001, -6.1],
+  "tags": {
+    "AREA_OR_POINT": "Area",
+    "TIFFTAG_SOFTWARE": "Google Earth Engine",
+    "TIFFTAG_DATETIME": "2024:01:15 03:24:18"
+  },
+  "bands": [
+    {
+      "band_id": 1,
+      "band_name": "blue",
+      "min_value": 0.05,
+      "max_value": 0.45,
+      "mean_value": 0.15,
+      "std_value": 0.07,
+      "n_valid_pixels": 4108544,
+      "n_nodata_pixels": 86560,
+      "nodata_percentage": 2.06
+    },
+    {
+      "band_id": 2,
+      "band_name": "green",
+      "min_value": 0.08,
+      "max_value": 0.52,
+      "mean_value": 0.18,
+      "std_value": 0.09,
+      "n_valid_pixels": 4108544,
+      "n_nodata_pixels": 86560,
+      "nodata_percentage": 2.06
+    },
+    {
+      "band_id": 3,
+      "band_name": "red",
+      "min_value": 0.06,
+      "max_value": 0.58,
+      "mean_value": 0.16,
+      "std_value": 0.10,
+      "n_valid_pixels": 4108544,
+      "n_nodata_pixels": 86560,
+      "nodata_percentage": 2.06
+    },
+    {
+      "band_id": 4,
+      "band_name": "nir",
+      "min_value": 0.10,
+      "max_value": 0.60,
+      "mean_value": 0.30,
+      "std_value": 0.12,
+      "n_valid_pixels": 4108544,
+      "n_nodata_pixels": 86560,
+      "nodata_percentage": 2.06
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+review_id,product,category,rating,review_text,sentiment
+REV-00001,laptop pro,Audio,4,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00002,smartwatch,Electronics,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00003,laptop pro,Electronics,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00004,laptop pro,Electronics,4,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00005,smartwatch,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00006,headphone gaming,Electronics,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00007,monitor 4K,Mobile,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00008,camera digital,Computing,4,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00009,camera digital,Audio,5,"Sangat puas dengan camera digital. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00010,headphone gaming,Computing,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00011,tablet mini,Audio,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00012,smartwatch,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00013,smartwatch,Electronics,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00014,laptop pro,Computing,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00015,camera digital,Audio,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00016,tablet mini,Electronics,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00017,wireless earbuds,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00018,headphone gaming,Mobile,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00019,camera digital,Electronics,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00020,smartphone X,Computing,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00021,laptop pro,Audio,4,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00022,headphone gaming,Computing,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00023,tablet mini,Audio,4,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00024,monitor 4K,Computing,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00025,smartwatch,Mobile,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00026,headphone gaming,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00027,wireless earbuds,Computing,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00028,laptop pro,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00029,tablet mini,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00030,laptop pro,Audio,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00031,camera digital,Computing,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00032,headphone gaming,Audio,4,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00033,wireless earbuds,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00034,tablet mini,Mobile,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00035,camera digital,Electronics,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00036,camera digital,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00037,tablet mini,Mobile,4,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00038,laptop pro,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00039,wireless earbuds,Computing,4,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00040,wireless earbuds,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00041,smartwatch,Computing,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00042,camera digital,Computing,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00043,smartwatch,Audio,4,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00044,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00045,smartphone X,Electronics,4,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00046,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00047,headphone gaming,Mobile,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00048,headphone gaming,Computing,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00049,smartwatch,Computing,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00050,monitor 4K,Electronics,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00051,laptop pro,Audio,4,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00052,smartwatch,Computing,4,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00053,monitor 4K,Computing,4,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00054,laptop pro,Electronics,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00055,smartphone X,Mobile,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00056,monitor 4K,Mobile,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00057,smartphone X,Electronics,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00058,tablet mini,Computing,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00059,monitor 4K,Computing,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00060,smartwatch,Electronics,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00061,smartphone X,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00062,headphone gaming,Mobile,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00063,laptop pro,Electronics,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00064,laptop pro,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00065,laptop pro,Mobile,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00066,smartphone X,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00067,camera digital,Mobile,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00068,camera digital,Computing,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00069,tablet mini,Electronics,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00070,headphone gaming,Electronics,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00071,smartwatch,Mobile,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00072,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00073,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00074,smartphone X,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00075,laptop pro,Mobile,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00076,laptop pro,Mobile,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00077,tablet mini,Audio,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00078,tablet mini,Audio,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00079,laptop pro,Audio,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00080,smartphone X,Mobile,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00081,tablet mini,Computing,4,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00082,monitor 4K,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00083,wireless earbuds,Audio,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00084,wireless earbuds,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00085,camera digital,Electronics,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00086,smartwatch,Electronics,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00087,monitor 4K,Mobile,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00088,wireless earbuds,Mobile,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00089,smartphone X,Audio,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00090,smartwatch,Electronics,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00091,smartphone X,Mobile,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00092,headphone gaming,Mobile,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00093,smartphone X,Computing,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00094,tablet mini,Audio,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00095,monitor 4K,Audio,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00096,laptop pro,Audio,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00097,tablet mini,Computing,4,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00098,camera digital,Electronics,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00099,smartwatch,Computing,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00100,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00101,camera digital,Electronics,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00102,tablet mini,Computing,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00103,monitor 4K,Mobile,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00104,monitor 4K,Computing,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00105,wireless earbuds,Audio,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00106,smartphone X,Mobile,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00107,camera digital,Computing,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00108,smartwatch,Mobile,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00109,laptop pro,Audio,4,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00110,smartwatch,Mobile,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00111,wireless earbuds,Mobile,4,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00112,laptop pro,Mobile,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00113,monitor 4K,Mobile,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00114,smartphone X,Electronics,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00115,smartwatch,Computing,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00116,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00117,wireless earbuds,Audio,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00118,monitor 4K,Computing,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00119,headphone gaming,Mobile,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00120,tablet mini,Computing,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00121,smartwatch,Electronics,4,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00122,tablet mini,Audio,4,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00123,laptop pro,Mobile,4,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00124,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00125,monitor 4K,Computing,4,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00126,smartphone X,Computing,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00127,smartphone X,Computing,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00128,smartphone X,Audio,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00129,monitor 4K,Mobile,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00130,smartwatch,Computing,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00131,monitor 4K,Computing,5,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00132,wireless earbuds,Mobile,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00133,smartphone X,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00134,monitor 4K,Computing,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00135,smartphone X,Audio,4,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00136,headphone gaming,Computing,4,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00137,monitor 4K,Electronics,4,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00138,smartphone X,Electronics,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00139,smartwatch,Electronics,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00140,smartwatch,Electronics,4,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00141,wireless earbuds,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00142,laptop pro,Mobile,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00143,tablet mini,Mobile,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00144,laptop pro,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00145,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00146,monitor 4K,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00147,smartwatch,Audio,4,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00148,laptop pro,Electronics,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00149,monitor 4K,Electronics,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00150,camera digital,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00151,laptop pro,Audio,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00152,headphone gaming,Computing,5,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00153,tablet mini,Computing,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00154,monitor 4K,Audio,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00155,smartwatch,Electronics,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00156,headphone gaming,Computing,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00157,monitor 4K,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00158,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00159,camera digital,Audio,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00160,smartphone X,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00161,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00162,smartwatch,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00163,smartphone X,Mobile,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00164,smartwatch,Audio,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00165,camera digital,Audio,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00166,headphone gaming,Audio,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00167,laptop pro,Audio,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00168,wireless earbuds,Computing,4,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00169,tablet mini,Mobile,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00170,smartwatch,Audio,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00171,wireless earbuds,Electronics,4,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00172,tablet mini,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00173,headphone gaming,Electronics,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00174,tablet mini,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00175,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00176,laptop pro,Computing,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00177,laptop pro,Electronics,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00178,wireless earbuds,Audio,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00179,smartwatch,Computing,4,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00180,smartwatch,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00181,headphone gaming,Computing,4,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00182,smartphone X,Electronics,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00183,smartwatch,Electronics,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00184,smartwatch,Electronics,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00185,smartphone X,Computing,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00186,smartphone X,Audio,4,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00187,headphone gaming,Mobile,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00188,smartwatch,Mobile,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00189,wireless earbuds,Mobile,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00190,smartphone X,Audio,4,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00191,tablet mini,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00192,tablet mini,Audio,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00193,headphone gaming,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00194,camera digital,Electronics,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00195,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00196,tablet mini,Mobile,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00197,headphone gaming,Mobile,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00198,monitor 4K,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00199,headphone gaming,Audio,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00200,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00201,headphone gaming,Computing,4,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00202,smartphone X,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00203,camera digital,Computing,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00204,smartphone X,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00205,smartphone X,Audio,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00206,headphone gaming,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00207,tablet mini,Audio,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00208,headphone gaming,Mobile,4,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00209,wireless earbuds,Electronics,4,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00210,monitor 4K,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00211,laptop pro,Mobile,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00212,tablet mini,Audio,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00213,headphone gaming,Mobile,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00214,wireless earbuds,Mobile,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00215,tablet mini,Computing,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00216,tablet mini,Audio,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00217,tablet mini,Computing,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00218,headphone gaming,Audio,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00219,monitor 4K,Audio,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00220,smartwatch,Mobile,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00221,smartphone X,Computing,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00222,monitor 4K,Mobile,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00223,smartphone X,Audio,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00224,headphone gaming,Computing,4,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00225,wireless earbuds,Mobile,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00226,headphone gaming,Audio,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00227,monitor 4K,Audio,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00228,monitor 4K,Computing,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00229,smartphone X,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00230,tablet mini,Electronics,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00231,laptop pro,Electronics,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00232,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00233,camera digital,Audio,5,"Sangat puas dengan camera digital. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00234,camera digital,Mobile,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00235,monitor 4K,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00236,wireless earbuds,Computing,4,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00237,smartwatch,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00238,headphone gaming,Computing,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00239,smartphone X,Computing,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00240,wireless earbuds,Audio,4,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00241,tablet mini,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00242,tablet mini,Audio,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00243,monitor 4K,Electronics,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00244,monitor 4K,Audio,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00245,tablet mini,Computing,4,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00246,smartphone X,Electronics,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00247,headphone gaming,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00248,camera digital,Mobile,4,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00249,tablet mini,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00250,laptop pro,Electronics,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00251,headphone gaming,Audio,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00252,wireless earbuds,Audio,4,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00253,monitor 4K,Mobile,4,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00254,camera digital,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00255,tablet mini,Computing,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00256,camera digital,Computing,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00257,wireless earbuds,Mobile,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00258,monitor 4K,Audio,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00259,monitor 4K,Electronics,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00260,camera digital,Audio,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00261,monitor 4K,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00262,smartwatch,Audio,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00263,smartwatch,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00264,tablet mini,Electronics,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00265,smartphone X,Audio,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00266,laptop pro,Mobile,4,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00267,headphone gaming,Computing,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00268,wireless earbuds,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00269,monitor 4K,Audio,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00270,camera digital,Computing,4,"Sangat puas dengan camera digital. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00271,camera digital,Audio,4,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00272,camera digital,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00273,laptop pro,Computing,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00274,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00275,camera digital,Mobile,4,"Sangat puas dengan camera digital. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00276,smartwatch,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00277,smartwatch,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00278,wireless earbuds,Electronics,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00279,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00280,laptop pro,Electronics,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00281,smartphone X,Mobile,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00282,camera digital,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00283,wireless earbuds,Electronics,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00284,laptop pro,Audio,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00285,laptop pro,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00286,smartphone X,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00287,smartphone X,Computing,4,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00288,monitor 4K,Computing,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00289,headphone gaming,Electronics,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00290,wireless earbuds,Audio,4,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00291,camera digital,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00292,monitor 4K,Electronics,4,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00293,smartwatch,Mobile,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00294,camera digital,Computing,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00295,laptop pro,Audio,4,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00296,tablet mini,Mobile,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00297,headphone gaming,Electronics,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00298,monitor 4K,Audio,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00299,smartphone X,Audio,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00300,laptop pro,Computing,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00301,smartphone X,Audio,5,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00302,laptop pro,Mobile,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00303,headphone gaming,Electronics,4,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00304,camera digital,Audio,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00305,smartwatch,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00306,tablet mini,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00307,tablet mini,Audio,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00308,wireless earbuds,Computing,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00309,wireless earbuds,Electronics,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00310,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00311,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00312,laptop pro,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00313,smartphone X,Audio,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00314,monitor 4K,Computing,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00315,tablet mini,Electronics,4,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00316,monitor 4K,Computing,4,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00317,tablet mini,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00318,smartphone X,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00319,wireless earbuds,Audio,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00320,laptop pro,Computing,4,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00321,wireless earbuds,Mobile,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00322,camera digital,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00323,smartphone X,Electronics,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00324,monitor 4K,Computing,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00325,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00326,headphone gaming,Audio,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00327,monitor 4K,Mobile,5,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00328,monitor 4K,Computing,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00329,camera digital,Mobile,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00330,laptop pro,Mobile,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00331,camera digital,Mobile,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00332,laptop pro,Mobile,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00333,wireless earbuds,Electronics,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00334,headphone gaming,Computing,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00335,camera digital,Audio,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00336,headphone gaming,Computing,4,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00337,tablet mini,Electronics,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00338,laptop pro,Computing,4,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00339,smartphone X,Audio,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00340,laptop pro,Computing,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00341,smartphone X,Mobile,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00342,headphone gaming,Electronics,5,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00343,laptop pro,Audio,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00344,laptop pro,Mobile,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00345,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00346,wireless earbuds,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00347,monitor 4K,Electronics,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00348,camera digital,Electronics,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00349,monitor 4K,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00350,laptop pro,Mobile,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00351,tablet mini,Computing,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00352,laptop pro,Computing,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00353,camera digital,Electronics,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00354,monitor 4K,Electronics,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00355,tablet mini,Mobile,4,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00356,headphone gaming,Mobile,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00357,laptop pro,Electronics,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00358,smartphone X,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00359,monitor 4K,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00360,wireless earbuds,Electronics,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00361,camera digital,Mobile,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00362,tablet mini,Computing,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00363,smartwatch,Computing,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00364,camera digital,Computing,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00365,tablet mini,Computing,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00366,smartwatch,Mobile,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00367,smartphone X,Audio,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00368,laptop pro,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00369,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00370,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00371,headphone gaming,Electronics,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00372,smartphone X,Audio,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00373,monitor 4K,Audio,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00374,smartphone X,Electronics,4,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00375,camera digital,Mobile,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00376,tablet mini,Computing,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00377,wireless earbuds,Computing,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00378,smartphone X,Electronics,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00379,smartwatch,Computing,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00380,tablet mini,Electronics,4,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00381,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00382,laptop pro,Computing,5,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00383,smartphone X,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00384,wireless earbuds,Electronics,4,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00385,camera digital,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00386,laptop pro,Audio,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00387,smartphone X,Computing,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00388,monitor 4K,Audio,5,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00389,smartphone X,Electronics,5,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00390,smartwatch,Electronics,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00391,camera digital,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00392,camera digital,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00393,headphone gaming,Computing,5,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00394,wireless earbuds,Electronics,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00395,headphone gaming,Mobile,4,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00396,smartwatch,Audio,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00397,monitor 4K,Computing,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00398,smartphone X,Mobile,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00399,camera digital,Electronics,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00400,camera digital,Audio,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00401,monitor 4K,Computing,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00402,wireless earbuds,Computing,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00403,tablet mini,Computing,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00404,monitor 4K,Mobile,5,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00405,tablet mini,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00406,tablet mini,Computing,4,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00407,headphone gaming,Electronics,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00408,camera digital,Computing,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00409,smartphone X,Computing,4,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00410,wireless earbuds,Mobile,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00411,headphone gaming,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00412,camera digital,Electronics,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00413,wireless earbuds,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00414,headphone gaming,Mobile,5,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00415,camera digital,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00416,laptop pro,Mobile,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00417,monitor 4K,Electronics,5,monitor 4K works great! Quality is excellent and delivery was very fast.,positive
+REV-00418,tablet mini,Mobile,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00419,tablet mini,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00420,laptop pro,Electronics,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00421,wireless earbuds,Computing,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00422,camera digital,Electronics,5,"Sangat puas dengan camera digital. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00423,tablet mini,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00424,wireless earbuds,Mobile,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00425,smartwatch,Mobile,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00426,smartphone X,Audio,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00427,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00428,tablet mini,Computing,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00429,monitor 4K,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00430,camera digital,Computing,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00431,camera digital,Mobile,4,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00432,monitor 4K,Electronics,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00433,wireless earbuds,Mobile,4,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00434,smartwatch,Audio,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00435,tablet mini,Audio,4,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00436,tablet mini,Electronics,5,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00437,wireless earbuds,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00438,camera digital,Electronics,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00439,laptop pro,Audio,4,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00440,smartwatch,Computing,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00441,smartphone X,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00442,tablet mini,Computing,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00443,headphone gaming,Electronics,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00444,headphone gaming,Computing,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00445,camera digital,Audio,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00446,camera digital,Audio,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00447,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00448,smartwatch,Audio,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00449,smartwatch,Electronics,4,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00450,monitor 4K,Computing,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00451,wireless earbuds,Audio,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00452,wireless earbuds,Computing,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00453,tablet mini,Electronics,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00454,headphone gaming,Mobile,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00455,camera digital,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00456,headphone gaming,Electronics,4,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00457,monitor 4K,Audio,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00458,camera digital,Audio,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00459,monitor 4K,Mobile,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00460,tablet mini,Computing,4,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00461,tablet mini,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00462,laptop pro,Audio,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00463,camera digital,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00464,monitor 4K,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00465,wireless earbuds,Computing,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00466,headphone gaming,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00467,camera digital,Audio,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00468,camera digital,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00469,tablet mini,Electronics,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00470,camera digital,Computing,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00471,tablet mini,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00472,headphone gaming,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00473,smartphone X,Mobile,5,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00474,monitor 4K,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00475,laptop pro,Computing,4,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00476,monitor 4K,Mobile,4,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00477,headphone gaming,Electronics,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00478,wireless earbuds,Audio,5,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00479,headphone gaming,Audio,5,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00480,headphone gaming,Audio,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00481,camera digital,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00482,headphone gaming,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00483,tablet mini,Audio,4,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00484,smartwatch,Computing,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00485,headphone gaming,Audio,5,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00486,laptop pro,Computing,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00487,camera digital,Mobile,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00488,smartphone X,Electronics,4,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00489,headphone gaming,Computing,5,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00490,smartwatch,Audio,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00491,tablet mini,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00492,smartphone X,Mobile,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00493,smartwatch,Computing,4,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00494,headphone gaming,Mobile,4,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00495,wireless earbuds,Computing,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00496,smartwatch,Audio,5,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00497,tablet mini,Electronics,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00498,smartwatch,Electronics,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00499,monitor 4K,Mobile,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00500,monitor 4K,Mobile,5,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00501,tablet mini,Electronics,5,"tablet mini sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00502,laptop pro,Audio,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00503,headphone gaming,Computing,5,Saya suka headphone gaming ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00504,headphone gaming,Electronics,4,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00505,wireless earbuds,Audio,5,Saya suka wireless earbuds ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00506,wireless earbuds,Audio,4,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00507,smartwatch,Computing,4,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00508,camera digital,Electronics,4,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00509,wireless earbuds,Mobile,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00510,tablet mini,Computing,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00511,camera digital,Electronics,4,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00512,camera digital,Electronics,5,Saya suka camera digital ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00513,laptop pro,Mobile,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00514,tablet mini,Audio,5,tablet mini works great! Quality is excellent and delivery was very fast.,positive
+REV-00515,smartwatch,Mobile,4,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00516,wireless earbuds,Audio,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00517,headphone gaming,Mobile,5,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00518,laptop pro,Audio,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00519,laptop pro,Mobile,4,"Sangat puas dengan laptop pro. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00520,wireless earbuds,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00521,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00522,headphone gaming,Computing,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00523,monitor 4K,Electronics,5,Mantap! monitor 4K ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00524,headphone gaming,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00525,smartphone X,Electronics,5,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00526,smartwatch,Electronics,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00527,camera digital,Electronics,5,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00528,headphone gaming,Computing,4,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00529,wireless earbuds,Computing,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00530,monitor 4K,Computing,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00531,laptop pro,Mobile,5,laptop pro works great! Quality is excellent and delivery was very fast.,positive
+REV-00532,camera digital,Computing,4,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00533,wireless earbuds,Mobile,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00534,smartphone X,Computing,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00535,monitor 4K,Mobile,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00536,headphone gaming,Audio,5,Mantap! headphone gaming ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00537,laptop pro,Computing,4,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00538,smartphone X,Electronics,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00539,smartphone X,Electronics,5,"Sangat puas dengan smartphone X. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00540,smartphone X,Mobile,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00541,smartwatch,Electronics,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00542,tablet mini,Audio,4,Mantap! tablet mini ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00543,camera digital,Mobile,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00544,smartwatch,Audio,5,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00545,wireless earbuds,Computing,5,"Sangat puas dengan wireless earbuds. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00546,headphone gaming,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00547,monitor 4K,Audio,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00548,monitor 4K,Audio,5,"monitor 4K sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00549,wireless earbuds,Computing,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00550,smartwatch,Mobile,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00551,smartphone X,Computing,5,smartphone X works great! Quality is excellent and delivery was very fast.,positive
+REV-00552,wireless earbuds,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00553,camera digital,Computing,5,Mantap! camera digital ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00554,laptop pro,Mobile,5,Saya suka laptop pro ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00555,tablet mini,Electronics,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00556,smartwatch,Mobile,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00557,smartwatch,Audio,5,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00558,smartphone X,Mobile,4,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00559,laptop pro,Computing,5,"laptop pro sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00560,smartwatch,Mobile,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00561,camera digital,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00562,camera digital,Audio,4,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00563,headphone gaming,Computing,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00564,smartwatch,Computing,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00565,smartwatch,Electronics,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00566,monitor 4K,Mobile,4,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00567,smartwatch,Mobile,5,Saya suka smartwatch ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00568,camera digital,Computing,4,camera digital works great! Quality is excellent and delivery was very fast.,positive
+REV-00569,headphone gaming,Audio,5,"headphone gaming sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00570,wireless earbuds,Computing,5,Mantap! wireless earbuds ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00571,smartphone X,Electronics,5,Mantap! smartphone X ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00572,smartphone X,Computing,5,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00573,smartwatch,Mobile,4,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00574,smartwatch,Audio,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00575,headphone gaming,Electronics,5,"Sangat puas dengan headphone gaming. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00576,monitor 4K,Audio,4,"Sangat puas dengan monitor 4K. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00577,tablet mini,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00578,laptop pro,Mobile,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00579,smartwatch,Audio,5,Mantap! smartwatch ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00580,tablet mini,Electronics,5,Saya suka tablet mini ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00581,monitor 4K,Mobile,5,Saya suka monitor 4K ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00582,smartwatch,Electronics,4,"smartwatch sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00583,smartphone X,Computing,4,"smartphone X sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00584,headphone gaming,Electronics,4,headphone gaming works great! Quality is excellent and delivery was very fast.,positive
+REV-00585,wireless earbuds,Computing,4,"wireless earbuds sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00586,camera digital,Electronics,5,"camera digital sesuai ekspektasi. Bahan berkualitas, pengiriman cepat, kurirnya ramah.",positive
+REV-00587,smartphone X,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00588,smartphone X,Audio,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00589,smartphone X,Audio,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00590,smartwatch,Computing,5,"Sangat puas dengan smartwatch. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00591,tablet mini,Mobile,4,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00592,monitor 4K,Audio,5,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00593,wireless earbuds,Electronics,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00594,camera digital,Computing,4,Amazing product. The quality and value for money are outstanding. Highly recommend.,positive
+REV-00595,laptop pro,Computing,5,Mantap! laptop pro ini benar-benar memuaskan. Pelayanan ramah dan barangnya bagus banget.,positive
+REV-00596,smartphone X,Computing,5,Saya suka smartphone X ini. Desainnya keren dan harga sangat reasonable.,positive
+REV-00597,smartwatch,Computing,5,smartwatch works great! Quality is excellent and delivery was very fast.,positive
+REV-00598,wireless earbuds,Computing,5,wireless earbuds works great! Quality is excellent and delivery was very fast.,positive
+REV-00599,tablet mini,Electronics,5,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00600,tablet mini,Mobile,4,"Sangat puas dengan tablet mini. Kualitasnya bagus, pengiriman cepat, harga terjangkau. Recommended!",positive
+REV-00601,monitor 4K,Electronics,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00602,smartphone X,Computing,2,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00603,tablet mini,Electronics,1,tablet mini ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00604,monitor 4K,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00605,smartphone X,Electronics,1,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00606,camera digital,Electronics,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00607,monitor 4K,Electronics,1,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00608,smartwatch,Mobile,1,"Tidak sebanding dengan harga. smartwatch kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00609,monitor 4K,Audio,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00610,tablet mini,Electronics,1,tablet mini ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00611,monitor 4K,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00612,laptop pro,Mobile,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00613,headphone gaming,Mobile,1,"Tidak sebanding dengan harga. headphone gaming kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00614,laptop pro,Electronics,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00615,camera digital,Computing,2,"Terrible camera digital. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00616,headphone gaming,Mobile,1,headphone gaming ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00617,camera digital,Mobile,1,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00618,camera digital,Computing,1,"Terrible camera digital. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00619,tablet mini,Computing,2,tablet mini ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00620,smartwatch,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00621,camera digital,Mobile,1,"Terrible camera digital. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00622,wireless earbuds,Electronics,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00623,headphone gaming,Mobile,2,"Tidak sebanding dengan harga. headphone gaming kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00624,tablet mini,Electronics,2,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00625,headphone gaming,Audio,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00626,tablet mini,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00627,laptop pro,Computing,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00628,monitor 4K,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00629,smartphone X,Audio,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00630,laptop pro,Mobile,1,"Tidak sebanding dengan harga. laptop pro kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00631,camera digital,Electronics,1,"Tidak sebanding dengan harga. camera digital kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00632,monitor 4K,Audio,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00633,laptop pro,Audio,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00634,smartwatch,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00635,wireless earbuds,Electronics,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00636,laptop pro,Electronics,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00637,wireless earbuds,Audio,1,Sangat kecewa dengan wireless earbuds. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00638,smartwatch,Audio,1,"Terrible smartwatch. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00639,laptop pro,Computing,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00640,laptop pro,Electronics,1,laptop pro ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00641,camera digital,Mobile,1,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00642,smartwatch,Mobile,1,"Tidak sebanding dengan harga. smartwatch kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00643,monitor 4K,Mobile,2,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00644,wireless earbuds,Computing,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00645,smartphone X,Mobile,2,"Terrible smartphone X. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00646,monitor 4K,Mobile,1,"Terrible monitor 4K. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00647,tablet mini,Electronics,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00648,laptop pro,Mobile,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00649,camera digital,Electronics,1,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00650,headphone gaming,Audio,1,headphone gaming ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00651,monitor 4K,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00652,camera digital,Mobile,2,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00653,tablet mini,Electronics,2,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00654,wireless earbuds,Mobile,1,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00655,laptop pro,Mobile,1,laptop pro ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00656,monitor 4K,Mobile,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00657,monitor 4K,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00658,wireless earbuds,Computing,1,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00659,wireless earbuds,Computing,1,wireless earbuds ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00660,smartphone X,Electronics,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00661,wireless earbuds,Computing,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00662,headphone gaming,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00663,headphone gaming,Electronics,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00664,smartphone X,Mobile,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00665,smartphone X,Audio,1,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00666,headphone gaming,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00667,laptop pro,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00668,camera digital,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00669,headphone gaming,Computing,1,"Tidak sebanding dengan harga. headphone gaming kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00670,smartwatch,Electronics,1,Sangat kecewa dengan smartwatch. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00671,tablet mini,Electronics,1,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00672,laptop pro,Mobile,2,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00673,camera digital,Computing,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00674,wireless earbuds,Mobile,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00675,camera digital,Mobile,1,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00676,tablet mini,Audio,1,tablet mini ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00677,laptop pro,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00678,tablet mini,Mobile,2,Sangat kecewa dengan tablet mini. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00679,wireless earbuds,Audio,1,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00680,monitor 4K,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00681,monitor 4K,Electronics,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00682,laptop pro,Audio,1,"Tidak sebanding dengan harga. laptop pro kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00683,camera digital,Computing,1,"Tidak sebanding dengan harga. camera digital kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00684,smartphone X,Electronics,2,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00685,headphone gaming,Audio,1,"Tidak sebanding dengan harga. headphone gaming kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00686,monitor 4K,Computing,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00687,headphone gaming,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00688,wireless earbuds,Computing,1,wireless earbuds ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00689,smartphone X,Computing,1,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00690,laptop pro,Mobile,2,Sangat kecewa dengan laptop pro. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00691,headphone gaming,Computing,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00692,wireless earbuds,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00693,tablet mini,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00694,laptop pro,Mobile,1,laptop pro ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00695,monitor 4K,Mobile,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00696,laptop pro,Electronics,2,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00697,headphone gaming,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00698,headphone gaming,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00699,monitor 4K,Computing,2,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00700,smartwatch,Electronics,1,Sangat kecewa dengan smartwatch. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00701,camera digital,Audio,1,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00702,monitor 4K,Mobile,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00703,wireless earbuds,Electronics,1,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00704,wireless earbuds,Mobile,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00705,wireless earbuds,Computing,2,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00706,laptop pro,Mobile,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00707,monitor 4K,Computing,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00708,wireless earbuds,Electronics,1,wireless earbuds ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00709,tablet mini,Electronics,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00710,tablet mini,Mobile,1,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00711,monitor 4K,Electronics,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00712,headphone gaming,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00713,laptop pro,Electronics,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00714,camera digital,Computing,1,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00715,wireless earbuds,Electronics,2,wireless earbuds ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00716,laptop pro,Mobile,1,Sangat kecewa dengan laptop pro. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00717,smartphone X,Computing,2,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00718,tablet mini,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00719,monitor 4K,Mobile,1,"Terrible monitor 4K. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00720,laptop pro,Mobile,1,laptop pro ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00721,camera digital,Electronics,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00722,monitor 4K,Mobile,2,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00723,smartwatch,Computing,1,Sangat kecewa dengan smartwatch. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00724,headphone gaming,Electronics,1,Sangat kecewa dengan headphone gaming. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00725,wireless earbuds,Mobile,1,wireless earbuds ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00726,smartphone X,Audio,1,"Tidak sebanding dengan harga. smartphone X kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00727,tablet mini,Mobile,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00728,tablet mini,Electronics,2,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00729,camera digital,Audio,2,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00730,laptop pro,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00731,headphone gaming,Electronics,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00732,wireless earbuds,Audio,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00733,laptop pro,Electronics,1,Sangat kecewa dengan laptop pro. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00734,smartphone X,Computing,1,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00735,monitor 4K,Mobile,2,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00736,monitor 4K,Mobile,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00737,camera digital,Electronics,1,"Terrible camera digital. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00738,camera digital,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00739,smartwatch,Electronics,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00740,laptop pro,Audio,2,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00741,camera digital,Computing,1,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00742,camera digital,Audio,1,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00743,smartwatch,Computing,1,"Tidak sebanding dengan harga. smartwatch kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00744,smartwatch,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00745,smartwatch,Electronics,1,Sangat kecewa dengan smartwatch. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00746,smartphone X,Computing,2,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00747,tablet mini,Mobile,1,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00748,headphone gaming,Mobile,2,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00749,tablet mini,Mobile,1,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00750,monitor 4K,Audio,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00751,laptop pro,Mobile,1,"Terrible laptop pro. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00752,monitor 4K,Electronics,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00753,wireless earbuds,Audio,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00754,monitor 4K,Audio,2,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00755,headphone gaming,Electronics,1,headphone gaming ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00756,wireless earbuds,Electronics,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00757,laptop pro,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00758,monitor 4K,Audio,1,monitor 4K ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00759,headphone gaming,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00760,laptop pro,Audio,1,Sangat kecewa dengan laptop pro. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00761,smartphone X,Audio,1,"Tidak sebanding dengan harga. smartphone X kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00762,laptop pro,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00763,smartphone X,Audio,2,"Terrible smartphone X. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00764,smartphone X,Computing,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00765,smartwatch,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00766,laptop pro,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00767,smartwatch,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00768,laptop pro,Audio,1,"Tidak sebanding dengan harga. laptop pro kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00769,smartphone X,Mobile,2,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00770,headphone gaming,Electronics,2,"Tidak sebanding dengan harga. headphone gaming kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00771,laptop pro,Computing,1,laptop pro ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00772,wireless earbuds,Computing,2,Sangat kecewa dengan wireless earbuds. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00773,monitor 4K,Computing,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00774,monitor 4K,Mobile,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00775,tablet mini,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00776,smartwatch,Computing,1,Sangat kecewa dengan smartwatch. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00777,headphone gaming,Audio,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00778,wireless earbuds,Mobile,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00779,smartphone X,Audio,2,"Tidak sebanding dengan harga. smartphone X kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00780,headphone gaming,Audio,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00781,tablet mini,Audio,1,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00782,smartwatch,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00783,headphone gaming,Mobile,1,Sangat kecewa dengan headphone gaming. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00784,laptop pro,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00785,smartphone X,Mobile,2,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00786,monitor 4K,Mobile,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00787,smartwatch,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00788,smartphone X,Audio,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00789,wireless earbuds,Mobile,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00790,tablet mini,Electronics,1,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00791,smartphone X,Mobile,1,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00792,headphone gaming,Mobile,1,Sangat kecewa dengan headphone gaming. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00793,camera digital,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00794,smartphone X,Mobile,1,Sangat kecewa dengan smartphone X. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00795,camera digital,Audio,2,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00796,monitor 4K,Audio,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00797,camera digital,Mobile,1,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00798,monitor 4K,Computing,2,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00799,camera digital,Audio,1,"Tidak sebanding dengan harga. camera digital kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00800,wireless earbuds,Audio,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00801,wireless earbuds,Computing,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00802,smartphone X,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00803,smartwatch,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00804,wireless earbuds,Electronics,1,"Terrible wireless earbuds. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00805,camera digital,Mobile,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00806,laptop pro,Audio,2,"Tidak sebanding dengan harga. laptop pro kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00807,smartphone X,Mobile,1,"Terrible smartphone X. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00808,laptop pro,Electronics,1,"Tidak sebanding dengan harga. laptop pro kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00809,smartphone X,Computing,1,"Tidak sebanding dengan harga. smartphone X kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00810,monitor 4K,Computing,2,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00811,monitor 4K,Computing,1,"Terrible monitor 4K. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00812,headphone gaming,Mobile,2,Sangat kecewa dengan headphone gaming. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00813,headphone gaming,Electronics,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00814,smartphone X,Electronics,1,smartphone X ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00815,camera digital,Computing,1,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00816,laptop pro,Electronics,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00817,headphone gaming,Computing,2,headphone gaming ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00818,wireless earbuds,Computing,1,"Tidak sebanding dengan harga. wireless earbuds kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00819,smartphone X,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00820,monitor 4K,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00821,tablet mini,Electronics,1,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00822,monitor 4K,Computing,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00823,smartphone X,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00824,tablet mini,Computing,2,Sangat kecewa dengan tablet mini. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00825,laptop pro,Mobile,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00826,tablet mini,Computing,2,"Tidak sebanding dengan harga. tablet mini kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00827,tablet mini,Computing,2,Sangat kecewa dengan tablet mini. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00828,tablet mini,Computing,1,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00829,camera digital,Audio,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00830,headphone gaming,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00831,tablet mini,Audio,1,"Terrible tablet mini. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00832,smartphone X,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00833,camera digital,Computing,2,Sangat kecewa dengan camera digital. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00834,smartwatch,Computing,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00835,monitor 4K,Computing,2,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00836,smartwatch,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00837,smartphone X,Mobile,1,"Terrible smartphone X. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00838,headphone gaming,Mobile,1,Sangat kecewa dengan headphone gaming. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00839,smartwatch,Computing,1,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00840,monitor 4K,Mobile,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00841,tablet mini,Electronics,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00842,monitor 4K,Audio,1,Sangat kecewa dengan monitor 4K. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00843,headphone gaming,Electronics,2,headphone gaming ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00844,monitor 4K,Mobile,1,"Tidak sebanding dengan harga. monitor 4K kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00845,laptop pro,Electronics,2,Barang rusak saat sampai. Pengiriman lambat dan kurirnya tidak ramah. Mengecewakan!,negative
+REV-00846,camera digital,Audio,2,camera digital ternyata tidak sesuai deskripsi. Kualitas jelek dan terlalu mahal untuk produk seperti ini.,negative
+REV-00847,headphone gaming,Computing,1,"Terrible headphone gaming. Slow delivery, poor quality, broken on arrival. Not worth the money.",negative
+REV-00848,wireless earbuds,Mobile,1,Sangat kecewa dengan wireless earbuds. Kualitasnya buruk dan pelayanan kasar. Tidak rekomendasi.,negative
+REV-00849,monitor 4K,Audio,1,Awful experience. The product is bad and the service is rude. Total waste.,negative
+REV-00850,smartwatch,Computing,1,"Tidak sebanding dengan harga. smartwatch kualitas rendah, desain kuno, pelayanan buruk.",negative
+REV-00851,camera digital,Electronics,3,"camera digital cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00852,tablet mini,Audio,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00853,headphone gaming,Electronics,3,"headphone gaming cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00854,wireless earbuds,Audio,3,OK lah wireless earbuds ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00855,camera digital,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00856,laptop pro,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00857,smartwatch,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00858,camera digital,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00859,laptop pro,Audio,3,OK lah laptop pro ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00860,wireless earbuds,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00861,smartwatch,Mobile,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00862,smartwatch,Electronics,3,smartwatch ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00863,smartphone X,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00864,tablet mini,Audio,3,OK lah tablet mini ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00865,monitor 4K,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00866,smartwatch,Audio,3,smartwatch ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00867,headphone gaming,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00868,camera digital,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00869,tablet mini,Electronics,3,OK lah tablet mini ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00870,smartphone X,Computing,3,"smartphone X cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00871,wireless earbuds,Mobile,3,wireless earbuds ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00872,smartwatch,Mobile,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00873,monitor 4K,Electronics,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00874,headphone gaming,Mobile,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00875,smartphone X,Mobile,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00876,tablet mini,Audio,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00877,monitor 4K,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00878,tablet mini,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00879,tablet mini,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00880,smartphone X,Audio,3,smartphone X ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00881,tablet mini,Electronics,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00882,laptop pro,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00883,camera digital,Audio,3,"camera digital cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00884,tablet mini,Mobile,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00885,smartwatch,Electronics,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00886,camera digital,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00887,headphone gaming,Audio,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00888,monitor 4K,Computing,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00889,smartphone X,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00890,smartwatch,Computing,3,"smartwatch cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00891,tablet mini,Mobile,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00892,tablet mini,Electronics,3,OK lah tablet mini ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00893,wireless earbuds,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00894,camera digital,Electronics,3,OK lah camera digital ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00895,camera digital,Mobile,3,OK lah camera digital ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00896,monitor 4K,Audio,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00897,tablet mini,Audio,3,"tablet mini cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00898,laptop pro,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00899,laptop pro,Computing,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00900,laptop pro,Computing,3,OK lah laptop pro ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00901,monitor 4K,Electronics,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00902,wireless earbuds,Mobile,3,OK lah wireless earbuds ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00903,monitor 4K,Computing,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00904,camera digital,Mobile,3,OK lah camera digital ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00905,headphone gaming,Audio,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00906,camera digital,Electronics,3,OK lah camera digital ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00907,headphone gaming,Audio,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00908,wireless earbuds,Mobile,3,OK lah wireless earbuds ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00909,laptop pro,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00910,monitor 4K,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00911,headphone gaming,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00912,smartphone X,Mobile,3,smartphone X ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00913,smartphone X,Audio,3,"smartphone X cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00914,smartphone X,Electronics,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00915,smartwatch,Audio,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00916,wireless earbuds,Electronics,3,"wireless earbuds cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00917,tablet mini,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00918,smartphone X,Audio,3,smartphone X ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00919,headphone gaming,Audio,3,"headphone gaming cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00920,wireless earbuds,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00921,camera digital,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00922,monitor 4K,Electronics,3,OK lah monitor 4K ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00923,smartwatch,Mobile,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00924,smartphone X,Mobile,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00925,camera digital,Electronics,3,camera digital ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00926,tablet mini,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00927,laptop pro,Electronics,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00928,laptop pro,Computing,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00929,monitor 4K,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00930,headphone gaming,Mobile,3,"headphone gaming cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00931,smartphone X,Audio,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00932,laptop pro,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00933,monitor 4K,Electronics,3,OK lah monitor 4K ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00934,tablet mini,Electronics,3,tablet mini ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00935,headphone gaming,Mobile,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00936,tablet mini,Mobile,3,OK lah tablet mini ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00937,monitor 4K,Audio,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00938,smartphone X,Computing,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00939,headphone gaming,Audio,3,OK lah headphone gaming ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00940,smartphone X,Electronics,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00941,laptop pro,Computing,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00942,laptop pro,Electronics,3,OK lah laptop pro ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00943,tablet mini,Mobile,3,tablet mini ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00944,tablet mini,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00945,smartphone X,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00946,smartphone X,Audio,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00947,camera digital,Computing,3,"camera digital cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00948,laptop pro,Electronics,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00949,wireless earbuds,Mobile,3,wireless earbuds ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00950,camera digital,Computing,3,"camera digital cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00951,laptop pro,Audio,3,"laptop pro cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00952,wireless earbuds,Electronics,3,"wireless earbuds cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00953,monitor 4K,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00954,monitor 4K,Computing,3,"monitor 4K cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00955,wireless earbuds,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00956,smartphone X,Mobile,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00957,monitor 4K,Computing,3,monitor 4K ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00958,wireless earbuds,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00959,smartphone X,Mobile,3,"smartphone X cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00960,headphone gaming,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00961,headphone gaming,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00962,tablet mini,Audio,3,tablet mini ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00963,smartwatch,Audio,3,smartwatch ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00964,monitor 4K,Mobile,3,monitor 4K ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00965,camera digital,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00966,smartphone X,Electronics,3,OK lah smartphone X ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00967,headphone gaming,Computing,3,OK lah headphone gaming ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00968,laptop pro,Computing,3,OK lah laptop pro ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00969,smartwatch,Audio,3,"smartwatch cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00970,smartphone X,Mobile,3,"smartphone X cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00971,monitor 4K,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00972,headphone gaming,Computing,3,headphone gaming ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00973,laptop pro,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00974,camera digital,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00975,smartphone X,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00976,monitor 4K,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00977,laptop pro,Audio,3,laptop pro ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00978,headphone gaming,Audio,3,OK lah headphone gaming ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00979,smartphone X,Mobile,3,"smartphone X cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00980,camera digital,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00981,headphone gaming,Electronics,3,"headphone gaming cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00982,smartwatch,Electronics,3,smartwatch ya biasa saja. Tidak terlalu istimewa tapi juga tidak buruk.,neutral
+REV-00983,camera digital,Audio,3,"camera digital cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00984,laptop pro,Electronics,3,"laptop pro cukup standard. Pengiriman normal, kualitas standard untuk harga segitu.",neutral
+REV-00985,headphone gaming,Mobile,3,OK lah headphone gaming ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00986,laptop pro,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00987,smartwatch,Electronics,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00988,smartwatch,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00989,camera digital,Electronics,3,OK lah camera digital ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00990,smartphone X,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00991,headphone gaming,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00992,smartphone X,Electronics,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00993,headphone gaming,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00994,wireless earbuds,Electronics,3,OK lah wireless earbuds ini. Ada hal yang bagus dan ada juga yang kurang.,neutral
+REV-00995,camera digital,Computing,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00996,smartwatch,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00997,camera digital,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00998,wireless earbuds,Mobile,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-00999,tablet mini,Audio,3,"Average product. Some good points, some not so good. Acceptable for the price.",neutral
+REV-01000,smartwatch,Mobile,3,OK lah smartwatch ini. Ada hal yang bagus dan ada juga yang kurang.,neutral

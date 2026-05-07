@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flood Research — NEXLYTICS</title>
+<meta name="description" content="Flood Classification Research dengan U-Net, Earth Engine, Leaflet interactive map" />
+
+<!-- Leaflet CSS dari CDN -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<style>
+  :root {
+    --bg: #0A0613;
+    --bg-surface: #0F0B1F;
+    --bg-elevated: #1A1033;
+    --primary: #D61CFF;
+    --primary-alt: #7A42FF;
+    --secondary: #008CFF;
+    --accent: #22D3EE;
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-dim: #475569;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Top bar */
+  .topbar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand img { height: 42px; mix-blend-mode: lighten; }
+  .topbar h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+  .breadcrumb {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 20px;
+  }
+  .actions { margin-left: auto; display: flex; gap: 10px; }
+  .btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg);
+  }
+  .btn:hover { background: var(--primary-alt); color: white; }
+  /* Main layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 380px;
+    height: calc(100vh - 70px);
+    gap: 0;
+  }
+  .sidebar-left, .sidebar-right {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .sidebar-right {
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+  .sidebar-section { margin-bottom: 24px; }
+  .sidebar-section h3 {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 12px 0;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  /* Map area */
+  .map-area {
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  #flood-map {
+    width: 100%;
+    height: 100%;
+  }
+  /* Tab buttons */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    padding: 6px 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .tab.active { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+  .pipeline-step {
+    background: var(--bg-elevated);
+    border-left: 3px solid var(--primary);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+  }
+  .pipeline-step .step-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 3px;
+  }
+  .pipeline-step .step-method {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .pipeline-step .step-detail {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  /* Result cards */
+  .result-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .result-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  .metric-row .k { color: var(--text-muted); }
+  .metric-row .v { color: var(--text); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  /* Method monitor */
+  .mm-step {
+    padding: 10px 14px;
+    background: var(--bg-elevated);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--accent);
+  }
+  .mm-step .label {
+    font-size: 9px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+  .mm-step .method {
+    font-size: 12px;
+    color: var(--text);
+    margin-top: 4px;
+    font-weight: 700;
+  }
+  .mm-step .why {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  /* Status badge */
+  .badge-ok {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .badge-warn {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">
+    <img src="LOGO%20FINAL.png" alt="NEXLYTICS" />
+    <h1>Flood Research</h1>
+  </div>
+  <div class="breadcrumb">Geospatial AI · Sentinel-2 + SAR · U-Net Segmentation</div>
+  <div class="actions">
+    <button class="btn">Export</button>
+    <button class="btn btn-primary">Run Pipeline</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT SIDEBAR: Configuration -->
+  <aside class="sidebar-left">
+    <div class="sidebar-section">
+      <h3>Project Setup</h3>
+      <div class="form-group">
+        <label>Research Goal</label>
+        <select id="research-goal">
+          <option value="flood_classification">Flood Classification</option>
+          <option value="susceptibility">Flood Susceptibility</option>
+          <option value="extent_mapping">Flood Extent Mapping</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Study Area</label>
+        <input type="text" value="Jakarta Pusat" />
+      </div>
+      <div class="form-group">
+        <label>Date Range</label>
+        <input type="text" value="2024-01-01 → 2024-01-31" />
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Data Sources</h3>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" checked /> Sentinel-2 Optical
+        </label>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" checked /> Sentinel-1 SAR (VV/VH)
+        </label>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" /> SRTM DEM (Slope)
+        </label>
+      </div>
+      <div style="margin-top: 16px;">
+        <span class="badge-ok">GEE READY</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Modeling</h3>
+      <div class="form-group">
+        <label>Approach</label>
+        <select id="model-approach">
+          <option value="threshold">MNDWI Threshold (Unsupervised)</option>
+          <option value="random_forest">Random Forest</option>
+          <option value="unet" selected>U-Net Deep Learning</option>
+          <option value="combined">Multi-indicator Consensus</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Loss Function (U-Net)</label>
+        <select>
+          <option value="bce_dice">BCE + Dice (recommended)</option>
+          <option value="dice">Dice Only</option>
+          <option value="focal">Focal Loss (extreme imbalance)</option>
+        </select>
+      </div>
+      <div style="margin-top: 16px;">
+        <span class="badge-warn">PYTORCH OPTIONAL</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Pipeline Steps</h3>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 1</div>
+        <div class="step-method">GEE Authentication</div>
+        <div class="step-detail">Service account / interactive auth</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 2</div>
+        <div class="step-method">Fetch Sentinel-2 Composite</div>
+        <div class="step-detail">Cloud-free median, max 20% cloud</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 3</div>
+        <div class="step-method">Fetch Sentinel-1 SAR</div>
+        <div class="step-detail">VV polarization, descending pass</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 4</div>
+        <div class="step-method">Compute MNDWI Server-side</div>
+        <div class="step-detail">(B3 - B11) / (B3 + B11)</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 5</div>
+        <div class="step-method">U-Net Segmentation</div>
+        <div class="step-detail">4-channel input, BCE+Dice loss</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-label">STEP 6</div>
+        <div class="step-method">Evaluate (F1, IoU, Kappa)</div>
+        <div class="step-detail">Classification report</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Interactive Leaflet Map -->
+  <main class="map-area">
+    <div id="flood-map" style="height: 100%; width: 100%;"></div>
+  </main>
+
+  <!-- RIGHT SIDEBAR: Results + Method Monitor -->
+  <aside class="sidebar-right">
+    <div class="tabs">
+      <button class="tab active" data-tab="results">Results</button>
+      <button class="tab" data-tab="monitor">Method Monitor</button>
+    </div>
+
+    <div id="tab-results">
+      <div class="result-card">
+        <h4>Flood Summary</h4>
+        <div class="metric-row"><span class="k">Method</span><span class="v" style="color: var(--primary);">U-Net + MNDWI</span></div>
+        <div class="metric-row"><span class="k">Flooded Area</span><span class="v" style="color: var(--danger);">26.40 km²</span></div>
+        <div class="metric-row"><span class="k">Flooded %</span><span class="v" style="color: var(--warning);">14.0%</span></div>
+        <div class="metric-row"><span class="k">Total Pixels</span><span class="v">4,194,304</span></div>
+      </div>
+
+      <div class="result-card">
+        <h4>Evaluation</h4>
+        <div class="metric-row"><span class="k">F1 Score</span><span class="v" style="color: var(--primary);">0.829</span></div>
+        <div class="metric-row"><span class="k">IoU</span><span class="v" style="color: var(--primary-alt);">0.703</span></div>
+        <div class="metric-row"><span class="k">Kappa</span><span class="v" style="color: var(--secondary);">0.731</span></div>
+        <div class="metric-row"><span class="k">ROC-AUC</span><span class="v" style="color: var(--accent);">0.913</span></div>
+        <div class="metric-row"><span class="k">Verdict</span><span class="badge-ok">DEPLOY READY</span></div>
+      </div>
+
+      <div class="result-card">
+        <h4>Top Features</h4>
+        <div class="metric-row"><span class="k">#1 mndwi</span><span class="v">0.421</span></div>
+        <div class="metric-row"><span class="k">#2 ndwi</span><span class="v">0.241</span></div>
+        <div class="metric-row"><span class="k">#3 vv_db (SAR)</span><span class="v">0.158</span></div>
+        <div class="metric-row"><span class="k">#4 slope</span><span class="v">0.092</span></div>
+        <div class="metric-row"><span class="k">#5 ndvi</span><span class="v">0.058</span></div>
+      </div>
+    </div>
+
+    <div id="tab-monitor" style="display: none;">
+      <div class="mm-step">
+        <div class="label">METHOD SELECTION</div>
+        <div class="method">U-Net (Ronneberger 2015)</div>
+        <div class="why">Skip connections memungkinkan localization presisi untuk pixel-level flood mask. SOTA untuk semantic segmentation flood (Bonafilia et al., 2020).</div>
+      </div>
+      <div class="mm-step">
+        <div class="label">LOSS SELECTION</div>
+        <div class="method">BCE + Dice Combined</div>
+        <div class="why">BCE pentingkan pixel-level accuracy. Dice pentingkan region-level overlap. Kombinasi seimbang untuk imbalanced flood data.</div>
+      </div>
+      <div class="mm-step">
+        <div class="label">FEATURE SELECTION</div>
+        <div class="method">MNDWI > NDWI</div>
+        <div class="why">MNDWI (modifikasi NDWI dengan SWIR) lebih akurat daripada NDWI klasik karena menekan false-positive di area built-up.</div>
+      </div>
+      <div class="mm-step">
+        <div class="label">SAR INTEGRATION</div>
+        <div class="method">Sentinel-1 VV + threshold</div>
+        <div class="why">SAR menembus awan & berfungsi siang/malam — perfect untuk flood emergency. VV < -17 dB → air permukaan (Twele et al., 2016).</div>
+      </div>
+      <div class="mm-step">
+        <div class="label">EVALUATION</div>
+        <div class="method">F1 + IoU + Kappa</div>
+        <div class="why">Trinity untuk flood mapping: F1 balance precision-recall, IoU overlap segmentation, Kappa agreement di luar chance.</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.getAttribute('data-tab');
+      document.getElementById('tab-results').style.display = target === 'results' ? 'block' : 'none';
+      document.getElementById('tab-monitor').style.display = target === 'monitor' ? 'block' : 'none';
+    });
+  });
+
+  // Initialize Leaflet map
+  const map = L.map('flood-map', {
+    center: [-6.2, 106.8],
+    zoom: 11,
+  });
+
+  // Dark base layer
+  const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© CARTO © OpenStreetMap',
+    maxZoom: 19,
+  }).addTo(map);
+
+  const satelliteLayer = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { attribution: 'Tiles © Esri', maxZoom: 19 }
+  );
+
+  // Demo: simulated flood polygon (Jakarta-like)
+  const demoFloodPolygon = {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: { name: "Jakarta Pusat flood zone" },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [106.81, -6.18], [106.84, -6.18], [106.85, -6.21],
+            [106.83, -6.23], [106.80, -6.22], [106.79, -6.20],
+            [106.81, -6.18]
+          ]]
+        }
+      },
+      {
+        type: "Feature",
+        properties: { name: "Manggarai flood" },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [106.85, -6.20], [106.87, -6.20], [106.87, -6.22],
+            [106.85, -6.22], [106.85, -6.20]
+          ]]
+        }
+      },
+    ],
+  };
+
+  // AOI boundary
+  const aoi = L.rectangle([[-6.30, 106.70], [-6.10, 106.90]], {
+    color: '#22D3EE', weight: 2.5, fillOpacity: 0.05, dashArray: '5, 5',
+  });
+
+  // Flood overlay (simulated as styled polygons)
+  const floodLayer = L.geoJSON(demoFloodPolygon, {
+    style: {
+      color: '#EF4444',
+      fillColor: '#EF4444',
+      fillOpacity: 0.45,
+      weight: 1.5,
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindPopup(`
+        <div style="font-family: Inter, sans-serif;">
+          <strong style="color: #EF4444;">FLOOD ZONE</strong><br>
+          ${feature.properties.name}<br>
+          <small style="color: #94A3B8;">Detected by U-Net + MNDWI</small>
+        </div>
+      `);
+    },
+  });
+
+  // Layer control
+  const baseMaps = {
+    "🌑 Dark": darkLayer,
+    "🛰️ Satellite": satelliteLayer,
+  };
+  const overlays = {
+    "📍 AOI Boundary": aoi.addTo(map),
+    "💧 Flood Mask": floodLayer.addTo(map),
+  };
+  L.control.layers(baseMaps, overlays, { collapsed: false, position: 'topright' }).addTo(map);
+
+  // Stats card overlay (bottom-left)
+  const statsCard = L.control({ position: 'bottomleft' });
+  statsCard.onAdd = function() {
+    const div = L.DomUtil.create('div', 'stats-card');
+    div.style.cssText = `
+      background: #0F0B1F;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 14px 18px;
+      min-width: 220px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    `;
+    div.innerHTML = `
+      <div style="font-size: 9px; color: #94A3B8; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px;">FLOOD CLASSIFICATION</div>
+      <div style="display: flex; gap: 18px;">
+        <div>
+          <div style="font-size: 9px; color: #94A3B8; font-weight: 700; letter-spacing: 1.5px;">FLOODED %</div>
+          <div style="font-size: 22px; color: #EF4444; font-weight: 800;">14.0%</div>
+        </div>
+        <div>
+          <div style="font-size: 9px; color: #94A3B8; font-weight: 700; letter-spacing: 1.5px;">AREA km²</div>
+          <div style="font-size: 22px; color: #F59E0B; font-weight: 800;">26.40</div>
+        </div>
+      </div>
+    `;
+    return div;
+  };
+  statsCard.addTo(map);
+
+  // ========== TIME-SERIES ANIMATION DEMO ==========
+  const timeSeriesData = {
+    type: "flood_time_series_animation",
+    n_frames: 5,
+    duration_ms_per_frame: 1200,
+    auto_play: false,
+    loop: true,
+    frames: [
+      { id: 0, timestamp: "2024-01-01", label: "01 Jan 2024", flooded_percentage: 2.1, area_km2: 4.0, bounds: [106.7, -6.3, 106.9, -6.1] },
+      { id: 1, timestamp: "2024-01-08", label: "08 Jan 2024", flooded_percentage: 8.5, area_km2: 16.1, bounds: [106.7, -6.3, 106.9, -6.1] },
+      { id: 2, timestamp: "2024-01-15", label: "15 Jan 2024", flooded_percentage: 14.0, area_km2: 26.4, bounds: [106.7, -6.3, 106.9, -6.1] },
+      { id: 3, timestamp: "2024-01-22", label: "22 Jan 2024", flooded_percentage: 9.2, area_km2: 17.4, bounds: [106.7, -6.3, 106.9, -6.1] },
+      { id: 4, timestamp: "2024-01-29", label: "29 Jan 2024", flooded_percentage: 3.5, area_km2: 6.6, bounds: [106.7, -6.3, 106.9, -6.1] },
+    ],
+    evolution_curve: [
+      { timestamp: "2024-01-01", flooded_percentage: 2.1, area_km2: 4.0 },
+      { timestamp: "2024-01-08", flooded_percentage: 8.5, area_km2: 16.1 },
+      { timestamp: "2024-01-15", flooded_percentage: 14.0, area_km2: 26.4 },
+      { timestamp: "2024-01-22", flooded_percentage: 9.2, area_km2: 17.4 },
+      { timestamp: "2024-01-29", flooded_percentage: 3.5, area_km2: 6.6 },
+    ],
+    peak_flood: { timestamp: "2024-01-15", flooded_percentage: 14.0, area_km2: 26.4 },
+    phases: [
+      { from: "2024-01-01", to: "2024-01-08", phase: "rising", delta_percentage: 6.4 },
+      { from: "2024-01-08", to: "2024-01-15", phase: "rising", delta_percentage: 5.5 },
+      { from: "2024-01-15", to: "2024-01-22", phase: "receding", delta_percentage: -4.8 },
+      { from: "2024-01-22", to: "2024-01-29", phase: "receding", delta_percentage: -5.7 },
+    ],
+  };
+
+  // Time-series animator (inline implementation since we use plain HTML, not bundled TS)
+  let currentFrameIdx = 0;
+  let playing = false;
+  let intervalHandle = null;
+
+  function renderTimeSeriesPanel() {
+    const tsContainer = L.DomUtil.create('div', 'ts-panel');
+    tsContainer.innerHTML = `
+      <div style="
+        background: #0F0B1F;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 12px;
+        padding: 16px 18px;
+        min-width: 360px;
+        font-family: 'Inter', sans-serif;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      ">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <div>
+            <div style="font-size: 9px; color: #94A3B8; font-weight: 800; letter-spacing: 2px;">FLOOD EVOLUTION</div>
+            <div id="ts-current-label" style="font-size: 14px; color: #F8FAFC; font-weight: 700; margin-top: 4px;">01 Jan 2024</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 9px; color: #94A3B8; font-weight: 800; letter-spacing: 1.5px;">FRAME</div>
+            <div id="ts-frame-counter" style="font-size: 14px; color: #22D3EE; font-weight: 800; font-family: 'JetBrains Mono', monospace;">1/5</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 14px; margin-bottom: 12px;">
+          <div style="flex: 1;">
+            <div style="font-size: 8px; color: #94A3B8; font-weight: 700; letter-spacing: 1px;">FLOODED %</div>
+            <div id="ts-pct" style="font-size: 22px; color: #EF4444; font-weight: 800;">2.1%</div>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 8px; color: #94A3B8; font-weight: 700; letter-spacing: 1px;">AREA km²</div>
+            <div id="ts-area" style="font-size: 22px; color: #F59E0B; font-weight: 800;">4.0</div>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 8px; color: #94A3B8; font-weight: 700; letter-spacing: 1px;">PHASE</div>
+            <div id="ts-phase" style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; padding: 4px 8px; background: #1A1033; border-radius: 4px; display: inline-block; margin-top: 4px; color: #94A3B8;">═ INITIAL</div>
+          </div>
+        </div>
+        <div id="ts-chart" style="height: 60px; margin-bottom: 12px; background: #1A1033; border-radius: 6px; padding: 6px;"></div>
+        <input type="range" id="ts-slider" min="0" max="4" value="0" step="1" style="width: 100%; margin-bottom: 10px; accent-color: #D61CFF;" />
+        <div style="display: flex; gap: 6px;">
+          <button id="ts-stop" style="flex: 1; padding: 8px 10px; background: transparent; color: #F8FAFC; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; font-family: inherit; text-transform: uppercase;">⏹ Stop</button>
+          <button id="ts-prev" style="flex: 1; padding: 8px 10px; background: transparent; color: #F8FAFC; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; font-family: inherit; text-transform: uppercase;">◀ Prev</button>
+          <button id="ts-play" style="flex: 1; padding: 8px 10px; background: #D61CFF; color: #0A0613; border: 1px solid #D61CFF; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; font-family: inherit; text-transform: uppercase;">▶ Play</button>
+          <button id="ts-next" style="flex: 1; padding: 8px 10px; background: transparent; color: #F8FAFC; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; font-family: inherit; text-transform: uppercase;">Next ▶</button>
+        </div>
+        <div style="margin-top: 12px; padding: 8px 10px; background: rgba(214, 28, 255, 0.1); border-left: 3px solid #D61CFF; border-radius: 4px; font-size: 10px; color: #F8FAFC;">
+          <strong style="color: #D61CFF;">PEAK FLOOD:</strong> 2024-01-15 — 14.0% (26.4 km²)
+        </div>
+      </div>
+    `;
+    return tsContainer;
+  }
+
+  function showFrame(idx) {
+    currentFrameIdx = idx;
+    const frame = timeSeriesData.frames[idx];
+
+    document.getElementById('ts-current-label').textContent = frame.label;
+    document.getElementById('ts-frame-counter').textContent = `${idx + 1}/${timeSeriesData.n_frames}`;
+    document.getElementById('ts-pct').textContent = `${frame.flooded_percentage.toFixed(1)}%`;
+    document.getElementById('ts-area').textContent = frame.area_km2.toFixed(1);
+    document.getElementById('ts-slider').value = idx;
+
+    const phaseEl = document.getElementById('ts-phase');
+    if (idx === 0) {
+      phaseEl.textContent = '═ INITIAL';
+      phaseEl.style.color = '#94A3B8';
+    } else {
+      const phase = timeSeriesData.phases[idx - 1];
+      if (phase.phase === 'rising') {
+        phaseEl.textContent = '↑ RISING';
+        phaseEl.style.color = '#EF4444';
+      } else if (phase.phase === 'receding') {
+        phaseEl.textContent = '↓ RECEDING';
+        phaseEl.style.color = '#22C55E';
+      } else {
+        phaseEl.textContent = '═ STABLE';
+        phaseEl.style.color = '#F59E0B';
+      }
+    }
+
+    // Update chart marker
+    const chart = document.getElementById('ts-chart');
+    const chartW = chart.clientWidth || 360;
+    const padding = 4;
+    const stepX = (chartW - 2 * padding) / (timeSeriesData.n_frames - 1);
+    const x = padding + idx * stepX;
+    const marker = document.getElementById('ts-chart-marker');
+    if (marker) marker.setAttribute('cx', x);
+  }
+
+  function renderMiniChart() {
+    const chart = document.getElementById('ts-chart');
+    if (!chart) return;
+    const w = chart.clientWidth || 360;
+    const h = 50;
+    const padding = 4;
+    const curve = timeSeriesData.evolution_curve;
+    const maxPct = Math.max(...curve.map(c => c.flooded_percentage), 1);
+    const stepX = (w - 2 * padding) / (curve.length - 1);
+    const points = curve.map((c, i) => {
+      const x = padding + i * stepX;
+      const y = h - padding - (c.flooded_percentage / maxPct) * (h - 2 * padding);
+      return `${x},${y}`;
+    }).join(' ');
+    chart.innerHTML = `
+      <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="${points}" fill="none" stroke="#D61CFF" stroke-width="2" />
+        <circle id="ts-chart-marker" cx="${padding}" cy="${h - padding}" r="4" fill="#22D3EE" />
+      </svg>
+    `;
+  }
+
+  // Add time-series control
+  const tsControl = L.control({ position: 'bottomright' });
+  tsControl.onAdd = renderTimeSeriesPanel;
+  tsControl.addTo(map);
+
+  // Wire up handlers
+  setTimeout(() => {
+    renderMiniChart();
+    showFrame(0);
+
+    document.getElementById('ts-slider').addEventListener('input', e => {
+      if (intervalHandle) { clearInterval(intervalHandle); intervalHandle = null; playing = false; document.getElementById('ts-play').textContent = '▶ Play'; }
+      showFrame(parseInt(e.target.value));
+    });
+    document.getElementById('ts-play').addEventListener('click', () => {
+      if (playing) {
+        clearInterval(intervalHandle);
+        intervalHandle = null;
+        playing = false;
+        document.getElementById('ts-play').textContent = '▶ Play';
+      } else {
+        playing = true;
+        document.getElementById('ts-play').textContent = '⏸ Pause';
+        intervalHandle = setInterval(() => {
+          let idx = currentFrameIdx + 1;
+          if (idx >= timeSeriesData.n_frames) idx = 0;
+          showFrame(idx);
+        }, timeSeriesData.duration_ms_per_frame);
+      }
+    });
+    document.getElementById('ts-stop').addEventListener('click', () => {
+      if (intervalHandle) { clearInterval(intervalHandle); intervalHandle = null; }
+      playing = false;
+      document.getElementById('ts-play').textContent = '▶ Play';
+      showFrame(0);
+    });
+    document.getElementById('ts-prev').addEventListener('click', () => {
+      if (intervalHandle) { clearInterval(intervalHandle); intervalHandle = null; playing = false; document.getElementById('ts-play').textContent = '▶ Play'; }
+      let idx = currentFrameIdx - 1;
+      if (idx < 0) idx = timeSeriesData.n_frames - 1;
+      showFrame(idx);
+    });
+    document.getElementById('ts-next').addEventListener('click', () => {
+      if (intervalHandle) { clearInterval(intervalHandle); intervalHandle = null; playing = false; document.getElementById('ts-play').textContent = '▶ Play'; }
+      let idx = currentFrameIdx + 1;
+      if (idx >= timeSeriesData.n_frames) idx = 0;
+      showFrame(idx);
+    });
+  }, 500);
+
+  // Click handler — show coordinates
+  const clickInfo = L.control({ position: 'topleft' });
+  let clickInfoDiv = null;
+  clickInfo.onAdd = function() {
+    const div = L.DomUtil.create('div', 'click-info');
+    div.style.cssText = `
+      background: #0F0B1F;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #F8FAFC;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      margin-top: 10px;
+    `;
+    div.innerHTML = `<div style="color: #94A3B8;">Click on map for pixel info</div>`;
+    clickInfoDiv = div;
+    return div;
+  };
+  clickInfo.addTo(map);
+
+  map.on('click', e => {
+    if (!clickInfoDiv) return;
+    const { lat, lng } = e.latlng;
+    clickInfoDiv.innerHTML = `
+      <div style="font-size: 9px; color: #94A3B8; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 6px;">PIXEL INFO</div>
+      <div>Lat: <span style="color: #22D3EE;">${lat.toFixed(6)}</span></div>
+      <div>Lon: <span style="color: #22D3EE;">${lng.toFixed(6)}</span></div>
+      <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <span style="color: #94A3B8;">Class:</span>
+        <span style="color: #EF4444; font-weight: 700;">FLOOD</span>
+        <div style="font-size: 9px; color: #94A3B8; margin-top: 2px;">Probability: 0.91</div>
+      </div>
+    `;
+  });
+
+  // Custom dark theme for Leaflet controls
+  const style = document.createElement('style');
+  style.textContent = `
+    .leaflet-control-layers, .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #0F0B1F !important;
+      color: #F8FAFC !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    .leaflet-control-layers-list label { color: #F8FAFC !important; font-size: 12px !important; }
+    .leaflet-control-zoom a {
+      background: #1A1033 !important;
+      color: #F8FAFC !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    .leaflet-bar a { background: #1A1033 !important; color: #F8FAFC !important; }
+    .leaflet-bar a:hover { background: #0F0B1F !important; color: #D61CFF !important; }
+    .leaflet-container { background: #0A0613 !important; }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>

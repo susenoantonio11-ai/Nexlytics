@@ -1,0 +1,58 @@
+{
+  "_description": "Sample output dari FloodResearchPipeline.run_supervised() menggunakan MNDWI threshold + RandomForest",
+  "pipeline": "supervised_classification",
+  "status": "success",
+  "training": {
+    "algorithm": "random_forest",
+    "n_features": 6,
+    "n_samples": 32000,
+    "classes": ["non_flooded", "flooded"],
+    "is_imbalanced": true,
+    "class_weight_used": "balanced",
+    "method_monitor": {
+      "selected_method": "random_forest",
+      "why_chosen": "Random Forest dipilih untuk pixel-based classification: handle non-linear, robust terhadap outlier raster, mendukung feature importance."
+    }
+  },
+  "evaluation": {
+    "n_samples": 6400,
+    "is_binary": true,
+    "accuracy": 0.872,
+    "precision": 0.848,
+    "recall": 0.812,
+    "f1": 0.829,
+    "f1_macro": 0.851,
+    "kappa": 0.731,
+    "iou": 0.703,
+    "iou_macro": 0.748,
+    "roc_auc": 0.913,
+    "confusion_matrix": [[4421, 251], [388, 1340]],
+    "interpretation": {
+      "f1_grade": "GOOD",
+      "iou_grade": "GOOD",
+      "kappa_grade": "SUBSTANTIAL",
+      "deployment_ready": true,
+      "summary": "Model GOOD dengan F1=0.829 (precision-recall balance), IoU=0.703 (GOOD segmentation overlap), Kappa=0.731 (SUBSTANTIAL agreement). Model siap deploy."
+    }
+  },
+  "feature_importance": {
+    "available": true,
+    "method": "Tree-based (mean decrease impurity)",
+    "ranked_features": [
+      {"feature": "mndwi", "importance": 0.421, "rank": 1},
+      {"feature": "ndwi", "importance": 0.241, "rank": 2},
+      {"feature": "vv_db", "importance": 0.158, "rank": 3},
+      {"feature": "slope", "importance": 0.092, "rank": 4},
+      {"feature": "ndvi", "importance": 0.058, "rank": 5},
+      {"feature": "elevation", "importance": 0.030, "rank": 6}
+    ]
+  },
+  "duration_seconds": 4.21,
+  "full_raster_prediction": {
+    "shape": [2048, 2048],
+    "n_pixels": 4194304,
+    "flooded_pixel_count": 587384,
+    "flooded_percentage": 14.0,
+    "flooded_area_km2": 26.4
+  }
+}
