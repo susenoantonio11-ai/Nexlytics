@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexlytics — Realtime Intelligence Workspace</title>
+<meta name="description" content="See Everything. Decide Faster. Realtime Intelligence Engine for Business, Market, and AI." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#070b14;
+    --bg-2:#0a0f1d;
+    --bg-3:#0d1322;
+    --card:#121826;
+    --card-2:#161d2e;
+    --border:rgba(255,255,255,.06);
+    --border-strong:rgba(255,255,255,.10);
+    --text:#e5e7eb;
+    --text-muted:#9ca3af;
+    --text-dim:#6b7280;
+    --primary:#3b82f6;
+    --cyan:#22d3ee;
+    --magenta:#c026d3;
+    --purple:#8b5cf6;
+    --green:#22c55e;
+    --red:#ef4444;
+    --orange:#f59e0b;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* Background ambience */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(1200px 800px at 80% -10%,rgba(34,211,238,.12),transparent 60%),
+      radial-gradient(900px 700px at -10% 20%,rgba(192,38,211,.10),transparent 60%),
+      radial-gradient(1000px 600px at 50% 110%,rgba(59,130,246,.08),transparent 60%);
+  }
+  body::after{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+  }
+
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* Container */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ========== NAVBAR ========== */
+  nav.navbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,20,.78);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;align-items:center;gap:24px;
+    height:72px;
+  }
+  .logo-link{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo-link img{
+    height:54px;width:auto;display:block;
+    mix-blend-mode:lighten;
+    image-rendering:-webkit-optimize-contrast;
+  }
+  .nav-menu{display:flex;align-items:center;gap:6px;margin-left:18px}
+  .nav-link{
+    padding:8px 14px;border-radius:8px;color:var(--text-muted);
+    font-size:14px;font-weight:500;transition:.15s;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .nav-link:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .nav-link svg{width:13px;height:13px;opacity:.7}
+  .nav-spacer{flex:1}
+  .nav-search{
+    height:38px;display:flex;align-items:center;gap:9px;
+    background:var(--card);border:1px solid var(--border-strong);border-radius:9px;
+    padding:0 14px;color:var(--text-muted);width:200px;
+  }
+  .nav-search svg{width:14px;height:14px}
+  .nav-search input{
+    flex:1;background:transparent;border:0;outline:0;color:var(--text);
+    font-family:inherit;font-size:13px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:9px;
+    font-size:14px;font-weight:600;transition:.18s;
+    border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  }
+  .btn svg{width:14px;height:14px}
+  .btn-ghost{color:var(--text-muted);border-color:var(--border-strong);background:transparent}
+  .btn-ghost:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .btn-primary{
+    color:#fff;
+    background:linear-gradient(135deg,#c026d3,#3b82f6,#22d3ee);
+    background-size:200% auto;
+    box-shadow:0 8px 28px rgba(59,130,246,.3),inset 0 0 0 1px rgba(255,255,255,.1);
+  }
+  .btn-primary:hover{background-position:right center;transform:translateY(-1px);box-shadow:0 12px 32px rgba(59,130,246,.4)}
+  .btn-outline{
+    color:var(--text);background:rgba(255,255,255,.03);
+    border-color:var(--border-strong);
+  }
+  .btn-outline:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+  .btn-lg{padding:14px 24px;font-size:15px;border-radius:10px}
+
+  /* ========== HERO ========== */
+  .hero{padding:88px 0 96px;position:relative}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:99px;
+    background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.22);
+    color:#67e8f9;font-size:12px;font-weight:600;letter-spacing:.4px;
+    margin-bottom:24px;
+  }
+  .hero-eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;background:#22d3ee;
+    box-shadow:0 0 0 0 rgba(34,211,238,.7);
+  }
+  .hero h1{
+    font-size:clamp(40px,5.4vw,68px);
+    line-height:1.05;font-weight:800;letter-spacing:-1.6px;
+    color:#fff;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(120deg,#c026d3 0%,#7c3aed 35%,#3b82f6 65%,#22d3ee 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:18px;color:var(--text-muted);max-width:560px;margin-top:22px;line-height:1.6;
+  }
+  .hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .hero-trust{
+    display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;
+    font-size:13px;color:var(--text-muted);
+  }
+  .hero-trust span{display:inline-flex;align-items:center;gap:6px}
+  .hero-trust svg{width:14px;height:14px;color:#22c55e}
+
+  /* Hero visual: animated curves */
+  .hero-visual{
+    position:relative;height:480px;display:grid;place-items:center;
+  }
+  .hero-visual svg.curves{width:100%;height:100%;display:block}
+  .hero-visual::before{
+    content:'';position:absolute;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.2),transparent 60%);
+    filter:blur(20px);
+  }
+
+  /* ========== TRUST STRIP ========== */
+  .trust-strip{
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding:34px 0;background:rgba(255,255,255,.01);
+  }
+  .trust-label{
+    text-align:center;color:var(--text-dim);
+    font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .trust-logos{
+    display:flex;justify-content:space-around;align-items:center;gap:32px;flex-wrap:wrap;
+    opacity:.55;
+  }
+  .trust-logo{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--text-muted);font-size:18px;font-weight:700;letter-spacing:.4px;
+    transition:.2s;
+  }
+  .trust-logo:hover{opacity:1;color:var(--text)}
+  .trust-logo svg{width:22px;height:22px;color:#a78bfa}
+
+  /* ========== SECTION HEADING ========== */
+  section.sec{padding:92px 0;position:relative}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 56px}
+  .sec-eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:4px 12px;border-radius:99px;
+    background:rgba(139,92,246,.10);
+    border:1px solid rgba(139,92,246,.22);
+    color:#c4b5fd;font-size:11px;font-weight:700;letter-spacing:.6px;
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .sec-eyebrow svg{width:12px;height:12px}
+  .sec h2{
+    font-size:clamp(30px,3.6vw,44px);font-weight:800;
+    color:#fff;letter-spacing:-1px;line-height:1.15;
+  }
+  .sec h2 .grad{
+    background:linear-gradient(110deg,#c026d3,#3b82f6,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sec-sub{
+    margin-top:14px;color:var(--text-muted);font-size:16px;line-height:1.6;
+  }
+
+  /* ========== FEATURES ========== */
+  .features-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  }
+  .feature{
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.005));
+    border:1px solid var(--border);border-radius:16px;padding:26px;
+    transition:.25s;position:relative;overflow:hidden;
+  }
+  .feature::before{
+    content:'';position:absolute;inset:0;border-radius:16px;
+    background:radial-gradient(400px 200px at 0% 0%,rgba(139,92,246,.12),transparent 60%);
+    opacity:0;transition:.3s;pointer-events:none;
+  }
+  .feature:hover{
+    border-color:rgba(139,92,246,.3);transform:translateY(-3px);
+    box-shadow:0 20px 50px -20px rgba(139,92,246,.25);
+  }
+  .feature:hover::before{opacity:1}
+  .feature .ic{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.12));
+    border:1px solid rgba(139,92,246,.25);margin-bottom:18px;
+  }
+  .feature .ic svg{width:22px;height:22px;color:#c4b5fd}
+  .feature h3{
+    font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;
+  }
+  .feature .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;
+    padding:2px 8px;border-radius:4px;margin-left:8px;text-transform:uppercase;
+    background:rgba(34,197,94,.15);color:#86efac;
+  }
+  .feature .tag.pro{background:rgba(245,158,11,.15);color:#fbbf24}
+  .feature p{color:var(--text-muted);font-size:14px;line-height:1.6}
+  .feature .learn{
+    display:inline-flex;align-items:center;gap:5px;margin-top:14px;
+    color:#60a5fa;font-size:13px;font-weight:600;
+  }
+  .feature .learn svg{width:13px;height:13px;transition:.2s}
+  .feature:hover .learn svg{transform:translateX(3px)}
+
+  /* ========== FLOW ========== */
+  .flow-wrap{
+    background:linear-gradient(180deg,rgba(192,38,211,.04),rgba(34,211,238,.04));
+    border:1px solid var(--border);border-radius:20px;padding:40px;
+    position:relative;overflow:hidden;
+  }
+  .flow-grid{
+    display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center;
+  }
+  .flow-node{
+    background:var(--card);border:1px solid var(--border-strong);
+    border-radius:14px;padding:22px;text-align:center;
+    transition:.25s;
+  }
+  .flow-node:hover{border-color:rgba(99,102,241,.4);transform:translateY(-2px)}
+  .flow-node .nic{
+    width:54px;height:54px;border-radius:14px;margin:0 auto 14px;
+    display:grid;place-items:center;
+  }
+  .flow-node .nic svg{width:24px;height:24px}
+  .flow-node.data .nic{background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3)}
+  .flow-node.data .nic svg{color:#22d3ee}
+  .flow-node.insight .nic{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3)}
+  .flow-node.insight .nic svg{color:#a78bfa}
+  .flow-node.decision .nic{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3)}
+  .flow-node.decision .nic svg{color:#4ade80}
+  .flow-node h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:5px}
+  .flow-node p{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+  .flow-arrow{
+    width:50px;display:grid;place-items:center;
+  }
+  .flow-arrow svg{width:30px;height:30px;color:var(--text-dim)}
+  .flow-arrow .stream{
+    stroke-dasharray:4 6;
+  }
+
+  /* ========== DASHBOARD PREVIEW ========== */
+  .preview-wrap{
+    position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid var(--border-strong);
+    background:linear-gradient(180deg,rgba(20,25,40,.9),rgba(10,15,29,.95));
+    box-shadow:0 60px 120px -40px rgba(99,102,241,.35),0 0 0 1px rgba(139,92,246,.1);
+  }
+  /* === New Preview v2 (focus area mirroring dashboard) === */
+  .preview-frame.v2{
+    aspect-ratio:auto;
+    background:linear-gradient(180deg,#020814 0%,#06111F 100%);
+    padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+    grid-template-columns:none;
+  }
+  .preview-frame.v2 .pf-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:10px;
+  }
+  .pf-title{font-size:13px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:8px}
+  .pf-title .pf-sub{color:#94A3B8;font-weight:500}
+  .pf-live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.6px;color:#00FF85}
+  .pf-dot{width:6px;height:6px;border-radius:50%;background:#00FF85;box-shadow:0 0 8px #00FF85}
+  .pf-controls{display:flex;align-items:center;gap:6px}
+  .pf-chip{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;
+    background:rgba(6,17,31,.78);border:1px solid rgba(255,255,255,.06);
+    color:#A8B3C7;font-size:9.5px;font-weight:600;
+  }
+  .pf-chip.cyan{
+    background:linear-gradient(90deg,rgba(0,229,255,.14),rgba(29,155,255,.10));
+    border-color:rgba(0,229,255,.32);color:#00E5FF;
+    box-shadow:0 0 10px rgba(0,229,255,.18);
+  }
+  .pf-chip svg{width:10px;height:10px}
+
+  .preview-frame.v2 .pf-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .preview-frame.v2 .pf-kpi{
+    background:rgba(15,26,43,.72);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:10px 12px;
+    box-shadow:0 0 16px rgba(0,229,255,.05);position:relative;
+  }
+  .pf-kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+  .pf-kpi .lbl{font-size:9.5px;font-weight:700;color:#94A3B8;letter-spacing:.6px;text-transform:uppercase}
+  .pf-kpi .kpi-icon{width:22px;height:22px;border-radius:6px;display:grid;place-items:center}
+  .pf-kpi .kpi-icon svg{width:11px;height:11px}
+  .pf-kpi .kpi-icon.blue{background:rgba(14,165,255,.15);color:#0EA5FF}
+  .pf-kpi .kpi-icon.purple{background:rgba(168,85,247,.15);color:#A855F7}
+  .pf-kpi .kpi-icon.green{background:rgba(0,255,133,.15);color:#00FF85}
+  .pf-kpi .val{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .pf-kpi .delta{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#00FF85;margin-top:1px}
+  .pf-kpi .delta svg{width:10px;height:10px}
+  .pf-spark{width:100%;height:24px;display:block;margin-top:4px}
+
+  .pf-map{
+    background:linear-gradient(180deg,#020617 0%,#040B1A 50%,#02101F 100%);
+    border:1px solid rgba(0,229,255,.10);border-radius:12px;padding:10px;
+  }
+  .pf-map-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .pf-map-title{font-size:11px;font-weight:700;color:#fff;letter-spacing:.6px;display:inline-flex;align-items:center;gap:8px}
+  .pf-map-title .pf-map-sub{color:#94A3B8;font-weight:500;text-transform:none}
+  .pf-map-tag{
+    padding:3px 8px;border-radius:5px;
+    background:rgba(5,15,35,.78);border:1px solid rgba(0,255,133,.25);
+    color:#00FF85;font-size:9px;font-weight:700;letter-spacing:.4px;
+  }
+  .pf-map-canvas{
+    position:relative;width:100%;height:170px;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(0,229,255,.18);background:#020617;
+  }
+  .pf-map-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pf-node{position:absolute;width:0;height:0;cursor:pointer;transform:translate(-50%,-50%)}
+  .pf-node .pf-pulse{
+    position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;
+    background:radial-gradient(circle,currentColor 0 8%,transparent 60%);opacity:.18;
+  }
+  .pf-node .pf-dot{
+    position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 6px currentColor,0 0 14px currentColor,0 0 26px currentColor;
+  }
+  .pf-node::after{
+    content:attr(data-name) ' ' attr(data-rev) ' ' attr(data-grow);
+    position:absolute;left:10px;top:-26px;white-space:nowrap;
+    background:rgba(5,15,35,.92);border:1px solid currentColor;
+    color:#fff;font-size:9px;font-weight:700;padding:3px 6px;border-radius:5px;
+    opacity:0;transition:opacity .2s;pointer-events:none;
+  }
+  .pf-node:hover::after{opacity:1}
+
+  .pf-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .pf-strip-card{
+    display:flex;align-items:center;gap:6px;padding:6px 8px;
+    background:rgba(5,15,35,.62);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.05);border-radius:7px;
+  }
+  .pf-sdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;flex-shrink:0}
+  .pf-strip-card .snm{font-size:9.5px;color:#94A3B8;font-weight:600}
+  .pf-strip-card .srev{font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.1}
+  .pf-strip-card .sgr{margin-left:auto;font-size:9.5px;font-weight:700}
+  .pf-strip-card .sgr.up{color:#00FF85}
+  .pf-strip-card .sgr.down{color:#FF4D6D}
+
+  .preview-frame.v2 .pf-bot{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px}
+  .preview-frame.v2 .pf-cell{
+    background:rgba(15,26,43,.7);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px;
+  }
+  .preview-frame.v2 .pf-cell .lbl{font-size:9px;font-weight:700;color:#A8B3C7;letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px;display:block}
+  .pf-cell-body{display:flex;align-items:center;gap:10px}
+  .pf-leg{display:flex;flex-direction:column;gap:3px;font-size:9px;color:#A8B3C7}
+  .pf-leg .d{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .pf-leg b{color:#fff;font-weight:700;margin-left:3px}
+  .pf-prod{display:flex;flex-direction:column;gap:5px}
+  .pp-row{display:grid;grid-template-columns:14px 1fr 50px 28px;align-items:center;gap:6px;font-size:9px}
+  .pp-row svg{width:11px;height:11px;color:#A8B3C7}
+  .pp-row .pp-n{color:#fff;font-weight:600}
+  .pp-row .pp-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+  .pp-row .pp-bar span{display:block;height:100%;background:linear-gradient(90deg,#0EA5FF,#00E5FF);border-radius:2px}
+  .pp-row .pp-v{color:#fff;font-weight:700;text-align:right;font-size:9.5px}
+
+  .pf-alert{
+    display:grid;grid-template-columns:30% 1fr;gap:8px;
+  }
+  .pf-alert-l{
+    background:linear-gradient(180deg,rgba(255,77,109,.14),rgba(15,23,42,.65));
+    border:1px solid rgba(255,77,109,.28);border-radius:10px;padding:9px 11px;
+  }
+  .pal-ttl{font-size:10px;font-weight:700;color:#FCA5A5;letter-spacing:.6px;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px}
+  .pal-ttl svg{width:11px;height:11px;color:#FF4D6D}
+  .pal-row{display:flex;align-items:center;gap:5px;font-size:10px;color:#fff;padding:2px 0}
+  .pal-row svg{width:10px;height:10px;color:#FF9F0A}
+  .pal-row b{margin-left:auto;color:#A8B3C7;font-weight:700}
+  .pf-alert-r{
+    background:linear-gradient(135deg,rgba(88,28,135,.35),rgba(15,23,42,.75));
+    border:1px solid rgba(168,85,247,.25);border-radius:10px;padding:9px 11px;
+  }
+  .pin-ttl{font-size:10px;font-weight:700;color:#C4B5FD;letter-spacing:.6px;display:inline-flex;align-items:center;gap:5px;margin-bottom:5px}
+  .pin-ttl svg{width:11px;height:11px}
+  .pin-tag{
+    margin-left:auto;padding:1px 6px;border-radius:4px;
+    background:rgba(0,255,133,.14);border:1px solid rgba(0,255,133,.3);
+    color:#00FF85;font-size:8.5px;font-weight:700;
+  }
+  .pin-text{font-size:10.5px;color:#fff;line-height:1.45}
+  .preview-bar{
+    display:flex;align-items:center;gap:8px;padding:14px 20px;
+    border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);
+  }
+  .preview-dot{width:10px;height:10px;border-radius:50%}
+  .preview-dot.r{background:#ef4444}
+  .preview-dot.y{background:#f59e0b}
+  .preview-dot.g{background:#22c55e}
+  .preview-bar .url{
+    margin-left:14px;padding:5px 12px;background:rgba(255,255,255,.04);
+    border:1px solid var(--border);border-radius:6px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);
+  }
+  .preview-frame{
+    aspect-ratio:16/9.6;background:#0a0e17;
+    display:grid;grid-template-columns:60px 1fr;
+  }
+  .pf-side{
+    background:#0d1220;border-right:1px solid var(--border);
+    display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px;
+  }
+  .pf-side .pi{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.04);display:grid;place-items:center}
+  .pf-side .pi.act{background:rgba(59,130,246,.2)}
+  .pf-side .pi svg{width:14px;height:14px;color:var(--text-muted)}
+  .pf-side .pi.act svg{color:#60a5fa}
+  .pf-main{padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+  .pf-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pf-kpi{
+    background:rgba(255,255,255,.025);border:1px solid var(--border);
+    border-radius:10px;padding:14px;
+  }
+  .pf-kpi .lbl{font-size:9.5px;font-weight:700;color:var(--text-dim);letter-spacing:.8px;text-transform:uppercase}
+  .pf-kpi .val{font-size:20px;font-weight:700;color:#fff;margin-top:6px;letter-spacing:-.5px}
+  .pf-kpi .delta{display:inline-flex;align-items:center;gap:3px;color:#22c55e;font-size:11px;font-weight:600;margin-top:4px}
+  .pf-chart{
+    background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;
+    padding:14px;position:relative;overflow:hidden;
+  }
+  .pf-chart svg{width:100%;height:100%;display:block}
+  .pf-bot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .pf-cell{
+    background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:12px;
+    height:90px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .pf-cell .lbl{font-size:9.5px;color:var(--text-dim);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .preview-cta{
+    display:flex;justify-content:center;margin-top:30px;
+  }
+
+  /* ========== NEXA INSIGHT (AI HIGHLIGHT) ========== */
+  .insight-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+    background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(59,130,246,.04));
+    border:1px solid rgba(139,92,246,.2);border-radius:20px;padding:48px;
+    position:relative;overflow:hidden;
+  }
+  .insight-wrap::before{
+    content:'';position:absolute;width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.15),transparent 60%);
+    top:-200px;right:-200px;filter:blur(60px);
+  }
+  .insight-text h3{
+    font-size:32px;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.2;margin-bottom:14px;
+  }
+  .insight-text h3 .grad{
+    background:linear-gradient(110deg,#c4b5fd,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .insight-text p{color:var(--text-muted);font-size:15px;line-height:1.65;margin-bottom:22px}
+  .insight-list{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+  .insight-list .row{display:flex;align-items:center;gap:10px;font-size:14px}
+  .insight-list .row svg{width:18px;height:18px;color:#a78bfa;flex-shrink:0}
+  .brain-vis{display:grid;place-items:center;position:relative;z-index:1}
+  .brain-vis svg{width:100%;max-width:340px;height:auto}
+  .brain-vis .pulse{
+    position:absolute;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.4),transparent 60%);
+    filter:blur(20px);
+  }
+
+  /* ========== USE CASES ========== */
+  .uc-tabs{
+    display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:32px;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:6px;width:fit-content;margin-left:auto;margin-right:auto;
+  }
+  .uc-tab{
+    padding:10px 18px;border-radius:9px;font-size:13.5px;font-weight:600;
+    color:var(--text-muted);transition:.18s;display:inline-flex;align-items:center;gap:7px;
+  }
+  .uc-tab svg{width:14px;height:14px}
+  .uc-tab.active{
+    background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.15));
+    color:#fff;
+    box-shadow:0 0 0 1px rgba(139,92,246,.3),inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .uc-tab:hover:not(.active){color:var(--text);background:rgba(255,255,255,.04)}
+  .uc-content{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;
+  }
+  .uc-text h3{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.4px;margin-bottom:14px}
+  .uc-text p{color:var(--text-muted);font-size:15px;line-height:1.65;margin-bottom:18px}
+  .uc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  .uc-stat{
+    background:rgba(255,255,255,.03);border:1px solid var(--border);
+    border-radius:10px;padding:14px 16px;
+  }
+  .uc-stat .v{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.4px;background:linear-gradient(110deg,#c026d3,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .uc-stat .l{font-size:11.5px;color:var(--text-muted);margin-top:3px}
+  .uc-feat{display:flex;flex-direction:column;gap:9px}
+  .uc-feat .row{display:flex;align-items:center;gap:9px;font-size:13.5px}
+  .uc-feat svg{width:16px;height:16px;color:#22c55e;flex-shrink:0}
+  .uc-visual{
+    background:linear-gradient(135deg,rgba(139,92,246,.06),rgba(34,211,238,.04));
+    border:1px solid var(--border);border-radius:14px;padding:24px;height:340px;
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+
+  /* ========== CTA ========== */
+  .cta-final{
+    background:linear-gradient(135deg,rgba(192,38,211,.12),rgba(59,130,246,.08),rgba(34,211,238,.08));
+    border:1px solid rgba(139,92,246,.25);border-radius:24px;
+    padding:60px 48px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-final::before{
+    content:'';position:absolute;width:800px;height:800px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.15),transparent 60%);
+    top:-400px;left:50%;transform:translateX(-50%);filter:blur(80px);
+  }
+  .cta-final h2{
+    font-size:clamp(28px,3.4vw,40px);font-weight:800;color:#fff;
+    letter-spacing:-.8px;line-height:1.2;position:relative;
+  }
+  .cta-final h2 .grad{
+    background:linear-gradient(110deg,#c026d3,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cta-final p{color:var(--text-muted);font-size:16px;margin-top:14px;position:relative}
+  .cta-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap;position:relative}
+
+  /* ========== FOOTER ========== */
+  footer{
+    border-top:1px solid var(--border);
+    padding:60px 0 30px;background:rgba(255,255,255,.01);
+  }
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:38px;margin-bottom:38px}
+  .footer-brand img{height:64px;width:auto;display:block;mix-blend-mode:lighten;margin-bottom:14px}
+  .footer-brand p{color:var(--text-muted);font-size:13px;line-height:1.6;max-width:280px}
+  .footer-col h5{
+    font-size:11.5px;font-weight:700;color:#fff;letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .footer-col a{color:var(--text-muted);font-size:13.5px;transition:.15s}
+  .footer-col a:hover{color:#60a5fa}
+  .footer-bot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:24px;border-top:1px solid var(--border);
+    color:var(--text-dim);font-size:12.5px;flex-wrap:wrap;gap:12px;
+  }
+  .footer-social{display:flex;gap:8px}
+  .footer-social a{
+    width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+    background:var(--card);border:1px solid var(--border);color:var(--text-muted);transition:.15s;
+  }
+  .footer-social a:hover{color:#60a5fa;border-color:rgba(96,165,250,.4)}
+  .footer-social svg{width:14px;height:14px}
+
+  /* Reveal animation */
+  .reveal{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero-visual{height:340px}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .insight-wrap{grid-template-columns:1fr;padding:32px}
+    .uc-content{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+    .nav-search{display:none}
+  }
+  @media (max-width:720px){
+    .nav-menu{display:none}
+    .features-grid{grid-template-columns:1fr}
+    .flow-grid{grid-template-columns:1fr;gap:14px}
+    .flow-arrow{transform:rotate(90deg);width:auto}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .uc-stats{grid-template-columns:1fr 1fr}
+    .nav-inner{height:64px}
+    .logo-link img{height:46px}
+  }
+</style>
+</head>
+<body>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="navbar">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo-link">
+      <img src="LOGO%20FINAL.png" alt="Nexlytics" />
+    </a>
+    <div class="nav-menu">
+      <a class="nav-link" href="#features">Product <i data-lucide="chevron-down"></i></a>
+      <a class="nav-link" href="#usecases">Solutions <i data-lucide="chevron-down"></i></a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#resources">Resources <i data-lucide="chevron-down"></i></a>
+      <a class="nav-link" href="#company">Company</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-search">
+      <i data-lucide="search"></i>
+      <input placeholder="Search..." />
+    </div>
+    <a href="#" class="btn btn-ghost" style="pointer-events:none;opacity:.55;cursor:default" tabindex="-1" aria-disabled="true" title="Sign in feature coming soon">Sign In</a>
+    <a href="get-started.html" class="btn btn-primary">Get Started <i data-lucide="arrow-right"></i></a>
+  </div>
+</nav>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text reveal">
+        <span class="hero-eyebrow"><span class="dot"></span>NEW · Realtime Intelligence Engine</span>
+        <h1>See Everything.<br/><span class="grad">Decide Faster.</span></h1>
+        <p class="lead">Realtime Intelligence Engine for Business, Market, and AI. Built for every business size, from SMBs to enterprises, in one unified workspace.</p>
+        <div class="hero-ctas">
+          <a href="continue-with-google.html" class="btn btn-primary btn-lg">Start Free <i data-lucide="arrow-right"></i></a>
+          <a href="#" class="btn btn-outline btn-lg" style="pointer-events:none;opacity:.6;cursor:default" tabindex="-1" aria-disabled="true" title="Demo video coming soon"><i data-lucide="play-circle"></i>Watch Demo</a>
+        </div>
+        <div class="hero-trust">
+          <span><i data-lucide="check-circle-2"></i>No credit card required</span>
+          <span><i data-lucide="check-circle-2"></i>14-day free trial</span>
+          <span><i data-lucide="check-circle-2"></i>Built for Every Business Size</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <!-- Animated curves echo of the brand identity -->
+        <svg class="curves" viewBox="0 0 500 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#c026d3"/>
+              <stop offset="50%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Glow orb behind -->
+          <circle cx="320" cy="240" r="160" fill="url(#grad1)" opacity=".08"/>
+
+          <!-- Placeholder area: animasi logo akan ditambahkan di sini -->
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TRUST STRIP =================== -->
+<section class="trust-strip">
+  <div class="wrap">
+    <div class="trust-label">Trusted by Businesses & Analysts</div>
+    <div class="trust-logos">
+      <span class="trust-logo"><i data-lucide="orbit"></i>Nexus Studio</span>
+      <span class="trust-logo"><i data-lucide="hexagon"></i>Nexus Studio</span>
+      <span class="trust-logo"><i data-lucide="triangle"></i>Nexus Studio</span>
+      <span class="trust-logo"><i data-lucide="diamond"></i>Nexus Studio</span>
+      <span class="trust-logo"><i data-lucide="circle"></i>Nexus Studio</span>
+      <span class="trust-logo"><i data-lucide="square"></i>Nexus Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FEATURES =================== -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow"><i data-lucide="sparkles"></i>Core Capabilities</span>
+      <h2>Everything you need in <span class="grad">one workspace</span></h2>
+      <p class="sec-sub">Six pillars built to take you from raw data to confident decisions, without juggling tools.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="activity"></i></div>
+        <h3>Realtime Analytics<span class="tag">FREE</span></h3>
+        <p>Monitor revenue, expense, and cash flow live as transactions happen. Streaming pipelines refresh every second.</p>
+        <a class="learn" href="#preview">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="sparkles"></i></div>
+        <h3>Nexa Insight<span class="tag pro">PRO</span></h3>
+        <p>AI-generated insights that explain what is happening, why it is happening, and what to do next, in plain English.</p>
+        <a class="learn" href="#nexa-insight">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="cpu"></i></div>
+        <h3>AutoML<span class="tag pro">PRO</span></h3>
+        <p>Build predictive models from your data with no code. Drag, drop, train, and deploy in minutes, not weeks.</p>
+        <a class="learn" href="#features">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="trending-up"></i></div>
+        <h3>Market Intelligence<span class="tag">FREE</span></h3>
+        <p>Track global stocks, crypto, and FX side by side with your business KPIs. Understand external context, not just internal numbers.</p>
+        <a class="learn" href="#features">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="layout-dashboard"></i></div>
+        <h3>BI Dashboard<span class="tag">FREE</span></h3>
+        <p>Compose dashboards with drag and drop. SQL builder, charts, and KPIs without writing a line of code.</p>
+        <a class="learn" href="#features">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><i data-lucide="book-open"></i></div>
+        <h3>Research Tools<span class="tag pro">PRO</span></h3>
+        <p>Run experiments, document methodology, and version your analyses. Built for analysts and data teams that need rigor.</p>
+        <a class="learn" href="#features">Learn more <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FLOW =================== -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow"><i data-lucide="git-branch"></i>How It Works</span>
+      <h2>From <span class="grad">Data to Decision</span> in three steps</h2>
+      <p class="sec-sub">A continuous flow that turns raw signals into action you can trust.</p>
+    </div>
+    <div class="flow-wrap reveal">
+      <div class="flow-grid">
+        <div class="flow-node data">
+          <div class="nic"><i data-lucide="database"></i></div>
+          <h4>Data Sources</h4>
+          <p>Connect your sales, finance, market, and ops data via integrations or upload.</p>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 30 30" fill="none">
+            <path class="stream" d="M2 15 H28" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 9 L28 15 L22 21" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="flow-node insight">
+          <div class="nic"><i data-lucide="sparkles"></i></div>
+          <h4>Processing</h4>
+          <p>Realtime pipelines, AutoML models, and Nexa Insight transform data into intelligence.</p>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 30 30" fill="none">
+            <path class="stream" d="M2 15 H28" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 9 L28 15 L22 21" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="flow-node decision">
+          <div class="nic"><i data-lucide="target"></i></div>
+          <h4>Action / Decision</h4>
+          <p>Receive recommended actions with context, then act with confidence in one click.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DASHBOARD PREVIEW =================== -->
+<section class="sec" id="preview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow"><i data-lucide="layout-dashboard"></i>Product Preview</span>
+      <h2>The Primary Monitor, <span class="grad">your decision engine</span></h2>
+      <p class="sec-sub">A unified workspace that brings analytics, market intelligence, and AI insight into one screen.</p>
+    </div>
+    <div class="preview-wrap reveal">
+      <div class="preview-bar">
+        <span class="preview-dot r"></span><span class="preview-dot y"></span><span class="preview-dot g"></span>
+        <span class="url">app.nexlytics.com/primary-monitor</span>
+      </div>
+      <div class="preview-frame v2">
+        <!-- Compact header -->
+        <div class="pf-head">
+          <div class="pf-title">Primary Monitor <span class="pf-sub">(E-Commerce)</span> <span class="pf-live"><span class="pf-dot"></span>LIVE</span></div>
+          <div class="pf-controls">
+            <span class="pf-chip cyan"><i data-lucide="calendar-check"></i>Current Month</span>
+            <span class="pf-chip"><i data-lucide="calendar"></i>Month</span>
+            <span class="pf-chip"><i data-lucide="map-pin"></i>Location</span>
+          </div>
+        </div>
+
+        <!-- KPI row -->
+        <div class="pf-kpis">
+          <div class="pf-kpi">
+            <div class="pf-kpi-top">
+              <div class="lbl">Total Revenue</div>
+              <div class="kpi-icon blue"><i data-lucide="dollar-sign"></i></div>
+            </div>
+            <div class="val" id="pv-rev">Rp 80.1M</div>
+            <div class="delta up"><i data-lucide="trending-up"></i><span id="pv-d-rev">12.45%</span></div>
+            <svg class="pf-spark" viewBox="0 0 200 30" preserveAspectRatio="none">
+              <polyline id="pv-sp-rev" points="0,22 20,18 40,20 60,16 80,18 100,12 120,14 140,9 160,11 180,7 200,5" stroke="#0EA5FF" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+          <div class="pf-kpi">
+            <div class="pf-kpi-top">
+              <div class="lbl">Total Expense</div>
+              <div class="kpi-icon purple"><i data-lucide="receipt"></i></div>
+            </div>
+            <div class="val" id="pv-exp">Rp 45.3M</div>
+            <div class="delta up"><i data-lucide="trending-up"></i><span id="pv-d-exp">8.32%</span></div>
+            <svg class="pf-spark" viewBox="0 0 200 30" preserveAspectRatio="none">
+              <polyline id="pv-sp-exp" points="0,20 20,22 40,18 60,21 80,17 100,19 120,15 140,17 160,14 180,15 200,12" stroke="#A855F7" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+          <div class="pf-kpi">
+            <div class="pf-kpi-top">
+              <div class="lbl">Net Profit</div>
+              <div class="kpi-icon green"><i data-lucide="trending-up"></i></div>
+            </div>
+            <div class="val" id="pv-net">Rp 34.8M</div>
+            <div class="delta up"><i data-lucide="trending-up"></i><span id="pv-d-net">18.67%</span></div>
+            <svg class="pf-spark" viewBox="0 0 200 30" preserveAspectRatio="none">
+              <polyline id="pv-sp-net" points="0,24 20,22 40,18 60,16 80,12 100,14 120,9 140,11 160,7 180,5 200,3" stroke="#00FF85" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Top Region Map preview (focus area) -->
+        <div class="pf-map">
+          <div class="pf-map-head">
+            <span class="pf-map-title">TOP REGION <span class="pf-map-sub">(Revenue)</span> <span class="pf-live"><span class="pf-dot"></span>LIVE</span></span>
+            <span class="pf-map-tag">Realtime · This Month</span>
+          </div>
+          <div class="pf-map-canvas">
+            <!-- World silhouette dotted background -->
+            <svg class="pf-map-bg" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="pf-mapbg" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#0a1d2e" stop-opacity=".7"/>
+                  <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+                </radialGradient>
+              </defs>
+              <rect width="600" height="180" fill="url(#pf-mapbg)"/>
+              <!-- Indonesia archipelago dots -->
+              <g fill="rgba(255,180,70,0.55)">
+                <circle cx="320" cy="110" r="1.2"/><circle cx="328" cy="112" r="1"/><circle cx="335" cy="115" r="1.4"/>
+                <circle cx="342" cy="118" r="1"/><circle cx="350" cy="120" r="1.2"/><circle cx="358" cy="120" r="1"/>
+                <circle cx="370" cy="122" r="1"/><circle cx="380" cy="118" r="1.2"/><circle cx="390" cy="115" r="1"/>
+                <circle cx="400" cy="112" r="1"/><circle cx="410" cy="115" r="1.2"/><circle cx="420" cy="118" r="1"/>
+                <circle cx="430" cy="122" r="1"/><circle cx="442" cy="125" r="1.4"/><circle cx="455" cy="123" r="1"/>
+                <circle cx="468" cy="120" r="1.2"/><circle cx="480" cy="118" r="1"/><circle cx="495" cy="115" r="1"/>
+              </g>
+              <g stroke="rgba(0,229,255,0.18)" fill="none" stroke-width=".5">
+                <path d="M310 110 Q380 130 470 115"/>
+                <path d="M325 100 Q380 95 430 110"/>
+              </g>
+            </svg>
+            <!-- Glowing nodes for top regions -->
+            <div class="pf-node" style="left:54%;top:62%;color:#00E5FF" data-name="Jakarta" data-rev="Rp 24.5M" data-grow="▲ 12.4%"><div class="pf-pulse"></div><div class="pf-dot"></div></div>
+            <div class="pf-node" style="left:58%;top:68%;color:#A855F7" data-name="Jawa Barat" data-rev="Rp 18.2M" data-grow="▲ 8.7%"><div class="pf-pulse"></div><div class="pf-dot"></div></div>
+            <div class="pf-node" style="left:64%;top:70%;color:#1D9BFF" data-name="Jawa Timur" data-rev="Rp 14.8M" data-grow="▼ 3.6%"><div class="pf-pulse"></div><div class="pf-dot"></div></div>
+            <div class="pf-node" style="left:50%;top:60%;color:#FF9F0A" data-name="Banten" data-rev="Rp 9.3M" data-grow="▲ 4.2%"><div class="pf-pulse"></div><div class="pf-dot"></div></div>
+            <div class="pf-node" style="left:71%;top:78%;color:#00FF85" data-name="Bali" data-rev="Rp 7.3M" data-grow="▲ 6.8%"><div class="pf-pulse"></div><div class="pf-dot"></div></div>
+          </div>
+          <!-- Region strip 4 cards -->
+          <div class="pf-strip">
+            <div class="pf-strip-card"><span class="pf-sdot" style="color:#00E5FF"></span><div><div class="snm">Jakarta</div><div class="srev" style="color:#00E5FF" id="pv-rg-1">Rp 24.5M</div></div><div class="sgr up">▲ 12.4%</div></div>
+            <div class="pf-strip-card"><span class="pf-sdot" style="color:#A855F7"></span><div><div class="snm">Jawa Barat</div><div class="srev" style="color:#A855F7" id="pv-rg-2">Rp 18.2M</div></div><div class="sgr up">▲ 8.7%</div></div>
+            <div class="pf-strip-card"><span class="pf-sdot" style="color:#1D9BFF"></span><div><div class="snm">Jawa Timur</div><div class="srev" style="color:#1D9BFF" id="pv-rg-3">Rp 14.8M</div></div><div class="sgr down">▼ 3.6%</div></div>
+            <div class="pf-strip-card"><span class="pf-sdot" style="color:#FF9F0A"></span><div><div class="snm">Banten</div><div class="srev" style="color:#FF9F0A" id="pv-rg-4">Rp 9.3M</div></div><div class="sgr up">▲ 4.2%</div></div>
+          </div>
+        </div>
+
+        <!-- Triple cards row -->
+        <div class="pf-bot">
+          <div class="pf-cell">
+            <div class="lbl">Channel Performance</div>
+            <div class="pf-cell-body">
+              <svg width="60" height="60" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#00E676" stroke-width="7" stroke-dasharray="54 138" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#FF7A00" stroke-width="7" stroke-dasharray="40 138" stroke-dashoffset="-54" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#007BFF" stroke-width="7" stroke-dasharray="25 138" stroke-dashoffset="-94" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#6F7D93" stroke-width="7" stroke-dasharray="19 138" stroke-dashoffset="-119" transform="rotate(-90 30 30)"/>
+              </svg>
+              <div class="pf-leg">
+                <div><span class="d" style="background:#00E676"></span>Tokopedia <b>39%</b></div>
+                <div><span class="d" style="background:#FF7A00"></span>Shopee <b>29%</b></div>
+                <div><span class="d" style="background:#007BFF"></span>Website <b>18%</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="pf-cell">
+            <div class="lbl">Top Products</div>
+            <div class="pf-prod">
+              <div class="pp-row"><i data-lucide="shirt"></i><span class="pp-n">Polo Shirt</span><span class="pp-bar"><span style="width:100%"></span></span><span class="pp-v">4.2M</span></div>
+              <div class="pp-row"><i data-lucide="square"></i><span class="pp-n">Pants</span><span class="pp-bar"><span style="width:90%"></span></span><span class="pp-v">3.8M</span></div>
+              <div class="pp-row"><i data-lucide="footprints"></i><span class="pp-n">Shoes</span><span class="pp-bar"><span style="width:73%"></span></span><span class="pp-v">3.1M</span></div>
+              <div class="pp-row"><i data-lucide="package"></i><span class="pp-n">Jacket</span><span class="pp-bar"><span style="width:62%"></span></span><span class="pp-v">2.6M</span></div>
+            </div>
+          </div>
+          <div class="pf-cell">
+            <div class="lbl">Expense Breakdown</div>
+            <div class="pf-cell-body">
+              <svg width="60" height="60" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#8B3DFF" stroke-width="7" stroke-dasharray="55 138" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#007BFF" stroke-width="7" stroke-dasharray="42 138" stroke-dashoffset="-55" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#FFC83D" stroke-width="7" stroke-dasharray="28 138" stroke-dashoffset="-97" transform="rotate(-90 30 30)"/>
+                <circle cx="30" cy="30" r="22" fill="none" stroke="#00E676" stroke-width="7" stroke-dasharray="14 138" stroke-dashoffset="-125" transform="rotate(-90 30 30)"/>
+              </svg>
+              <div class="pf-leg">
+                <div><span class="d" style="background:#8B3DFF"></span>Operational <b>40%</b></div>
+                <div><span class="d" style="background:#007BFF"></span>Marketing <b>30%</b></div>
+                <div><span class="d" style="background:#FFC83D"></span>Logistics <b>20%</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert + Nexa Insight strip -->
+        <div class="pf-alert">
+          <div class="pf-alert-l">
+            <div class="pal-ttl"><i data-lucide="alert-triangle"></i>ALERT</div>
+            <div class="pal-row"><i data-lucide="triangle-alert"></i>Marketing Spend up <b>35%</b></div>
+            <div class="pal-row"><i data-lucide="triangle-alert"></i>Margin down 52% → 43%</div>
+          </div>
+          <div class="pf-alert-r">
+            <div class="pin-ttl"><i data-lucide="sparkles"></i>NEXA INSIGHT <span class="pin-tag">Realtime</span></div>
+            <div class="pin-text" id="pv-insight">Revenue up 12.4% vs last month, but expense rose faster (18.7%). Focus on marketing efficiency.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-cta reveal">
+      <a href="dashboard.html" class="btn btn-primary btn-lg">Open Live Dashboard <i data-lucide="external-link"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== NEXA INSIGHT =================== -->
+<section class="sec" id="nexa-insight">
+  <div class="wrap">
+    <div class="insight-wrap reveal">
+      <div class="insight-text">
+        <span class="sec-eyebrow"><i data-lucide="sparkles"></i>AI Highlight</span>
+        <h3 style="margin-top:14px">Meet <span class="grad">Nexa Insight</span>, your AI analyst on call</h3>
+        <p>Nexa reads your live data, understands what changed, and tells you what to do next. No prompt engineering, no SQL, just plain English answers grounded in your numbers.</p>
+        <div class="insight-list">
+          <div class="row"><i data-lucide="check-circle-2"></i>Explains anomalies before they hurt your margin</div>
+          <div class="row"><i data-lucide="check-circle-2"></i>Recommends actions ranked by expected impact</div>
+          <div class="row"><i data-lucide="check-circle-2"></i>Connects internal KPIs with market context</div>
+          <div class="row"><i data-lucide="check-circle-2"></i>Ask Nexa anything about your business in chat</div>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary">See it in Action <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="brain-vis">
+        <div class="pulse"></div>
+        <svg viewBox="0 0 320 320" fill="none">
+          <defs>
+            <radialGradient id="bb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="140" fill="url(#bb)"/>
+          <g stroke="#c4b5fd" stroke-width="1.2" fill="none" opacity=".85">
+            <path d="M80 160 Q160 70 240 160 T240 240"/>
+            <path d="M80 160 Q160 250 240 160"/>
+            <path d="M70 130 Q160 160 250 130"/>
+            <path d="M70 190 Q160 160 250 190"/>
+            <path d="M120 80 Q160 160 120 240"/>
+            <path d="M200 80 Q160 160 200 240"/>
+            <path d="M50 160 Q160 100 270 160"/>
+            <path d="M50 160 Q160 220 270 160"/>
+          </g>
+          <g fill="#c4b5fd">
+            <circle cx="80" cy="160" r="4"/>
+            <circle cx="240" cy="160" r="4"/>
+            <circle cx="160" cy="80" r="4"/>
+            <circle cx="160" cy="240" r="4"/>
+            <circle cx="120" cy="80" r="3"/>
+            <circle cx="200" cy="80" r="3"/>
+            <circle cx="120" cy="240" r="3"/>
+            <circle cx="200" cy="240" r="3"/>
+            <circle cx="70" cy="130" r="3"/>
+            <circle cx="250" cy="130" r="3"/>
+            <circle cx="70" cy="190" r="3"/>
+            <circle cx="250" cy="190" r="3"/>
+            <circle cx="160" cy="160" r="7" fill="#ddd6fe"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== USE CASES =================== -->
+<section class="sec" id="usecases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow"><i data-lucide="briefcase"></i>Use Cases</span>
+      <h2>Built for <span class="grad">every business</span> and every analyst</h2>
+      <p class="sec-sub">From cash flow tracking for SMBs to algorithmic insight for traders, Nexlytics scales with your needs.</p>
+    </div>
+
+    <div class="uc-tabs reveal" id="uc-tabs">
+      <button class="uc-tab active" data-uc="ecommerce"><i data-lucide="shopping-bag"></i>E-Commerce</button>
+      <button class="uc-tab" data-uc="finance"><i data-lucide="wallet"></i>Finance</button>
+      <button class="uc-tab" data-uc="trading"><i data-lucide="trending-up"></i>Trading</button>
+      <button class="uc-tab" data-uc="manufacturing"><i data-lucide="factory"></i>Manufacturing</button>
+      <button class="uc-tab" data-uc="retail"><i data-lucide="store"></i>Retail</button>
+      <button class="uc-tab" data-uc="smb"><i data-lucide="building-2"></i>SMB / UMKM</button>
+    </div>
+
+    <div class="uc-content reveal" id="uc-content">
+      <!-- Content gets injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- =================== FINAL CTA =================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <h2>Build Your <span class="grad">Intelligence Workspace</span> Today</h2>
+      <p>Start free. Upgrade when you outgrow it. No credit card. No commitment.</p>
+      <div class="cta-actions">
+        <a href="get-started.html" class="btn btn-primary btn-lg">Get Started Free <i data-lucide="arrow-right"></i></a>
+        <a href="#features" class="btn btn-outline btn-lg">Explore Platform</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="LOGO%20FINAL.png" alt="Nexlytics" />
+        <p>Realtime Intelligence Engine for Business, Market, and AI. See everything. Decide faster.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Realtime Analytics</a></li>
+          <li><a href="#nexa-insight">Nexa Insight</a></li>
+          <li><a href="#features">AutoML</a></li>
+          <li><a href="#features">BI Dashboard</a></li>
+          <li><a href="#features">Research Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#usecases">E-Commerce</a></li>
+          <li><a href="#usecases">Finance</a></li>
+          <li><a href="#usecases">Trading</a></li>
+          <li><a href="#usecases">Manufacturing</a></li>
+          <li><a href="#usecases">SMB / UMKM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div>© 2026 Nexlytics. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="#" title="GitHub"><i data-lucide="github"></i></a>
+        <a href="#" title="YouTube"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ==== Lucide ==== */
+  lucide.createIcons();
+
+  /* ==== Use case content ==== */
+  const usecases = {
+    ecommerce: {
+      title: 'Online Sellers & Marketplaces',
+      desc: 'Track orders, channels, regions, and product mix in real time across Tokopedia, Shopee, and your own storefront.',
+      stats: [
+        {v:'+18.7%', l:'Profit lift in 90 days'},
+        {v:'12s', l:'Live data refresh'},
+        {v:'6+', l:'Marketplace channels'},
+      ],
+      feats:[
+        'Multi-channel revenue & expense breakdown',
+        'Region and SKU-level profitability',
+        'Stock alerts and demand forecasting',
+        'Marketing ROAS with AI explanation',
+      ],
+      icon:'shopping-bag', color:'#22c55e'
+    },
+    finance: {
+      title: 'Finance & Treasury Teams',
+      desc: 'Live cash flow, P&L, and runway monitoring with anomaly detection that surfaces issues before they hit the books.',
+      stats: [
+        {v:'4.2x', l:'Faster month-end close'},
+        {v:'99.9%', l:'Reconciliation accuracy'},
+        {v:'24/7', l:'Variance monitoring'},
+      ],
+      feats:[
+        'Realtime P&L and cash flow streams',
+        'Variance detection vs. forecast',
+        'Multi-currency consolidation',
+        'AI-generated executive summaries',
+      ],
+      icon:'wallet', color:'#3b82f6'
+    },
+    trading: {
+      title: 'Traders & Investment Analysts',
+      desc: 'Combine global market data with your own positions and signals. Build models, backtest, and act in one place.',
+      stats: [
+        {v:'<50ms', l:'Tick latency'},
+        {v:'120+', l:'Asset classes'},
+        {v:'AutoML', l:'Strategy builder'},
+      ],
+      feats:[
+        'Live equities, crypto, and FX board',
+        'Custom signal & alert engine',
+        'AutoML strategy backtesting',
+        'Position-aware risk dashboards',
+      ],
+      icon:'trending-up', color:'#a78bfa'
+    },
+    manufacturing: {
+      title: 'Operations & Plant Managers',
+      desc: 'Monitor throughput, defects, and supply chain in real time. Spot bottlenecks before they cascade across your line.',
+      stats: [
+        {v:'-32%', l:'Downtime reduction'},
+        {v:'+14%', l:'OEE improvement'},
+        {v:'5min', l:'Anomaly detection'},
+      ],
+      feats:[
+        'OEE and throughput monitoring',
+        'Predictive maintenance models',
+        'Supply chain visibility',
+        'Quality and defect analytics',
+      ],
+      icon:'factory', color:'#f59e0b'
+    },
+    retail: {
+      title: 'Retail Chains & Store Operators',
+      desc: 'Compare store performance, inventory turnover, and basket metrics across locations with one click.',
+      stats: [
+        {v:'+22%', l:'Inventory turnover'},
+        {v:'100s', l:'Stores tracked'},
+        {v:'Daily', l:'Auto reports'},
+      ],
+      feats:[
+        'Store-level revenue and traffic',
+        'Inventory and shrinkage alerts',
+        'Basket and category mix analysis',
+        'Promotional uplift attribution',
+      ],
+      icon:'store', color:'#ec4899'
+    },
+    smb: {
+      title: 'SMB / UMKM Owners',
+      desc: 'No data team needed. Connect your sales and expense data, and get a clear picture of cash flow, profit, and what to do next, all in plain English.',
+      stats: [
+        {v:'5min', l:'Setup time'},
+        {v:'$0', l:'Free tier forever'},
+        {v:'No-code', l:'Always'},
+      ],
+      feats:[
+        'Cash flow and profit at a glance',
+        'Plain-English Nexa Insight summaries',
+        'Free tier with all essentials included',
+        'Built for owners, not data engineers',
+      ],
+      icon:'building-2', color:'#22d3ee'
+    },
+  };
+
+  function renderUC(key){
+    const uc = usecases[key];
+    const html = `
+      <div class="uc-text">
+        <h3>${uc.title}</h3>
+        <p>${uc.desc}</p>
+        <div class="uc-stats">
+          ${uc.stats.map(s=>`<div class="uc-stat"><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join('')}
+        </div>
+        <div class="uc-feat">
+          ${uc.feats.map(f=>`<div class="row"><i data-lucide="check-circle-2"></i>${f}</div>`).join('')}
+        </div>
+      </div>
+      <div class="uc-visual">
+        <svg viewBox="0 0 320 280" fill="none" style="width:100%;max-width:320px">
+          <defs>
+            <radialGradient id="ucg-${key}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${uc.color}" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="${uc.color}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="140" r="120" fill="url(#ucg-${key})"/>
+          <circle cx="160" cy="140" r="80" fill="none" stroke="${uc.color}" stroke-width="1" stroke-dasharray="4 6" opacity=".5"/>
+          <circle cx="160" cy="140" r="50" fill="rgba(255,255,255,.04)" stroke="${uc.color}" stroke-width="1.5" opacity=".7"/>
+          <g transform="translate(160,140)">
+            <circle r="36" fill="${uc.color}" opacity=".18"/>
+            <circle r="28" fill="${uc.color}" opacity=".25"/>
+          </g>
+          <text x="160" y="146" text-anchor="middle" font-size="32" fill="${uc.color}" font-family="Inter" font-weight="800" opacity=".9" id="uc-icon-${key}"></text>
+        </svg>
+      </div>
+    `;
+    document.getElementById('uc-content').innerHTML = html;
+    lucide.createIcons();
+  }
+
+  document.querySelectorAll('.uc-tab').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('.uc-tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      renderUC(t.dataset.uc);
+    });
+  });
+  renderUC('ecommerce');
+
+  /* ==== Live Interactive Preview (mirrors dashboard realtime feel) ==== */
+  (function livePreview(){
+    let rev=80.1, exp=45.3, net=34.8;
+    const dRev = 12.45, dExp = 8.32, dNet = 18.67;
+    const regions = [
+      {id:'pv-rg-1', base:24.5, color:'#00E5FF'},
+      {id:'pv-rg-2', base:18.2, color:'#A855F7'},
+      {id:'pv-rg-3', base:14.8, color:'#1D9BFF'},
+      {id:'pv-rg-4', base:9.3, color:'#FF9F0A'},
+    ];
+    const insights = [
+      'Revenue up 12.4% vs last month, but expense rose faster (18.7%). Focus on marketing efficiency.',
+      'Jakarta surging — capture momentum with targeted campaign. Stock replenishment recommended.',
+      'NASDAQ rallying. Tailwind for revenue-correlated assets, watch crypto pairs.',
+      'BTC volatility detected. Monitor cash flow buffer over the coming days.',
+      'Banten showing strong growth signal. Channel mix analysis suggests expansion.',
+      'Margin under pressure. Operational efficiency review recommended this week.',
+    ];
+    let insightIdx = 0;
+
+    const fmt = (v)=>'Rp '+v.toFixed(1)+'M';
+    const rand = (a,b)=>Math.random()*(b-a)+a;
+
+    function tickPreview(){
+      // KPI fluctuate
+      rev += rand(-0.15,0.18);
+      exp += rand(-0.10,0.13);
+      net = rev - exp;
+      const elRev = document.getElementById('pv-rev');
+      const elExp = document.getElementById('pv-exp');
+      const elNet = document.getElementById('pv-net');
+      if(elRev) elRev.textContent = fmt(rev);
+      if(elExp) elExp.textContent = fmt(exp);
+      if(elNet) elNet.textContent = fmt(net);
+
+      const dr = document.getElementById('pv-d-rev');
+      const de = document.getElementById('pv-d-exp');
+      const dn = document.getElementById('pv-d-net');
+      if(dr) dr.textContent = (dRev + rand(-.4,.4)).toFixed(2)+'%';
+      if(de) de.textContent = (dExp + rand(-.3,.3)).toFixed(2)+'%';
+      if(dn) dn.textContent = (dNet + rand(-.5,.5)).toFixed(2)+'%';
+
+      // Region revenues fluctuate
+      regions.forEach(r=>{
+        const v = r.base + rand(-0.3,0.3);
+        const el = document.getElementById(r.id);
+        if(el) el.textContent = fmt(v);
+      });
+
+      // Sparklines redraw
+      ['pv-sp-rev','pv-sp-exp','pv-sp-net'].forEach(id=>{
+        const sp = document.getElementById(id);
+        if(!sp) return;
+        const pts = [];
+        for(let i=0;i<11;i++){
+          const x = i*20;
+          const y = 6 + Math.random()*18;
+          pts.push(x+','+y.toFixed(1));
+        }
+        sp.setAttribute('points', pts.join(' '));
+      });
+    }
+    function rotateInsight(){
+      const el = document.getElementById('pv-insight');
+      if(!el) return;
+      el.style.opacity = '0.3';
+      setTimeout(()=>{
+        insightIdx = (insightIdx + 1) % insights.length;
+        el.textContent = insights[insightIdx];
+        el.style.opacity = '1';
+      }, 250);
+    }
+    // Start once preview enters viewport
+    const previewEl = document.querySelector('.preview-frame.v2');
+    if(previewEl){
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            tickPreview();
+            setInterval(tickPreview, 2400);
+            setInterval(rotateInsight, 5000);
+            io.disconnect();
+          }
+        });
+      },{threshold:.2});
+      io.observe(previewEl);
+    }
+  })();
+
+  /* ==== Reveal on scroll ==== */
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

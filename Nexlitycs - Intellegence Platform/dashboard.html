@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexlytics — Primary Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.5.1/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.5.1/mapbox-gl.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    /* === Core Theme (Redesign Spec) === */
+    --bg:#020814;
+    --bg-0:#020814;
+    --bg-1:#06111F;
+    --bg-2:#06111F;
+    --card:#081422;
+    --card-2:#0A1A2B;
+    --card-soft:#0A1A2B;
+    --border:#15314A;
+    --border-soft:#0E263A;
+    --divider:#0E263A;
+    --border-strong:#15314A;
+    --text:#F4F7FB;
+    --text-muted:#A8B3C7;
+    --text-dim:#6F7D93;
+    /* === Neon accents === */
+    --primary:#007BFF;
+    --primary-2:#00D8FF;
+    --cyan:#00D8FF;
+    --blue:#007BFF;
+    --purple:#8B3DFF;
+    --magenta:#C026D3;
+    --green:#00E676;
+    --red:#FF3B4A;
+    --orange:#FF7A00;
+    --yellow:#FFC83D;
+    --pink:#EC4899;
+    /* === Brand gradients === */
+    --grad-primary:linear-gradient(135deg,#8B3DFF 0%,#007BFF 50%,#00D8FF 100%);
+    --grad-button:linear-gradient(90deg,#00D8FF 0%,#7A5CFF 55%,#8B3DFF 100%);
+    --grad-active:linear-gradient(90deg,#007BFF,#8B3DFF);
+    --shadow-neon:0 0 24px rgba(0,216,255,.18);
+  }
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:13px;
+    line-height:1.4;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* App grid */
+  .app{
+    display:grid;
+    grid-template-columns:260px 1fr 300px;
+    grid-template-rows:96px 1fr 44px;
+    grid-template-areas:
+      "brand topbar topbar"
+      "sidebar main dock"
+      "activity activity activity";
+    height:100vh;
+    width:100vw;
+  }
+
+  /* ===== BRAND BLOCK (top-left) ===== */
+  .brand{
+    grid-area:brand;
+    display:grid;place-items:center;
+    background:var(--bg-2);
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--divider);
+    padding:6px 14px;
+    overflow:hidden;
+  }
+  .brand img.logo{
+    max-width:100%;
+    max-height:84px;
+    width:auto;height:auto;
+    object-fit:contain;
+    display:block;
+    mix-blend-mode:lighten;
+    image-rendering:-webkit-optimize-contrast;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    grid-area:topbar;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    z-index:10;
+  }
+  .top-center{display:flex;align-items:center;gap:12px;padding:0 24px;height:100%}
+  .pill{
+    height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--border-strong);border-radius:9px;
+    color:var(--text);font-size:12.5px;cursor:pointer;transition:.15s;
+  }
+  .pill:hover{background:var(--card-2)}
+  .pill svg{width:14px;height:14px;color:var(--text-muted)}
+  .pill .chev{margin-left:4px;color:var(--text-muted)}
+  .search{
+    flex:1;height:38px;display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--border-strong);border-radius:9px;
+    padding:0 14px;color:var(--text-muted);max-width:360px;
+  }
+  .search svg{width:14px;height:14px}
+  .search input{
+    flex:1;background:transparent;border:0;outline:0;color:var(--text);
+    font-family:inherit;font-size:12.5px;
+  }
+  .kbd{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    padding:2px 7px;border:1px solid var(--border-strong);border-radius:5px;
+    color:var(--text-muted);background:rgba(255,255,255,.03);
+  }
+  .top-right{display:flex;align-items:center;gap:14px;padding-right:22px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 14px;border-radius:8px;
+    background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.25);
+    color:#86efac;font-weight:600;font-size:12px;letter-spacing:.4px;
+  }
+  .dot-live{
+    width:8px;height:8px;border-radius:50%;background:#22c55e;
+    box-shadow:0 0 0 0 rgba(34,197,94,.7);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
+    70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+  }
+  .icon-btn{
+    width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
+    background:var(--card);border:1px solid var(--border-strong);cursor:pointer;
+    color:#CBD5E1;position:relative;transition:.15s;
+  }
+  .icon-btn:hover{color:var(--text);background:var(--card-2)}
+  .icon-btn svg{width:16px;height:16px}
+  .badge{
+    position:absolute;top:-4px;right:-4px;
+    background:#ef4444;color:white;font-size:10px;font-weight:700;
+    width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--bg);
+  }
+  .avatar{
+    width:36px;height:36px;border-radius:50%;background:#1f2937;
+    display:grid;place-items:center;font-weight:600;font-size:13px;
+    background-image:linear-gradient(135deg,#22d3ee,#8b5cf6);
+    color:#0a0e17;position:relative;border:2px solid var(--bg);
+  }
+  .avatar::after{
+    content:'';position:absolute;width:10px;height:10px;border-radius:50%;
+    background:#22c55e;bottom:-1px;right:-1px;border:2px solid var(--bg);
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    grid-area:sidebar;background:var(--bg-2);
+    border-right:1px solid var(--border);
+    overflow-y:auto;padding:14px 12px 24px;
+  }
+  .sidebar::-webkit-scrollbar{width:6px}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:3px}
+  .user-card{
+    display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
+    background:var(--card);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;
+  }
+  .user-card .av{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,#fbbf24,#f97316);
+    display:grid;place-items:center;color:#0a0e17;font-weight:700;font-size:13px;
+    flex-shrink:0;
+  }
+  .user-card .meta{flex:1;min-width:0}
+  .user-card .meta .n{font-weight:600;font-size:13px;color:#fff}
+  .user-card .meta .r{font-size:11px;color:var(--text-muted);margin-top:1px}
+  .user-card .chev{color:var(--text-muted)}
+  .user-status{
+    display:flex;align-items:center;gap:8px;padding:6px 10px 14px;
+    font-size:11.5px;color:#86efac;
+  }
+  .user-status .dot-live{width:7px;height:7px}
+
+  .nav-section{margin-top:14px}
+  .nav-title{
+    font-size:10.5px;font-weight:700;color:#0EA5FF;
+    letter-spacing:1.2px;padding:6px 12px 8px;text-transform:uppercase;
+  }
+  .nav-item{
+    display:flex;align-items:center;gap:11px;padding:8px 12px;
+    border-radius:8px;cursor:pointer;color:#CBD5E1;
+    font-size:12.5px;font-weight:500;transition:.12s;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+  .nav-item.active{
+    background:var(--grad-active);
+    color:#fff;
+    box-shadow:0 4px 14px rgba(124,58,237,.35),inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .nav-item.active svg{color:#fff}
+  .nav-item svg{width:15px;height:15px;flex-shrink:0}
+
+  /* ===== MAIN (Primary Monitor surface) ===== */
+  .main{
+    grid-area:main;overflow-y:auto;padding:14px 18px 18px;
+    /* Base layer */
+    background:linear-gradient(180deg,#020814 0%,#06111F 100%);
+    /* Depth effect: cyan glow top-left + purple glow bottom-right */
+    background-image:
+      radial-gradient(circle at 45% 0%,rgba(0,123,255,.16),transparent 28%),
+      radial-gradient(circle at 20% 30%, rgba(0,216,255,0.06), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(139,61,255,0.08), transparent 40%);
+    box-shadow:inset 0 0 80px rgba(0,216,255,0.05);
+    position:relative;
+  }
+  /* 12-col grid system per spec */
+  .pm-grid{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:10px 12px;
+    width:100%;max-width:1280px;margin:0 auto;
+  }
+  .pm-header{
+    height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 14px;border:1px solid var(--border);
+    background:rgba(6,17,31,.82);border-radius:10px;margin-bottom:0;
+  }
+  /* Subtle moving ambient glow inside main area */
+  .main::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 60% 0%, rgba(14,165,255,0.05), transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(192,38,211,0.05), transparent 50%);
+    z-index:0;
+  }
+  .main > *{position:relative;z-index:1}
+  .main::-webkit-scrollbar{width:8px}
+  .main::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:4px}
+
+  .main-head{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+  }
+  .main-head .title{display:flex;align-items:center;gap:10px}
+  .main-head .title h1{font-size:19px;font-weight:700;color:#fff}
+  .main-head .title .live-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#22c55e;font-size:11.5px;font-weight:600;letter-spacing:.6px;
+    margin-left:4px;
+  }
+  .main-head .right{display:flex;align-items:center;gap:8px}
+
+  .card{
+    background:rgba(15,26,43,0.72);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px;
+    padding:16px;
+    box-shadow:0 0 24px rgba(0,229,255,0.08);
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;
+  }
+  .card-title{
+    font-size:11.5px;font-weight:700;letter-spacing:1.1px;
+    color:var(--text-muted);text-transform:uppercase;
+  }
+  .card-title .sub{
+    color:var(--text-dim);font-weight:500;text-transform:none;letter-spacing:0;
+    margin-left:6px;font-size:11.5px;
+  }
+  .card-actions{display:flex;align-items:center;gap:6px;color:var(--text-muted)}
+  .card-actions .ic{
+    width:26px;height:26px;border-radius:6px;display:grid;place-items:center;cursor:pointer;
+  }
+  .card-actions .ic:hover{background:rgba(255,255,255,.05);color:var(--text)}
+  .card-actions .ic svg{width:14px;height:14px}
+
+  /* KPI cards row — full width with 3 columns inside pm-grid */
+  .kpi-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    grid-column:1/13;margin-bottom:0;
+  }
+  .kpi{
+    position:relative;padding:16px 18px;
+    background:rgba(15,26,43,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 0 24px rgba(0,229,255,0.08);
+  }
+  .kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+  .kpi-label{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:1.1px}
+  .kpi-icon{
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;
+  }
+  .kpi-icon svg{width:16px;height:16px}
+  .kpi-icon.blue{background:rgba(59,130,246,.15);color:#60a5fa}
+  .kpi-icon.purple{background:rgba(139,92,246,.15);color:#a78bfa}
+  .kpi-icon.green{background:rgba(34,197,94,.15);color:#4ade80}
+  .kpi-value-row{display:flex;align-items:baseline;gap:10px}
+  .kpi-value{font-size:28px;font-weight:700;color:#fff;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .kpi-delta{
+    display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;
+    color:#22c55e;
+  }
+  .kpi-delta svg{width:12px;height:12px}
+  .kpi-sub{font-size:11.5px;color:var(--text-dim);margin-top:6px}
+  /* CRITICAL: wrap canvases inside a sized div so Chart.js doesn't melt them */
+  .kpi-spark{position:relative;margin-top:10px;height:54px;width:100%}
+  .kpi-spark canvas{display:block!important;width:100%!important;height:100%!important}
+
+  /* Cash flow */
+  .cashflow{margin-bottom:14px}
+  .cashflow-head .right{display:flex;align-items:center;gap:8px}
+  .legend{display:flex;align-items:center;gap:14px}
+  .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-muted)}
+  .legend-item .sw{width:10px;height:10px;border-radius:3px}
+  .rt-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+    background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.20);
+    border-radius:6px;color:#86efac;font-size:11.5px;font-weight:600;
+  }
+  .rt-pill .dot-live{width:7px;height:7px}
+  .seg{display:flex;background:var(--bg-2);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+  .seg .ic{
+    width:28px;height:28px;display:grid;place-items:center;cursor:pointer;color:var(--text-muted);
+  }
+  .seg .ic svg{width:14px;height:14px}
+  .seg .ic.active{background:rgba(59,130,246,.15);color:#60a5fa}
+  .chart-wrap{
+    position:relative;height:280px;margin-top:6px;width:100%;
+    background:linear-gradient(to bottom,rgba(15,26,43,0.6),rgba(15,26,43,0.9));
+    border-radius:10px;
+    padding:4px;
+  }
+  .chart-wrap canvas{display:block!important;width:100%!important;height:100%!important}
+
+  /* Triple row — Channel | Products | Expense */
+  .triple{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin-bottom:0}
+
+  .donut-card{display:flex;flex-direction:column}
+  .donut-body{display:flex;align-items:center;gap:12px}
+  .donut-canvas{width:130px;height:130px;flex-shrink:0;position:relative}
+  .donut-canvas canvas{display:block!important;width:100%!important;height:100%!important}
+  .donut-canvas .ctr{
+    position:absolute;inset:0;display:grid;place-items:center;
+    text-align:center;pointer-events:none;
+  }
+  .donut-canvas .ctr .v{font-size:14px;font-weight:700;color:#fff}
+  .donut-canvas .ctr .l{font-size:10px;color:var(--text-muted);margin-top:2px}
+  .legend-list{flex:1;display:flex;flex-direction:column;gap:9px}
+  .legend-list .row{
+    display:flex;align-items:center;justify-content:space-between;font-size:12px;
+  }
+  .legend-list .row .lbl{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+  .legend-list .row .sw{width:9px;height:9px;border-radius:2.5px}
+  .legend-list .row .val{color:var(--text-muted);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* === Workspace Selector Modal === */
+  .ws-modal{
+    position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;
+    background:rgba(2,8,20,.78);backdrop-filter:blur(8px);padding:20px;
+  }
+  .ws-modal.show{display:flex}
+  .ws-modal-card{
+    width:100%;max-width:560px;
+    background:linear-gradient(180deg,rgba(8,20,34,.98),rgba(5,12,24,.98));
+    border:1px solid var(--border);
+    border-radius:16px;padding:24px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,216,255,.1);
+  }
+  .ws-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+  .ws-title{font-size:18px;font-weight:700;color:var(--text)}
+  .ws-sub{font-size:12.5px;color:var(--text-muted);margin-top:3px}
+  .ws-close{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+    background:var(--card);color:var(--text-muted);cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .ws-close:hover{color:var(--text);background:var(--card-soft)}
+  .ws-close svg{width:14px;height:14px}
+  .ws-section-title{
+    font-size:11px;font-weight:700;letter-spacing:1px;
+    color:var(--cyan);text-transform:uppercase;margin-bottom:12px;
+  }
+  .ws-grid{display:flex;flex-direction:column;gap:10px}
+  .ws-widget{
+    display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    padding:12px;border-radius:10px;
+    background:var(--card);border:1px solid var(--border);transition:.18s;
+  }
+  .ws-widget.active{border-color:rgba(0,216,255,.4);box-shadow:0 0 18px rgba(0,216,255,.12)}
+  .ws-widget-icon{
+    width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(135deg,rgba(0,123,255,.18),rgba(139,61,255,.12));
+    border:1px solid rgba(0,216,255,.25);
+    display:grid;place-items:center;color:var(--cyan);
+  }
+  .ws-widget-icon svg{width:18px;height:18px}
+  .ws-widget-name{font-size:13.5px;font-weight:700;color:var(--text)}
+  .ws-widget-desc{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+  .ws-toggle{
+    padding:8px 14px;border-radius:8px;border:1px solid var(--border);
+    background:var(--bg-1);color:var(--text);font-size:12px;font-weight:600;
+    cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .ws-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+  .ws-toggle.on{
+    background:linear-gradient(90deg,#FF3B4A,#8B3DFF);
+    border-color:transparent;color:#fff;
+  }
+
+  /* === TOP REGION — Realtime Geo Intelligence Map === */
+  .map-card{
+    min-height:560px;position:relative;overflow:hidden;padding:14px;
+    grid-column:1/13;
+    background:linear-gradient(180deg,#020617 0%,#040B1A 45%,#020617 100%);
+    border:1px solid rgba(0,229,255,0.10);
+  }
+  .map-stage{
+    position:relative;width:100%;height:500px;margin-top:10px;
+    border-radius:14px;overflow:hidden;
+    border:1px solid rgba(0,229,255,0.18);
+    box-shadow:inset 0 0 60px rgba(0,229,255,0.04);
+    background:#000;
+  }
+  #regionMap{position:absolute;inset:0;background:#020617}
+  #regionMap .mapboxgl-canvas{outline:none}
+  #regionMap .mapboxgl-ctrl-bottom-left,
+  #regionMap .mapboxgl-ctrl-attrib{display:none!important}
+
+  /* Zoom controls per spec */
+  #regionMap .mapboxgl-ctrl-group{
+    background:rgba(5,15,35,0.88)!important;
+    border:1px solid rgba(0,229,255,0.12)!important;
+    border-radius:14px!important;
+    overflow:hidden!important;
+    box-shadow:0 0 14px rgba(0,229,255,0.10);
+  }
+  #regionMap .mapboxgl-ctrl-group button{
+    background-color:transparent!important;
+    width:34px!important;height:34px!important;
+  }
+  #regionMap .mapboxgl-ctrl-group button:hover{background-color:rgba(0,229,255,0.10)!important}
+  #regionMap .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon{filter:invert(1) brightness(1.4)}
+
+  /* Mapbox glowing markers per spec */
+  .mb-marker-el{
+    position:relative;width:0;height:0;cursor:pointer;
+  }
+  .mb-pulse{
+    position:absolute;left:-18px;top:-18px;
+    width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle,currentColor 0 8%,transparent 60%);
+    opacity:0.18;
+    animation:mbPulse 2s infinite;
+  }
+  @keyframes mbPulse{
+    0%{transform:scale(.5);opacity:.7}
+    70%{transform:scale(1.6);opacity:0}
+    100%{opacity:0}
+  }
+  .mb-halo{
+    position:absolute;left:-10px;top:-10px;
+    width:20px;height:20px;border-radius:50%;
+    background:currentColor;opacity:.25;filter:blur(6px);
+  }
+  .mb-dot{
+    position:absolute;left:-5px;top:-5px;
+    width:10px;height:10px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 8px currentColor,0 0 18px currentColor,0 0 32px currentColor;
+  }
+
+  /* Mapbox popup styling */
+  .mb-nexa-popup .mapboxgl-popup-content{
+    background:rgba(5,15,35,0.88)!important;
+    border-radius:10px!important;padding:10px 14px!important;
+    color:#fff!important;
+    backdrop-filter:blur(14px);
+    font-family:'Inter',sans-serif!important;
+    border:1px solid rgba(0,229,255,0.15)!important;
+  }
+  .mb-nexa-popup .mapboxgl-popup-tip{display:none!important}
+  .mb-nexa-popup .mapboxgl-popup-close-button{display:none!important}
+  .mb-popup{border:1px solid;border-radius:10px;padding:2px}
+  .mb-pop-name{color:#fff;font-size:11.5px;font-weight:700}
+  .mb-pop-rev{font-size:14px;font-weight:800;letter-spacing:-.2px;margin-top:2px}
+  .mb-pop-grow{font-size:11px;font-weight:600;margin-top:2px}
+  .map-controls{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+
+  /* This Month tag */
+  .this-month-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    height:32px;padding:0 12px;border-radius:8px;
+    background:linear-gradient(90deg,rgba(0,229,255,0.14),rgba(29,155,255,0.10));
+    border:1px solid rgba(0,229,255,0.32);
+    color:#00E5FF;font-size:11.5px;font-weight:600;letter-spacing:.3px;
+    box-shadow:0 0 14px rgba(0,229,255,0.18);
+  }
+  .this-month-tag svg{width:13px;height:13px}
+
+  /* Time selectors (Month / Year dropdowns) */
+  .time-selector{position:relative}
+  .time-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    height:32px;padding:0 12px;border-radius:8px;
+    background:rgba(6,17,31,0.78);
+    border:1px solid var(--border);
+    color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer;
+    font-family:inherit;transition:.15s;
+  }
+  .time-btn:hover{border-color:rgba(0,229,255,0.4);color:#00E5FF}
+  .time-btn svg{width:13px;height:13px;color:var(--text-muted)}
+  .time-btn:hover svg{color:#00E5FF}
+  .time-btn .chev-mini{width:11px;height:11px}
+  .time-picker{
+    position:absolute;top:38px;right:0;z-index:50;
+    display:none;flex-direction:column;
+    background:rgba(5,15,35,0.96);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(0,229,255,0.22);
+    border-radius:10px;padding:6px;
+    box-shadow:0 18px 38px rgba(0,0,0,0.5),0 0 24px rgba(0,229,255,0.08);
+    min-width:120px;max-height:240px;overflow-y:auto;
+  }
+  .time-picker.show{display:flex}
+  .time-picker-item{
+    padding:7px 12px;font-size:12px;color:var(--text);cursor:pointer;
+    border-radius:6px;transition:.12s;
+  }
+  .time-picker-item:hover{background:rgba(0,229,255,0.10);color:#00E5FF}
+  .time-picker-item.active{
+    background:linear-gradient(90deg,rgba(0,229,255,0.18),rgba(29,155,255,0.12));
+    color:#00E5FF;font-weight:700;
+  }
+
+  /* Map legend overlay (top-left of map) */
+  .map-legend{
+    position:absolute;z-index:5;
+    top:14px;left:14px;
+    background:rgba(5,15,35,0.78);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(0,229,255,0.18);
+    border-radius:14px;padding:10px 14px;
+    min-width:180px;
+  }
+  .leg-title{
+    font-size:10px;font-weight:700;letter-spacing:1.2px;
+    color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;
+  }
+  .leg-items{display:flex;flex-direction:column;gap:7px}
+  .leg-row{display:flex;align-items:center;gap:8px;font-size:11px}
+  .leg-row .ldot{
+    width:10px;height:10px;border-radius:50%;flex-shrink:0;
+    background:currentColor;
+    box-shadow:0 0 8px currentColor,0 0 4px currentColor;
+  }
+  .leg-row .lname{color:var(--text);font-weight:600}
+  .leg-row .lval{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* Mode tag (top-right of map) */
+  .map-mode-tag{
+    position:absolute;z-index:5;top:14px;right:14px;
+    padding:5px 10px;border-radius:7px;
+    background:rgba(5,15,35,0.78);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(0,255,133,0.25);
+    color:#00FF85;font-size:10px;font-weight:700;letter-spacing:.5px;
+  }
+
+  /* Map markers (Realtime Geo Intelligence glowing nodes) */
+  .nexa-marker-icon{background:none!important;border:0!important}
+  .nexa-marker{position:relative;width:0;height:0;cursor:pointer}
+  .nexa-marker-dot{
+    position:absolute;left:-5px;top:-5px;
+    width:10px;height:10px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 8px currentColor,0 0 18px currentColor,0 0 32px currentColor;
+    z-index:3;
+  }
+  .nexa-marker-pulse{
+    position:absolute;left:-18px;top:-18px;
+    width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle,currentColor 0 8%,transparent 60%);
+    opacity:.18;
+    animation:geoPulse 2s infinite;
+  }
+  @keyframes geoPulse{
+    0%{transform:scale(.7);opacity:.6}
+    70%{transform:scale(1.5);opacity:0}
+    100%{opacity:0}
+  }
+  /* Mapbox popup styling */
+  .mapboxgl-popup-content{
+    background:rgba(5,15,35,0.92)!important;
+    border:1px solid rgba(0,229,255,0.32)!important;
+    border-radius:10px!important;padding:10px 14px!important;
+    color:#fff!important;
+    box-shadow:0 0 22px rgba(0,229,255,0.22)!important;
+    backdrop-filter:blur(14px);
+    font-family:'Inter',sans-serif!important;
+  }
+  .mapboxgl-popup-tip{display:none!important}
+  .mapboxgl-popup-close-button{display:none!important}
+  .nexa-popup .pop-name{font-size:11.5px;font-weight:700;color:#fff}
+  .nexa-popup .pop-rev{font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .nexa-popup .pop-grow{font-size:11px;font-weight:600;margin-top:2px}
+  .nexa-popup .pop-grow.up{color:#00FF85}
+  .nexa-popup .pop-grow.down{color:#FF4D6D}
+
+  /* Horizontal Region Strip (insights below map) — 4 columns */
+  .region-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    margin-top:10px;
+  }
+  .strip-card{
+    display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+    padding:10px 12px;border-radius:11px;
+    background:rgba(5,15,35,0.62);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--border-soft);
+    transition:.18s;
+  }
+  .strip-card:hover{border-color:rgba(0,229,255,0.3)}
+  .strip-card .sdot{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  }
+  .strip-card .sdot::before{
+    content:'';width:10px;height:10px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 8px currentColor,0 0 16px currentColor;
+  }
+  .strip-card .sinfo .nm{font-size:11px;color:var(--text-muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  .strip-card .sinfo .rev{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.1;margin-top:2px}
+  .strip-card .smeta{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .strip-card .smeta .gr{font-size:11px;font-weight:700}
+  .strip-card .smeta .gr.up{color:#00FF85}
+  .strip-card .smeta .gr.down{color:#FF4D6D}
+  .strip-card .smeta .rk{font-size:10px;color:var(--text-dim);font-weight:600}
+
+  /* NEXA INSIGHT tags (categorized signals) */
+  .insight-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;margin-bottom:6px}
+  .insight-tag{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;
+    background:rgba(168,85,247,0.14);
+    border:1px solid rgba(168,85,247,0.25);
+    color:#C4B5FD;
+  }
+  .insight-tag.market{background:rgba(0,229,255,0.10);border-color:rgba(0,229,255,0.25);color:#00E5FF}
+  .insight-tag.kpi{background:rgba(0,255,133,0.10);border-color:rgba(0,255,133,0.25);color:#00FF85}
+  .insight-tag.region{background:rgba(29,155,255,0.10);border-color:rgba(29,155,255,0.25);color:#1D9BFF}
+  .insight-tag.alert{background:rgba(255,77,109,0.12);border-color:rgba(255,77,109,0.3);color:#FF4D6D}
+  .insight-tag svg{width:10px;height:10px}
+
+  /* Ranking panel absolute on left */
+  .map-ranking{
+    position:absolute;z-index:5;
+    left:30px;top:80px;width:198px;
+    padding:14px;
+    background:rgba(6,17,31,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.35);
+  }
+  .map-ranking .panel-title{
+    font-size:11px;font-weight:700;color:var(--text-muted);
+    letter-spacing:.6px;margin-bottom:4px;
+  }
+  .map-ranking .panel-sub{
+    font-size:10px;color:var(--text-dim);margin-bottom:10px;
+  }
+  .rank-row{
+    display:grid;grid-template-columns:18px 16px 1fr auto;
+    align-items:center;gap:8px;
+    padding:9px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .rank-row:last-child{border-bottom:none}
+  .rank-row .num{
+    font-size:11px;font-weight:700;color:var(--text-muted);
+  }
+  .rank-row .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:currentColor;box-shadow:0 0 10px currentColor;
+  }
+  .rank-row .nm{
+    font-size:11.5px;color:var(--text);font-weight:600;line-height:1.1;
+  }
+  .rank-row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .rank-row .meta .rev{font-size:11px;font-weight:700}
+  .rank-row .meta .gr{font-size:10px;font-weight:600}
+  .rank-row .meta .gr.up{color:var(--green)}
+  .rank-row .meta .gr.down{color:var(--red)}
+
+  /* Map tooltips (absolute positioned per spec) */
+  .map-tip{
+    position:absolute;z-index:4;
+    width:120px;padding:10px 12px;
+    border-radius:10px;
+    background:rgba(6,17,31,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    pointer-events:none;
+    transition:.4s cubic-bezier(.4,0,.2,1);
+  }
+  .tip-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px}
+  .tip-rev{font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.1}
+  .tip-grow{font-size:10.5px;font-weight:600;margin-top:3px}
+  .tip-grow.up{color:var(--green)}
+  .tip-grow.down{color:var(--red)}
+  .tip-jakarta{border:1px solid var(--cyan);box-shadow:0 0 18px rgba(0,216,255,.25)}
+  .tip-jabar{border:1px solid var(--purple);box-shadow:0 0 18px rgba(139,61,255,.25)}
+  .tip-jatim{border:1px solid var(--blue);box-shadow:0 0 18px rgba(0,123,255,.25)}
+
+  /* Custom Mapbox markers */
+  .nexa-marker-icon{background:none!important;border:0!important}
+  .nexa-marker{position:relative;width:0;height:0;cursor:default}
+  .nexa-marker-dot{
+    position:absolute;left:-7px;top:-7px;
+    width:14px;height:14px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 16px currentColor,0 0 6px currentColor;
+    z-index:3;
+  }
+  .nexa-marker-pulse{
+    position:absolute;left:-28px;top:-28px;
+    width:56px;height:56px;border-radius:50%;
+    background:radial-gradient(circle,currentColor 0 9%,rgba(255,255,255,.25) 10% 15%,transparent 38%);
+    box-shadow:0 0 32px currentColor;
+    animation:mapPulse 1.8s infinite;
+  }
+  @keyframes mapPulse{
+    0%{transform:scale(.82);opacity:.8}
+    100%{transform:scale(1.28);opacity:.18}
+  }
+
+  /* Old TOP REGION rank list (kept for fallback) */
+  .top-region-body{
+    display:grid;grid-template-columns:130px 1fr;gap:10px;margin-top:4px;
+  }
+  .region-rank-list{display:flex;flex-direction:column;gap:6px}
+  .region-rank-item{
+    display:flex;align-items:center;gap:8px;padding:5px 4px;
+  }
+  .rank-badge{
+    width:20px;height:20px;border-radius:6px;
+    background:rgba(15,26,43,0.9);border:1px solid rgba(0,229,255,0.35);
+    color:#00E5FF;font-weight:700;font-size:10.5px;
+    display:grid;place-items:center;flex-shrink:0;
+    box-shadow:0 0 8px rgba(0,229,255,0.2);
+  }
+  .region-rank-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .region-rank-info .nm{color:#fff;font-size:11px;font-weight:600;line-height:1.2}
+  .region-rank-info .rev{font-size:11px;font-weight:700;letter-spacing:.2px}
+  .region-rank-info .gr{font-size:10px;font-weight:600}
+  .region-rank-info .gr.up{color:#22C55E}
+  .region-rank-info .gr.down{color:#EF4444}
+
+  .leaflet-container{background:#050B14;font-family:'Inter',sans-serif}
+  .leaflet-control-attribution{display:none!important}
+  .leaflet-control-zoom{display:none!important}
+
+  .nexa-marker-icon{background:none!important;border:0!important}
+  .nexa-marker{position:relative;width:0;height:0}
+  .nexa-marker-dot{
+    position:absolute;left:-5px;top:-5px;
+    width:10px;height:10px;border-radius:50%;
+    background:currentColor;
+    box-shadow:0 0 10px currentColor,0 0 4px currentColor;
+    z-index:2;
+  }
+  .nexa-marker-pulse{
+    position:absolute;left:-15px;top:-15px;
+    width:30px;height:30px;border-radius:50%;
+    border:1px solid currentColor;opacity:0;
+    animation:nexaPulse 1.8s infinite;
+  }
+  @keyframes nexaPulse{
+    0%{transform:scale(.4);opacity:.8}
+    70%{transform:scale(1.4);opacity:0}
+    100%{opacity:0}
+  }
+  .nexa-marker-label{
+    position:absolute;left:50%;bottom:16px;
+    transform:translateX(-50%);
+    min-width:84px;padding:5px 8px;border-radius:7px;
+    background:rgba(8,15,30,0.92);
+    border:1px solid rgba(0,229,255,0.4);
+    color:#fff;font-size:9.5px;line-height:1.3;
+    box-shadow:0 0 14px rgba(0,229,255,0.22);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    white-space:nowrap;text-align:center;
+    pointer-events:none;
+  }
+  .nexa-marker-label.purple{border-color:rgba(168,85,247,0.5);box-shadow:0 0 14px rgba(168,85,247,0.28)}
+  .nexa-marker-label.blue{border-color:rgba(59,130,246,0.55);box-shadow:0 0 14px rgba(59,130,246,0.28)}
+  .nexa-marker-label .lbl-name{font-weight:700;display:block;color:#fff;font-size:9.5px}
+  .nexa-marker-label .lbl-rev{font-weight:700;display:block;font-size:10.5px}
+  .nexa-marker-label .lbl-grow{font-weight:600;display:block;font-size:9px}
+
+  .region-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:8px;padding-top:6px;
+    border-top:1px solid var(--divider);
+    font-size:10px;color:#64748B;
+  }
+  .region-foot .live-mark{display:inline-flex;align-items:center;gap:5px}
+  .region-foot .live-mark::before{
+    content:'';width:6px;height:6px;border-radius:50%;
+    background:#22C55E;animation:pulse 1.6s infinite;
+  }
+
+  /* Top products */
+  .product-list{display:flex;flex-direction:column;gap:11px;margin-top:2px}
+  .product-row{display:grid;grid-template-columns:28px 1fr 90px 50px;align-items:center;gap:10px}
+  .product-row .ic{
+    width:26px;height:26px;border-radius:6px;display:grid;place-items:center;
+    background:rgba(255,255,255,.04);color:var(--text-muted);
+  }
+  .product-row .ic svg{width:14px;height:14px}
+  .product-row .pn{font-size:12.5px;color:var(--text)}
+  .bar{
+    height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;
+  }
+  .bar > div{height:100%;border-radius:3px;background:linear-gradient(90deg,#0EA5FF,#00E5FF)}
+  .product-row .v{font-size:12px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+
+  /* Lower row */
+  .lower{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-bottom:14px}
+  .expense-body{display:flex;align-items:center;gap:14px}
+  .legend-table{flex:1;display:flex;flex-direction:column;gap:10px}
+  .legend-table .row{display:grid;grid-template-columns:14px 1fr 38px 60px;gap:8px;align-items:center;font-size:12px}
+  .legend-table .row .sw{width:10px;height:10px;border-radius:50%}
+  .legend-table .row .lbl{color:var(--text)}
+  .legend-table .row .pct{color:var(--text-muted);text-align:right}
+  .legend-table .row .v{color:var(--text);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+  .alert-card{display:grid;grid-template-columns:36% 64%;gap:12px;height:220px}
+  .alert-box{
+    background:linear-gradient(180deg,rgba(239,68,68,0.14),rgba(15,23,42,0.65));
+    border:1px solid rgba(239,68,68,0.28);
+    border-radius:14px;padding:14px;display:flex;flex-direction:column;
+  }
+  .alert-box .ttl{
+    color:#FCA5A5;font-weight:700;font-size:12px;letter-spacing:.8px;
+    display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;text-transform:uppercase;
+  }
+  .alert-box .ttl svg{width:14px;height:14px;color:#EF4444}
+  .alert-row{
+    display:flex;align-items:center;gap:8px;font-size:13px;color:#FFFFFF;
+    padding:6px 0;animation:alertFade .35s ease;
+  }
+  @keyframes alertFade{
+    from{opacity:0;transform:translateX(-4px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  #insightText{transition:opacity .25s ease}
+  #insightText.refresh{opacity:.4}
+  .alert-row svg{width:13px;height:13px;color:#F97316;flex-shrink:0}
+  .alert-row .v{margin-left:auto;color:#94A3B8;font-weight:600;font-variant-numeric:tabular-nums}
+  .alert-severity{
+    margin-top:auto;padding-top:10px;font-size:11.5px;color:#94A3B8;
+    display:flex;align-items:center;gap:6px;
+  }
+  .alert-severity .badge-sev{
+    padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px;
+    background:rgba(239,68,68,0.18);color:#FCA5A5;border:1px solid rgba(239,68,68,0.35);
+  }
+
+  .insight-box{
+    background:linear-gradient(135deg,rgba(88,28,135,0.35),rgba(15,23,42,0.75));
+    border:1px solid rgba(168,85,247,0.25);
+    border-radius:14px;padding:14px;
+    position:relative;overflow:hidden;
+  }
+  .insight-box .ttl{
+    display:inline-flex;align-items:center;gap:6px;color:#C4B5FD;
+    font-weight:700;font-size:12px;letter-spacing:.8px;margin-bottom:8px;text-transform:uppercase;
+    position:relative;z-index:2;
+  }
+  .insight-box .ttl svg{width:14px;height:14px}
+  .insight-box p{
+    font-size:13px;color:#FFFFFF;line-height:1.5;position:relative;z-index:2;
+    max-width:calc(100% - 120px);
+  }
+  .insight-box .vbtn{
+    display:inline-flex;align-items:center;gap:5px;margin-top:10px;
+    padding:6px 10px;border-radius:8px;
+    background:rgba(14,165,255,0.12);color:#0EA5FF;border:1px solid rgba(14,165,255,0.35);
+    font-size:12px;font-weight:600;cursor:pointer;
+    position:relative;z-index:2;transition:.15s;
+  }
+  .insight-box .vbtn:hover{background:rgba(14,165,255,0.22)}
+
+  .brain-visual{
+    position:absolute;
+    right:16px;bottom:12px;
+    width:110px;height:auto;display:block;
+    opacity:0.6;
+    filter:drop-shadow(0 0 12px rgba(168,85,247,0.6))
+           drop-shadow(0 0 20px rgba(0,229,255,0.4));
+    animation:brainPulse 2.5s infinite ease-in-out;
+    pointer-events:none;
+    z-index:1;
+  }
+  @keyframes brainPulse{
+    0%,100%{opacity:0.5}
+    50%{opacity:0.8}
+  }
+  @media (max-width:1080px){
+    .alert-card{grid-template-columns:1fr;height:auto}
+    .brain-visual{width:80px}
+    .insight-box p{max-width:100%}
+  }
+  @media (max-width:600px){
+    .brain-visual{display:none}
+    .insight-box p{max-width:100%}
+  }
+
+  /* Quick action */
+  .quick{
+    display:grid;grid-template-columns:auto repeat(4,1fr);gap:12px;align-items:center;
+    background:rgba(15,26,43,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:16px;padding:14px 16px;
+    box-shadow:0 0 24px rgba(0,229,255,0.08);
+  }
+  .quick .lbl{font-size:11.5px;font-weight:700;color:var(--text-muted);letter-spacing:1.1px}
+  .qbtn{
+    display:flex;align-items:center;gap:9px;padding:10px 14px;
+    background:var(--bg-2);border:1px solid var(--border-strong);
+    border-radius:9px;color:var(--text);font-size:12.5px;cursor:pointer;transition:.15s;
+  }
+  .qbtn:hover{background:var(--card-2);border-color:rgba(99,102,241,.3)}
+  .qbtn svg{width:14px;height:14px;color:var(--text-muted)}
+
+  /* ===== GLOBAL DOCK ===== */
+  .dock{
+    grid-area:dock;background:var(--bg-2);border-left:1px solid var(--border);
+    overflow-y:auto;padding:16px 14px 18px;
+  }
+  .dock::-webkit-scrollbar{width:6px}
+  .dock::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:3px}
+  .dock-head{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px;
+  }
+  .dock-head h3{font-size:13px;font-weight:700;letter-spacing:.4px;color:#fff}
+  .dock-section{margin-bottom:18px}
+  .ds-head{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px;
+  }
+  .ds-head .l{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--text-muted);text-transform:uppercase}
+  .ds-head .l svg{width:13px;height:13px}
+  .ds-head .ic{color:var(--text-muted);font-size:11px;cursor:pointer}
+  .ds-head .ic:hover{color:#60a5fa}
+  .market-row{
+    display:grid;grid-template-columns:18px 70px 1fr auto 28px;
+    gap:8px;align-items:center;padding:7px 4px;border-radius:6px;
+    font-size:12px;cursor:pointer;
+  }
+  .market-row:hover{background:rgba(255,255,255,.03)}
+  .market-row .flag{width:18px;height:13px;border-radius:2px;overflow:hidden;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+  .market-row .ticker-name{font-weight:600;color:var(--text)}
+  .market-row .px{font-size:11.5px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  .market-row .chg{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:2px}
+  .market-row .chg.up{color:#22c55e}
+  .market-row .chg.dn{color:#ef4444}
+  .market-row .mini{width:30px;height:14px}
+
+  .crypto-icon{
+    width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    font-weight:700;font-size:10px;color:#0a0e17;
+  }
+  .crypto-icon.btc{background:#f7931a}
+  .crypto-icon.eth{background:#627eea;color:white}
+  .crypto-icon.sol{background:linear-gradient(135deg,#9945ff,#14f195);color:white}
+
+  .summary{
+    background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(15,23,42,0.65));
+    border:1px solid rgba(168,85,247,0.22);
+    border-radius:14px;padding:12px;
+  }
+  .summary-content{display:flex;flex-direction:column;gap:8px}
+  .summary p{
+    font-size:11.5px;color:#FFFFFF;line-height:1.55;
+    transition:opacity .25s ease;
+    margin:0;
+  }
+  .summary p.refresh{opacity:.4}
+  .summary-mover-list{display:flex;flex-direction:column;gap:5px}
+  .sm-mover{
+    display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;
+    padding:5px 8px;border-radius:6px;
+    background:rgba(5,15,35,.55);border:1px solid rgba(255,255,255,.04);
+    font-size:11px;
+  }
+  .sm-mover .sm-icon{
+    width:6px;height:6px;border-radius:50%;background:currentColor;
+    box-shadow:0 0 6px currentColor;
+  }
+  .sm-mover .sm-name{color:#fff;font-weight:600;font-size:10.5px}
+  .sm-mover .sm-px{color:#A8B3C7;font-size:10px;font-variant-numeric:tabular-nums}
+  .sm-mover .sm-chg{font-weight:700;font-size:10.5px;margin-left:auto}
+  .sm-mover .sm-chg.up{color:#00FF85}
+  .sm-mover .sm-chg.down{color:#FF4D6D}
+  .summary-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:4px;padding-top:6px;
+    border-top:1px solid rgba(255,255,255,.04);
+    font-size:9.5px;color:#6F7D93;
+  }
+  .summary-foot .sm-live{display:inline-flex;align-items:center;gap:5px}
+  .summary-foot .sm-dot{
+    width:5px;height:5px;border-radius:50%;background:#00FF85;
+    box-shadow:0 0 6px #00FF85;animation:pulse 1.6s infinite;
+  }
+  /* Sentiment tag colors */
+  #marketSentimentTag{
+    padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.4px;
+    transition:.3s;
+  }
+  #marketSentimentTag.bullish{background:rgba(0,255,133,.15);color:#00FF85;border:1px solid rgba(0,255,133,.3)}
+  #marketSentimentTag.bearish{background:rgba(255,77,109,.15);color:#FF4D6D;border:1px solid rgba(255,77,109,.3)}
+  #marketSentimentTag.mixed{background:rgba(255,159,10,.15);color:#FF9F0A;border:1px solid rgba(255,159,10,.3)}
+  #marketSentimentTag.volatile{background:rgba(168,85,247,.15);color:#A855F7;border:1px solid rgba(168,85,247,.3)}
+
+  .quicknav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .qn{
+    background:var(--card);border:1px solid var(--border);border-radius:9px;
+    padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;
+    cursor:pointer;transition:.15s;
+  }
+  .qn:hover{border-color:rgba(99,102,241,.35);background:var(--card-2)}
+  .qn svg{width:18px;height:18px;color:#60a5fa}
+  .qn span{font-size:10.5px;color:var(--text-muted);text-align:center}
+
+  .comm-row{
+    display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;
+    background:var(--card);border:1px solid var(--border);margin-top:8px;cursor:pointer;
+    transition:.15s;
+  }
+  .comm-row:hover{background:var(--card-2)}
+  .comm-row .ic{
+    width:30px;height:30px;border-radius:7px;display:grid;place-items:center;flex-shrink:0;
+  }
+  .comm-row .ic svg{width:14px;height:14px}
+  .comm-row .ic.email{background:rgba(245,158,11,.15);color:#fbbf24}
+  .comm-row .ic.zoom{background:rgba(59,130,246,.15);color:#60a5fa}
+  .comm-row .ic.ai{background:rgba(139,92,246,.15);color:#a78bfa}
+  .comm-row .lbl{flex:1;font-size:12.5px;color:var(--text);font-weight:500}
+  .pillc{
+    font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;
+  }
+  .pillc.num{background:rgba(245,158,11,.18);color:#fbbf24}
+  .pillc.live{background:rgba(34,197,94,.15);color:#86efac;display:inline-flex;align-items:center;gap:4px}
+  .pillc.new{background:rgba(139,92,246,.18);color:#c4b5fd}
+  .pillc.live::before{
+    content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;
+    animation:pulse 1.6s infinite;
+  }
+
+  /* ===== ACTIVITY BAR ===== */
+  .activity{
+    grid-area:activity;border-top:1px solid var(--border);
+    background:var(--bg-2);display:flex;align-items:center;padding:0 22px;gap:16px;
+    overflow:hidden;
+  }
+  .activity-label{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#86efac;letter-spacing:.6px;flex-shrink:0}
+  .activity-track{flex:1;overflow:hidden;position:relative;height:44px}
+  .activity-list{
+    display:flex;align-items:center;gap:24px;height:100%;
+    animation:scroll 40s linear infinite;white-space:nowrap;
+  }
+  .activity-list:hover{animation-play-state:paused}
+  @keyframes scroll{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .ai-item{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;
+  }
+  .ai-item .ic{
+    width:24px;height:24px;border-radius:6px;display:grid;place-items:center;
+  }
+  .ai-item .ic svg{width:13px;height:13px}
+  .ai-item.ord .ic{background:rgba(34,197,94,.12);color:#4ade80}
+  .ai-item.pay .ic{background:rgba(139,92,246,.12);color:#a78bfa}
+  .ai-item.btc .ic{background:rgba(247,147,26,.15);color:#f7931a}
+  .ai-item.mdl .ic{background:rgba(168,85,247,.15);color:#c084fc}
+  .ai-item.eml .ic{background:rgba(59,130,246,.15);color:#60a5fa}
+  .ai-item .name{color:var(--text);font-weight:500}
+  .ai-item .time{color:var(--text-dim);font-size:11px;margin-left:4px}
+  .activity-link{display:inline-flex;align-items:center;gap:5px;color:#60a5fa;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}
+  .activity-link svg{width:13px;height:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- =============== BRAND BLOCK =============== -->
+  <div class="brand">
+    <img class="logo" src="LOGO%20FINAL.png" alt="Nexlytics" />
+  </div>
+
+  <!-- =============== TOP BAR =============== -->
+  <header class="topbar">
+    <div class="top-center">
+      <button class="pill"><i data-lucide="globe"></i><span>E-Commerce</span><i data-lucide="chevron-down" class="chev"></i></button>
+      <button class="pill"><i data-lucide="layout-grid"></i><span>Workspace</span><i data-lucide="chevron-down" class="chev"></i></button>
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input placeholder="Search anything..." />
+        <span class="kbd">⌘K</span>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="live-chip"><span class="dot-live"></span>LIVE</div>
+      <div class="icon-btn"><i data-lucide="bell"></i><span class="badge">8</span></div>
+      <div class="icon-btn"><i data-lucide="settings"></i></div>
+      <div class="avatar">AS</div>
+    </div>
+  </header>
+
+  <!-- =============== SIDEBAR =============== -->
+  <aside class="sidebar">
+    <div class="user-card">
+      <div class="av">AS</div>
+      <div class="meta">
+        <div class="n">Anton Suseno</div>
+        <div class="r">Data Scientist</div>
+      </div>
+      <i data-lucide="chevron-down" class="chev"></i>
+    </div>
+    <div class="user-status"><span class="dot-live"></span>System Live</div>
+
+    <div class="nav-section">
+      <div class="nav-title">Primary</div>
+      <div class="nav-item active"><i data-lucide="layout-dashboard"></i>Primary Monitor</div>
+      <div class="nav-item"><i data-lucide="bar-chart-3"></i>Dashboard Overview</div>
+      <div class="nav-item"><i data-lucide="layers"></i>Workspace Selector</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Realtime Analytics</div>
+      <div class="nav-item"><i data-lucide="trending-up"></i>Market Overview</div>
+      <div class="nav-item"><i data-lucide="line-chart"></i>Trading Monitor</div>
+      <div class="nav-item"><i data-lucide="briefcase"></i>Business Monitor</div>
+      <div class="nav-item"><i data-lucide="bell-ring"></i>Alerts &amp; Signals</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Upload Analytics</div>
+      <a href="upload-dataset.html" class="nav-item" style="text-decoration:none"><i data-lucide="upload"></i>Upload Dataset</a>
+      <div class="nav-item"><i data-lucide="git-branch"></i>Data Pipeline</div>
+      <div class="nav-item"><i data-lucide="shield-check"></i>Data Quality</div>
+      <div class="nav-item"><i data-lucide="history"></i>Processing History</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Business Intelligence</div>
+      <div class="nav-item"><i data-lucide="sparkles"></i>BI Builder</div>
+      <div class="nav-item"><i data-lucide="layout-grid"></i>Dashboards</div>
+      <div class="nav-item"><i data-lucide="file-text"></i>Reports</div>
+      <div class="nav-item"><i data-lucide="database"></i>SQL Builder</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Data Science &amp; ML</div>
+      <div class="nav-item"><i data-lucide="cpu"></i>AutoML Studio</div>
+      <div class="nav-item"><i data-lucide="boxes"></i>Models</div>
+      <div class="nav-item"><i data-lucide="flask-conical"></i>Experiments</div>
+      <div class="nav-item"><i data-lucide="target"></i>Predictions</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Research</div>
+      <div class="nav-item"><i data-lucide="book-open"></i>Research Hub</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">System</div>
+      <div class="nav-item"><i data-lucide="plug"></i>Integrations</div>
+      <div class="nav-item"><i data-lucide="key-round"></i>API Keys</div>
+      <div class="nav-item"><i data-lucide="settings"></i>Settings</div>
+    </div>
+  </aside>
+
+  <!-- =============== MAIN (Primary Monitor 12-col grid) =============== -->
+  <main class="main">
+    <div class="pm-grid">
+    <div class="main-head pm-header" style="grid-column:1/13">
+      <div class="title">
+        <h1>Primary Monitor <span style="color:var(--text-muted);font-weight:500">(E-Commerce)</span></h1>
+        <span class="live-tag"><span class="dot-live"></span>LIVE</span>
+      </div>
+      <div class="right">
+        <button class="pill"><span>This Month</span><i data-lucide="chevron-down" class="chev"></i></button>
+        <button class="icon-btn"><i data-lucide="calendar"></i></button>
+      </div>
+    </div>
+
+    <!-- KPI ROW -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">TOTAL REVENUE</div>
+          <div class="kpi-icon blue"><i data-lucide="dollar-sign"></i></div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-rev">Rp 80.1M</div>
+          <div class="kpi-delta"><i data-lucide="trending-up"></i><span id="d-rev">12.45%</span></div>
+        </div>
+        <div class="kpi-sub">vs last month (Rp 71.2M)</div>
+        <div class="kpi-spark"><canvas id="sp-rev"></canvas></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">TOTAL EXPENSE</div>
+          <div class="kpi-icon purple"><i data-lucide="receipt"></i></div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-exp">Rp 45.3M</div>
+          <div class="kpi-delta"><i data-lucide="trending-up"></i><span id="d-exp">8.32%</span></div>
+        </div>
+        <div class="kpi-sub">vs last month (Rp 41.8M)</div>
+        <div class="kpi-spark"><canvas id="sp-exp"></canvas></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">NET PROFIT</div>
+          <div class="kpi-icon green"><i data-lucide="trending-up"></i></div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-net">Rp 34.8M</div>
+          <div class="kpi-delta"><i data-lucide="trending-up"></i><span id="d-net">18.67%</span></div>
+        </div>
+        <div class="kpi-sub">vs last month (Rp 29.3M)</div>
+        <div class="kpi-spark"><canvas id="sp-net"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CASH FLOW (HIDDEN by default — moved to Workspace Selector custom widgets) -->
+    <div class="card cashflow" id="cashflowWidget" style="grid-column:1/13;display:none">
+      <div class="card-head cashflow-head">
+        <div style="display:flex;align-items:center;gap:18px">
+          <div class="card-title">CASH FLOW: <span class="sub">Revenue vs Expense</span></div>
+          <div class="legend">
+            <span class="legend-item"><span class="sw" style="background:#00D8FF"></span>Revenue (Inflow)</span>
+            <span class="legend-item"><span class="sw" style="background:#FF3B4A"></span>Expense (Outflow)</span>
+          </div>
+        </div>
+        <div class="right">
+          <span class="rt-pill"><span class="dot-live"></span>Realtime</span>
+          <div class="seg">
+            <div class="ic active"><i data-lucide="line-chart"></i></div>
+            <div class="ic"><i data-lucide="bar-chart-3"></i></div>
+            <div class="ic"><i data-lucide="activity"></i></div>
+          </div>
+          <button class="card-actions" onclick="toggleCashflowWidget(false)" title="Remove from view"><div class="ic"><i data-lucide="x"></i></div></button>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="cashflowChart"></canvas></div>
+    </div>
+
+    <!-- =============== TOP REGION FULL-WIDTH MAP CARD (Realtime Geo Intelligence) =============== -->
+    <div class="card map-card" style="grid-column:1/13">
+      <div class="card-head" style="position:relative;z-index:5;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="card-title">TOP REGION <span class="sub">(Revenue)</span></div>
+            <span class="rt-pill" style="padding:3px 8px;font-size:10px"><span class="dot-live"></span>LIVE</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Revenue distribution by region</div>
+        </div>
+        <div class="map-controls">
+          <span class="this-month-tag"><i data-lucide="calendar-check"></i>Current Month</span>
+          <div class="time-selector">
+            <button class="time-btn" id="monthBtn" onclick="toggleTimePicker('month')">
+              <i data-lucide="calendar"></i><span>Month</span><i data-lucide="chevron-down" class="chev-mini"></i>
+            </button>
+            <div class="time-picker" id="monthPicker"></div>
+          </div>
+          <div class="time-selector">
+            <button class="time-btn" id="yearBtn" onclick="toggleTimePicker('year')">
+              <i data-lucide="calendar-days"></i><span>Year</span><i data-lucide="chevron-down" class="chev-mini"></i>
+            </button>
+            <div class="time-picker" id="yearPicker"></div>
+          </div>
+          <div class="time-selector">
+            <button class="time-btn" id="locationBtn" onclick="toggleTimePicker('location')">
+              <i data-lucide="map-pin"></i><span>Location</span><i data-lucide="chevron-down" class="chev-mini"></i>
+            </button>
+            <div class="time-picker" id="locationPicker"></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-stage">
+        <div id="regionMap"></div>
+      </div>
+      <!-- Horizontal region strip at bottom: Jakarta | Jawa Timur | Jawa Barat | Banten -->
+      <div class="region-strip" id="regionStrip"></div>
+      <div class="region-foot" style="margin-top:6px;padding:0 6px">
+        <span class="live-mark">Live Data Update · every 5 seconds</span>
+        <span id="regionUpdated">Updated 0s ago</span>
+      </div>
+    </div>
+
+    <!-- TRIPLE CARDS -->
+    <div class="triple" style="grid-column:1/13">
+      <div class="card donut-card">
+        <div class="card-head">
+          <div class="card-title">CHANNEL PERFORMANCE</div>
+        </div>
+        <div class="donut-body">
+          <div class="donut-canvas">
+            <canvas id="channelDonut"></canvas>
+          </div>
+          <div class="legend-list">
+            <div class="row"><span class="lbl"><span class="sw" style="background:#00E676"></span>Tokopedia</span><span class="val">39%</span></div>
+            <div class="row"><span class="lbl"><span class="sw" style="background:#FF7A00"></span>Shopee</span><span class="val">29%</span></div>
+            <div class="row"><span class="lbl"><span class="sw" style="background:#007BFF"></span>Website</span><span class="val">18%</span></div>
+            <div class="row"><span class="lbl"><span class="sw" style="background:#6F7D93"></span>Other</span><span class="val">14%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">TOP PRODUCTS</div>
+          <div class="card-actions"><div class="ic"><i data-lucide="more-horizontal"></i></div></div>
+        </div>
+        <div class="product-list">
+          <div class="product-row">
+            <div class="ic"><i data-lucide="shirt"></i></div>
+            <div class="pn">Polo Shirt</div>
+            <div class="bar"><div style="width:100%"></div></div>
+            <div class="v">4.2M</div>
+          </div>
+          <div class="product-row">
+            <div class="ic"><i data-lucide="square"></i></div>
+            <div class="pn">Pants</div>
+            <div class="bar"><div style="width:90%"></div></div>
+            <div class="v">3.8M</div>
+          </div>
+          <div class="product-row">
+            <div class="ic"><i data-lucide="footprints"></i></div>
+            <div class="pn">Shoes</div>
+            <div class="bar"><div style="width:73%"></div></div>
+            <div class="v">3.1M</div>
+          </div>
+          <div class="product-row">
+            <div class="ic"><i data-lucide="package"></i></div>
+            <div class="pn">Jacket</div>
+            <div class="bar"><div style="width:62%"></div></div>
+            <div class="v">2.6M</div>
+          </div>
+          <div class="product-row">
+            <div class="ic"><i data-lucide="watch"></i></div>
+            <div class="pn">Accessories</div>
+            <div class="bar"><div style="width:45%"></div></div>
+            <div class="v">1.9M</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPENSE BREAKDOWN (3rd card in triple) -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">EXPENSE BREAKDOWN</div>
+          <div class="card-actions"><div class="ic"><i data-lucide="more-vertical"></i></div></div>
+        </div>
+        <div class="expense-body">
+          <div class="donut-canvas" style="width:112px;height:112px">
+            <canvas id="expenseDonut"></canvas>
+            <div class="ctr">
+              <div>
+                <div class="v" style="font-size:12px">Rp 45.3M</div>
+                <div class="l">Total Expense</div>
+              </div>
+            </div>
+          </div>
+          <div class="legend-table">
+            <div class="row"><span class="sw" style="background:#8B3DFF"></span><span class="lbl">Operational</span><span class="pct">40%</span><span class="v">Rp 18.1M</span></div>
+            <div class="row"><span class="sw" style="background:#007BFF"></span><span class="lbl">Marketing</span><span class="pct">30%</span><span class="v">Rp 13.6M</span></div>
+            <div class="row"><span class="sw" style="background:#FFC83D"></span><span class="lbl">Logistics</span><span class="pct">20%</span><span class="v">Rp 9.1M</span></div>
+            <div class="row"><span class="sw" style="background:#00E676"></span><span class="lbl">Other</span><span class="pct">10%</span><span class="v">Rp 4.5M</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT + NEXA INSIGHT (full-width, live AI-driven) -->
+    <div class="card" style="grid-column:1/13">
+      <div class="card-head">
+        <div class="card-title">ALERT + NEXA INSIGHT</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="rt-pill" style="padding:3px 8px;font-size:10px"><span class="dot-live"></span>Realtime</span>
+          <div class="card-actions"><div class="ic"><i data-lucide="more-horizontal"></i></div></div>
+        </div>
+      </div>
+      <div class="alert-card">
+        <div class="alert-box">
+          <div class="ttl"><i data-lucide="alert-triangle"></i>ALERT</div>
+          <div id="alertList"></div>
+          <div class="alert-severity">Severity: <span class="badge-sev" id="severityBadge">Medium</span></div>
+        </div>
+        <div class="insight-box">
+          <div class="ttl"><i data-lucide="sparkles"></i>NEXA INSIGHT</div>
+          <p id="insightText">Analyzing realtime signals from your widgets and global market...</p>
+          <div class="insight-tags" id="insightTags"></div>
+          <button class="vbtn">View Detail</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTION (full-width) -->
+    <div class="quick" style="grid-column:1/13">
+      <div class="lbl">QUICK ACTION</div>
+      <button class="qbtn"><i data-lucide="file-text"></i>View Report</button>
+      <button class="qbtn"><i data-lucide="layout-dashboard"></i>Open BI</button>
+      <button class="qbtn"><i data-lucide="download"></i>Export Data</button>
+      <button class="qbtn"><i data-lucide="alert-triangle"></i>Investigate Alert</button>
+    </div>
+    </div><!-- /pm-grid -->
+  </main>
+
+  <!-- =============== GLOBAL DOCK =============== -->
+  <aside class="dock">
+    <div class="dock-head">
+      <h3>GLOBAL DOCK</h3>
+      <i data-lucide="settings-2" style="width:14px;height:14px;color:var(--text-muted);cursor:pointer"></i>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="trending-up" style="color:#22c55e"></i>LIVE MARKET</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="market-list"></div>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="bitcoin" style="color:#f7931a"></i>CRYPTO BOARD</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="crypto-list"></div>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="banknote" style="color:#3b82f6"></i>CURRENCY</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="currency-list"></div>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l">MARKET SUMMARY</span>
+        <span class="ic" id="marketSentimentTag">Mixed</span>
+      </div>
+      <div class="summary">
+        <div class="summary-content">
+          <div class="summary-mover-list" id="marketMovers"></div>
+          <p id="marketSummaryText">Analyzing realtime market signals...</p>
+          <div class="summary-foot">
+            <span class="sm-live"><span class="sm-dot"></span>Realtime sync</span>
+            <span id="marketUpdated">Updated 0s ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head"><span class="l">QUICK NAVIGATION</span></div>
+      <div class="quicknav">
+        <div class="qn"><i data-lucide="activity"></i><span>Monitor</span></div>
+        <div class="qn"><i data-lucide="upload"></i><span>Upload</span></div>
+        <div class="qn"><i data-lucide="layout-grid"></i><span>BI Builder</span></div>
+        <div class="qn"><i data-lucide="cpu"></i><span>AutoML</span></div>
+        <div class="qn"><i data-lucide="search"></i><span>Research</span></div>
+      </div>
+    </div>
+
+    <div class="dock-section">
+      <div class="ds-head"><span class="l">COMMUNICATIONS</span></div>
+      <div class="comm-row">
+        <div class="ic email"><i data-lucide="mail"></i></div>
+        <div class="lbl">Email</div>
+        <span class="pillc num">12</span>
+      </div>
+      <div class="comm-row">
+        <div class="ic zoom"><i data-lucide="video"></i></div>
+        <div class="lbl">Zoom Meetings</div>
+        <span class="pillc live">2 Live</span>
+      </div>
+      <div class="comm-row">
+        <div class="ic ai"><i data-lucide="sparkles"></i></div>
+        <div class="lbl">Ask Nexa</div>
+        <span class="pillc new">New</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =============== ACTIVITY BAR =============== -->
+  <footer class="activity">
+    <div class="activity-label"><span class="dot-live"></span>LIVE ACTIVITY</div>
+    <div class="activity-track">
+      <div class="activity-list" id="activity-list"></div>
+    </div>
+    <div class="activity-link">View All Activity <i data-lucide="chevron-right"></i></div>
+  </footer>
+
+</div>
+
+<script>
+  /* ===== Lucide ===== */
+  lucide.createIcons();
+
+  /* ===== Helpers ===== */
+  const fmt = (v, d=1) => 'Rp ' + v.toFixed(d) + 'M';
+  const rand = (min, max) => Math.random() * (max - min) + min;
+
+  /* ===== KPI Sparklines ===== */
+  function makeSpark(id, color, fill, data){
+    const ctx = document.getElementById(id);
+    return new Chart(ctx, {
+      type:'line',
+      data:{
+        labels: data.map((_,i)=>i),
+        datasets:[{
+          data,
+          borderColor:color,
+          backgroundColor:fill,
+          pointRadius:1.2,
+          pointBackgroundColor:color,
+          borderWidth:2,
+          tension:.35,
+          fill:true,
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{enabled:false}},
+        scales:{x:{display:false},y:{display:false}},
+        animation:{duration:600},
+        layout:{padding:0}
+      }
+    });
+  }
+  const baseRev = Array.from({length:24},(_,i)=>62 + Math.sin(i/3)*4 + i*.6 + rand(-1.2,1.2));
+  const baseExp = Array.from({length:24},(_,i)=>32 + Math.cos(i/4)*3 + i*.4 + rand(-1,1));
+  const baseNet = baseRev.map((v,i)=> v - baseExp[i]);
+
+  const spRev = makeSpark('sp-rev', '#0EA5FF', 'rgba(14,165,255,.20)', baseRev);
+  const spExp = makeSpark('sp-exp', '#A855F7', 'rgba(168,85,247,.20)', baseExp);
+  const spNet = makeSpark('sp-net', '#22C55E', 'rgba(34,197,94,.20)', baseNet);
+
+  /* ===== Cash flow main chart ===== */
+  const days = Array.from({length:30},(_,i)=> (i+1));
+  const revSeries = days.map((_,i)=> 60 + Math.sin(i/3)*8 + i*1.6 + rand(-3,3))
+                        .map(v=> Math.max(40, v*1e6));
+  const expSeries = days.map((_,i)=> 30 + Math.cos(i/4)*5 + i*0.7 + rand(-2,2))
+                        .map(v=> Math.max(15, v*1e6));
+
+  const cfCtx = document.getElementById('cashflowChart');
+  const gradRev = cfCtx.getContext('2d').createLinearGradient(0,0,0,260);
+  gradRev.addColorStop(0,'rgba(14,165,255,.55)');
+  gradRev.addColorStop(1,'rgba(14,165,255,0)');
+  const gradExp = cfCtx.getContext('2d').createLinearGradient(0,0,0,260);
+  gradExp.addColorStop(0,'rgba(239,68,68,.45)');
+  gradExp.addColorStop(1,'rgba(239,68,68,0)');
+
+  window.cashflowChart = new Chart(cfCtx,{
+    type:'line',
+    data:{
+      labels:days,
+      datasets:[
+        {label:'Revenue',data:revSeries,borderColor:'#0EA5FF',backgroundColor:gradRev,
+         fill:true,tension:.4,pointRadius:2.4,pointBackgroundColor:'#0EA5FF',pointBorderColor:'#060B14',pointBorderWidth:1,borderWidth:2},
+        {label:'Expense',data:expSeries,borderColor:'#EF4444',backgroundColor:gradExp,
+         fill:true,tension:.4,pointRadius:2.4,pointBackgroundColor:'#EF4444',pointBorderColor:'#060B14',pointBorderWidth:1,borderWidth:2},
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#0d1220',borderColor:'rgba(255,255,255,.12)',borderWidth:1,
+          titleColor:'#fff',bodyColor:'#cbd5e1',padding:10,
+          callbacks:{
+            title:(items)=> items[0].label + ' May',
+            label:(c)=> c.dataset.label+': Rp '+(c.parsed.y/1e6).toFixed(2)+'M'
+          }
+        }
+      },
+      scales:{
+        x:{
+          grid:{color:'rgba(255,255,255,0.05)',drawBorder:false},
+          ticks:{color:'#64748B',font:{size:10.5},
+            callback:function(v,i){
+              const m={0:'1 May',4:'5 May',9:'10 May',14:'15 May',19:'20 May',24:'25 May',29:'30 May'};
+              return m[i]||'';}
+          }
+        },
+        y:{
+          grid:{color:'rgba(255,255,255,0.05)',drawBorder:false},
+          ticks:{color:'#64748B',font:{size:10.5},stepSize:30e6,
+            callback:(v)=> (v/1e6).toFixed(0)+'M'},
+          min:0,max:120e6
+        }
+      },
+      animation:{duration:800}
+    }
+  });
+
+  /* ===== Donuts ===== */
+  function donut(id, data, colors, opts={}){
+    return new Chart(document.getElementById(id),{
+      type:'doughnut',
+      data:{datasets:[{data,backgroundColor:colors,borderWidth:0,hoverOffset:6}]},
+      options:{
+        cutout: opts.cutout || '70%',
+        plugins:{legend:{display:false},tooltip:{enabled:true,
+          backgroundColor:'#0d1220',borderColor:'rgba(255,255,255,.12)',borderWidth:1,
+          titleColor:'#fff',bodyColor:'#cbd5e1',padding:8,
+        }},
+        responsive:true,maintainAspectRatio:false
+      }
+    });
+  }
+  window.channelDonutChart = donut('channelDonut',[39,29,18,14],['#00E676','#FF7A00','#007BFF','#6F7D93'],{cutout:'68%'});
+  window.expenseDonutChart = donut('expenseDonut',[40,30,20,10],['#8B3DFF','#007BFF','#FFC83D','#00E676'],{cutout:'72%'});
+
+  /* ===== Channel Performance Realtime (5s) ===== */
+  const channels = [
+    {name:'Tokopedia',pct:39,color:'#00E676'},
+    {name:'Shopee',pct:29,color:'#FF7A00'},
+    {name:'Website',pct:18,color:'#007BFF'},
+    {name:'Other',pct:14,color:'#6F7D93'},
+  ];
+  function renderChannels(){
+    const total = channels.reduce((s,c)=>s+c.pct,0);
+    channels.forEach(c=>c._n = +(c.pct/total*100).toFixed(1));
+    window.channelDonutChart.data.datasets[0].data = channels.map(c=>c._n);
+    window.channelDonutChart.update('none');
+    const wrap = document.querySelector('.donut-card .legend-list');
+    if(wrap) wrap.innerHTML = channels.map(c=>`
+      <div class="row"><span class="lbl"><span class="sw" style="background:${c.color}"></span>${c.name}</span><span class="val">${c._n.toFixed(0)}%</span></div>
+    `).join('');
+  }
+  setInterval(()=>{
+    channels.forEach(c=>{
+      c.pct = Math.max(2, c.pct + (Math.random()-0.5)*1.6);
+    });
+    renderChannels();
+  }, 5000);
+  renderChannels();
+
+  /* ===== Top Products Realtime (5s) ===== */
+  const products = [
+    {name:'Polo Shirt',rev:4.2,icon:'shirt',max:5.0},
+    {name:'Pants',rev:3.8,icon:'square',max:5.0},
+    {name:'Shoes',rev:3.1,icon:'footprints',max:5.0},
+    {name:'Jacket',rev:2.6,icon:'package',max:5.0},
+    {name:'Accessories',rev:1.9,icon:'watch',max:5.0},
+  ];
+  function renderProducts(){
+    products.sort((a,b)=>b.rev-a.rev);
+    const list = document.querySelector('.product-list');
+    if(!list) return;
+    const peak = Math.max(...products.map(p=>p.rev));
+    list.innerHTML = products.map(p=>`
+      <div class="product-row">
+        <div class="ic"><i data-lucide="${p.icon}"></i></div>
+        <div class="pn">${p.name}</div>
+        <div class="bar"><div style="width:${(p.rev/peak*100).toFixed(0)}%"></div></div>
+        <div class="v">${p.rev.toFixed(1)}M</div>
+      </div>
+    `).join('');
+    lucide.createIcons();
+  }
+  setInterval(()=>{
+    products.forEach(p=>{
+      p.rev = Math.max(0.4, p.rev + (Math.random()-0.5)*0.4);
+    });
+    renderProducts();
+  }, 5000);
+  renderProducts();
+
+  /* ===== Expense Breakdown Realtime (5s) ===== */
+  const expenses = [
+    {name:'Operational',pct:40,color:'#8B3DFF'},
+    {name:'Marketing',pct:30,color:'#007BFF'},
+    {name:'Logistics',pct:20,color:'#FFC83D'},
+    {name:'Other',pct:10,color:'#00E676'},
+  ];
+  let expenseTotal = 45.3;
+  function renderExpense(){
+    const total = expenses.reduce((s,e)=>s+e.pct,0);
+    expenses.forEach(e=>{
+      e._n = +(e.pct/total*100).toFixed(1);
+      e._amt = +(expenseTotal * e._n / 100).toFixed(1);
+    });
+    window.expenseDonutChart.data.datasets[0].data = expenses.map(e=>e._n);
+    window.expenseDonutChart.update('none');
+    const tbl = document.querySelector('.legend-table');
+    if(tbl) tbl.innerHTML = expenses.map(e=>`
+      <div class="row"><span class="sw" style="background:${e.color}"></span><span class="lbl">${e.name}</span><span class="pct">${e._n.toFixed(0)}%</span><span class="v">Rp ${e._amt.toFixed(1)}M</span></div>
+    `).join('');
+    const ctr = document.querySelector('.expense-body .donut-canvas .ctr .v');
+    if(ctr) ctr.textContent = 'Rp '+expenseTotal.toFixed(1)+'M';
+  }
+  setInterval(()=>{
+    expenses.forEach(e=>{
+      e.pct = Math.max(3, e.pct + (Math.random()-0.5)*1.4);
+    });
+    expenseTotal = Math.max(35, expenseTotal + (Math.random()-0.5)*0.8);
+    renderExpense();
+  }, 5000);
+  renderExpense();
+
+  /* Market Summary realtime engine — relocated below to run after markets data exists */
+
+  /* ===== Markets / Crypto / Currency: live data ===== */
+  const flag = (code) => {
+    const map = {US:'🇺🇸',JP:'🇯🇵',EU:'🇪🇺',GB:'🇬🇧',ID:'🇮🇩',SG:'🇸🇬'};
+    return map[code]||'';
+  };
+  function mini(color){
+    const pts = Array.from({length:14},()=> rand(0,1));
+    let path = '';
+    pts.forEach((y,i)=>{
+      const x = (i/13)*30;
+      const yy = 14 - y*12;
+      path += (i===0?'M':'L')+x.toFixed(1)+','+yy.toFixed(1)+' ';
+    });
+    return `<svg class="mini" viewBox="0 0 30 14"><path d="${path}" fill="none" stroke="${color}" stroke-width="1.2"/></svg>`;
+  }
+  const markets = [
+    {flag:'US',name:'NASDAQ', px:16823.17, chg:1.20, dir:'up'},
+    {flag:'US',name:'S&P 500',px:5318.94, chg:0.84, dir:'up'},
+    {flag:'JP',name:'NIKKEI 225',px:38834.25,chg:-0.40,dir:'dn'},
+    {flag:'US',name:'DOW JONES',px:39512.42,chg:0.55,dir:'up'},
+    {flag:'GB',name:'FTSE 100',px:8275.40,chg:-0.18,dir:'dn'},
+    {flag:'EU',name:'DAX',px:18420.15,chg:0.33,dir:'up'},
+    {flag:'JP',name:'TOPIX',px:2810.62,chg:-0.22,dir:'dn'},
+    {flag:'ID',name:'IDX COMP',px:7245.18,chg:0.42,dir:'up'},
+    {flag:'SG',name:'STI',px:3411.90,chg:0.15,dir:'up'},
+  ];
+  const cryptos = [
+    {sym:'BTC',pair:'BTC / USD',px:66842.21,chg:-1.35,dir:'dn',cls:'btc',tk:'₿'},
+    {sym:'ETH',pair:'ETH / USD',px:3421.87,chg:2.10,dir:'up',cls:'eth',tk:'Ξ'},
+    {sym:'SOL',pair:'SOL / USD',px:165.24,chg:0.90,dir:'up',cls:'sol',tk:'◎'},
+    {sym:'BNB',pair:'BNB / USD',px:592.40,chg:-0.42,dir:'dn',cls:'btc',tk:'B'},
+    {sym:'XRP',pair:'XRP / USD',px:0.5188,chg:1.85,dir:'up',cls:'eth',tk:'X'},
+    {sym:'ADA',pair:'ADA / USD',px:0.4621,chg:-0.95,dir:'dn',cls:'sol',tk:'A'},
+    {sym:'DOGE',pair:'DOGE / USD',px:0.1456,chg:3.20,dir:'up',cls:'btc',tk:'D'},
+    {sym:'AVAX',pair:'AVAX / USD',px:34.18,chg:1.10,dir:'up',cls:'eth',tk:'V'},
+    {sym:'MATIC',pair:'MATIC / USD',px:0.7234,chg:-0.65,dir:'dn',cls:'sol',tk:'M'},
+  ];
+  const currencies = [
+    {flag:'US',name:'USD → IDR',px:15800,chg:0.24,dir:'up'},
+    {flag:'EU',name:'EUR → IDR',px:17120,chg:0.31,dir:'up'},
+    {flag:'JP',name:'JPY → IDR',px:105.00,chg:-0.10,dir:'dn'},
+    {flag:'SG',name:'SGD → IDR',px:11720,chg:0.18,dir:'up'},
+    {flag:'GB',name:'GBP → IDR',px:20180,chg:0.42,dir:'up'},
+    {flag:'JP',name:'CNY → IDR',px:2185,chg:-0.08,dir:'dn'},
+    {flag:'EU',name:'AUD → IDR',px:10520,chg:0.22,dir:'up'},
+    {flag:'GB',name:'CHF → IDR',px:17640,chg:0.15,dir:'up'},
+  ];
+
+  // See All expansion state
+  const dockExpanded = {market:false, crypto:false, currency:false};
+
+  function renderMarkets(){
+    const list = dockExpanded.market ? markets : markets.slice(0,3);
+    document.getElementById('market-list').innerHTML = list.map(m=>`
+      <div class="market-row">
+        <span class="flag">${flag(m.flag)}</span>
+        <span class="ticker-name">${m.name}</span>
+        <span class="px">${m.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+        <span class="chg ${m.dir}">${m.dir==='up'?'▲':'▼'} ${Math.abs(m.chg).toFixed(2)}%</span>
+        ${mini(m.dir==='up'?'#22c55e':'#ef4444')}
+      </div>`).join('');
+  }
+  function renderCrypto(){
+    const list = dockExpanded.crypto ? cryptos : cryptos.slice(0,3);
+    document.getElementById('crypto-list').innerHTML = list.map(c=>`
+      <div class="market-row">
+        <span class="crypto-icon ${c.cls}">${c.tk}</span>
+        <span class="ticker-name">${c.pair}</span>
+        <span class="px">${c.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:c.px<10?4:2})}</span>
+        <span class="chg ${c.dir}">${c.dir==='up'?'▲':'▼'} ${Math.abs(c.chg).toFixed(2)}%</span>
+        ${mini(c.dir==='up'?'#22c55e':'#ef4444')}
+      </div>`).join('');
+  }
+  function renderCurrency(){
+    const list = dockExpanded.currency ? currencies : currencies.slice(0,4);
+    document.getElementById('currency-list').innerHTML = list.map(c=>`
+      <div class="market-row">
+        <span class="flag">${flag(c.flag)}</span>
+        <span class="ticker-name">${c.name}</span>
+        <span class="px">${c.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+        <span class="chg ${c.dir}">${c.dir==='up'?'▲':'▼'} ${Math.abs(c.chg).toFixed(2)}%</span>
+        ${mini(c.dir==='up'?'#22c55e':'#ef4444')}
+      </div>`).join('');
+  }
+  renderMarkets();renderCrypto();renderCurrency();
+
+  /* ===== MARKET SUMMARY — Realtime Engine ===== */
+  // Pulls live data from markets[], cryptos[], currencies[] every 5s and synthesizes:
+  //   - Top 3 movers (sorted by absolute % change)
+  //   - Sentiment label (Bullish/Bearish/Mixed/Volatile) based on aggregate direction
+  //   - Dynamic insight text reflecting actual current state
+  let marketSummaryUpdatedAt = Date.now();
+  const summaryNarratives = {
+    bullish: [
+      'Risk-on momentum across global indices. {leader} leading the rally — exposure favors equities.',
+      '{leader} surging {pct}%. Broad strength suggests sector rotation underway.',
+      'Bullish breadth confirmed. Watch for follow-through into Asian session.',
+    ],
+    bearish: [
+      'Risk-off pressure building. {leader} dropping {pct}% — defensive posture recommended.',
+      '{leader} under pressure. Hedge exposure or reduce leveraged positions.',
+      'Bearish signals dominating. Monitor support levels closely.',
+    ],
+    mixed: [
+      'Mixed signals across asset classes. {leader} moving {pct}% — wait for clearer direction.',
+      'Cross-currents in the market. Selectivity matters more than directionality.',
+      'Sentiment uncertain. Active rebalancing may capture short-term opportunities.',
+    ],
+    volatile: [
+      '{leader} volatile at {pct}%. Crypto turbulence rippling into broader sentiment.',
+      'High volatility regime. Reduce position size, monitor cash buffer.',
+      'Sharp moves detected. Reassess stops and risk parameters.',
+    ],
+  };
+
+  function pickNarrative(category, leader, pct){
+    const arr = summaryNarratives[category] || summaryNarratives.mixed;
+    const tpl = arr[Math.floor(Math.random()*arr.length)];
+    return tpl.replace('{leader}', leader).replace('{pct}', pct.toFixed(2));
+  }
+
+  function classifySentiment(){
+    // Aggregate direction across markets + cryptos + currencies
+    const all = [...markets, ...cryptos, ...currencies];
+    const ups = all.filter(x=>x.dir==='up').length;
+    const dns = all.filter(x=>x.dir==='dn').length;
+    const total = ups + dns;
+    const upRatio = ups / Math.max(1,total);
+    // Volatility: any single asset with abs change > 2.5%
+    const maxAbs = Math.max(...all.map(x=>Math.abs(x.chg)));
+    if(maxAbs > 2.5) return 'volatile';
+    if(upRatio > 0.62) return 'bullish';
+    if(upRatio < 0.38) return 'bearish';
+    return 'mixed';
+  }
+
+  function getTopMovers(n=3){
+    const all = [
+      ...markets.map(m=>({...m, _kind:'market', _key:m.name})),
+      ...cryptos.map(c=>({...c, _kind:'crypto', _key:c.pair})),
+      ...currencies.map(c=>({...c, _kind:'currency', _key:c.name})),
+    ];
+    return all.sort((a,b)=>Math.abs(b.chg)-Math.abs(a.chg)).slice(0,n);
+  }
+
+  function renderMarketSummary(){
+    const movers = getTopMovers(3);
+    const sentiment = classifySentiment();
+    const leader = movers[0];
+
+    // Sentiment tag
+    const tag = document.getElementById('marketSentimentTag');
+    if(tag){
+      const labels = {bullish:'Bullish',bearish:'Bearish',mixed:'Mixed',volatile:'Volatile'};
+      tag.textContent = labels[sentiment];
+      tag.className = 'ic '+sentiment;
+    }
+
+    // Top movers list
+    const moversEl = document.getElementById('marketMovers');
+    if(moversEl){
+      moversEl.innerHTML = movers.map(m=>{
+        const color = m.dir==='up' ? '#00FF85' : '#FF4D6D';
+        const arrow = m.dir==='up' ? '▲' : '▼';
+        const px = m.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits: m.px<10?4:2});
+        return `<div class="sm-mover">
+          <span class="sm-icon" style="color:${color}"></span>
+          <span><span class="sm-name">${m._key}</span> <span class="sm-px">${px}</span></span>
+          <span class="sm-chg ${m.dir}">${arrow} ${Math.abs(m.chg).toFixed(2)}%</span>
+        </div>`;
+      }).join('');
+    }
+
+    // Insight text with smooth refresh
+    const txtEl = document.getElementById('marketSummaryText');
+    if(txtEl && leader){
+      txtEl.classList.add('refresh');
+      setTimeout(()=>{
+        txtEl.textContent = pickNarrative(sentiment, leader._key, Math.abs(leader.chg));
+        txtEl.classList.remove('refresh');
+      }, 200);
+    }
+
+    marketSummaryUpdatedAt = Date.now();
+  }
+  // Updated timestamp ticker
+  setInterval(()=>{
+    const sec = Math.floor((Date.now()-marketSummaryUpdatedAt)/1000);
+    const el = document.getElementById('marketUpdated');
+    if(el) el.textContent = `Updated ${sec}s ago`;
+  }, 1000);
+  // Initial + periodic
+  renderMarketSummary();
+  setInterval(renderMarketSummary, 5000);
+
+  /* ===== See All Toggle Handler ===== */
+  function setupSeeAllToggle(){
+    const seeAllSpans = document.querySelectorAll('.dock-section .ds-head .ic');
+    seeAllSpans.forEach(span=>{
+      const sectionLabel = span.closest('.ds-head').querySelector('.l')?.textContent.trim();
+      let key = null;
+      if(sectionLabel?.includes('LIVE MARKET')) key = 'market';
+      else if(sectionLabel?.includes('CRYPTO BOARD')) key = 'crypto';
+      else if(sectionLabel?.includes('CURRENCY')) key = 'currency';
+      if(!key) return;
+      span.style.cursor = 'pointer';
+      span.addEventListener('click',()=>{
+        dockExpanded[key] = !dockExpanded[key];
+        span.textContent = dockExpanded[key] ? 'Show less' : 'See all';
+        if(key==='market') renderMarkets();
+        else if(key==='crypto') renderCrypto();
+        else renderCurrency();
+      });
+    });
+  }
+  setupSeeAllToggle();
+
+  /* ===== Optional: Real CoinGecko crypto data (free, no key) ===== */
+  async function fetchRealCrypto(){
+    try{
+      const ids = 'bitcoin,ethereum,solana,binancecoin,ripple,cardano,dogecoin,avalanche-2,matic-network';
+      const r = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&order=market_cap_desc&per_page=10&price_change_percentage=24h`);
+      if(!r.ok) return;
+      const data = await r.json();
+      const map = {bitcoin:0,ethereum:1,solana:2,binancecoin:3,ripple:4,cardano:5,dogecoin:6,'avalanche-2':7,'matic-network':8};
+      data.forEach(coin=>{
+        const idx = map[coin.id];
+        if(idx === undefined || !cryptos[idx]) return;
+        cryptos[idx].px = coin.current_price;
+        cryptos[idx].chg = coin.price_change_percentage_24h || 0;
+        cryptos[idx].dir = (coin.price_change_percentage_24h||0) >= 0 ? 'up' : 'dn';
+      });
+      renderCrypto();
+    } catch(e){ /* silently fall back to simulation */ }
+  }
+  fetchRealCrypto();
+  setInterval(fetchRealCrypto, 60000); // refresh every 60s
+
+  /* ===== TOP REGION — Dotted World Map (D3 + TopoJSON, Træfik-style) ===== */
+  const regionData = [
+    {id:'jakarta',name:'Jakarta',lat:-6.2088,lng:106.8456,revenue:24500000,growth:12.4,trend:'up',color:'#00E5FF'},
+    {id:'jabar',name:'Jawa Barat',lat:-6.9175,lng:107.6191,revenue:18200000,growth:8.7,trend:'up',color:'#A855F7'},
+    {id:'jatim',name:'Jawa Timur',lat:-7.2575,lng:112.7521,revenue:14800000,growth:-3.6,trend:'down',color:'#1D9BFF'},
+    {id:'banten',name:'Banten',lat:-6.4058,lng:106.0640,revenue:9300000,growth:4.2,trend:'up',color:'#FF9F0A'},
+    {id:'bali',name:'Bali',lat:-8.4095,lng:115.1889,revenue:7300000,growth:6.8,trend:'up',color:'#00FF85'},
+  ];
+  let regionLastEvent = null;
+  let regionProjection = null;
+  let regionSvgRoot = null;
+
+  function fmtRupiahCompact(v){
+    if(v >= 1e9) return 'Rp '+(v/1e9).toFixed(1)+'B';
+    if(v >= 1e6) return 'Rp '+(v/1e6).toFixed(1)+'M';
+    if(v >= 1e3) return 'Rp '+(v/1e3).toFixed(1)+'K';
+    return 'Rp '+Math.round(v);
+  }
+
+  /* ===== Mapbox GL JS Dark Realtime Map ===== */
+  mapboxgl.accessToken = 'pk.eyJ1IjoibmV4dXNzdHVkaW8iLCJhIjoiY21vdGl0cmhqMDRqMjJ2bjBnZTVpNnM2ZCJ9.WuafGj1biICWxe_3M-QwIA';
+
+  const regionMap = new mapboxgl.Map({
+    container:'regionMap',
+    style:'mapbox://styles/mapbox/standard',
+    center:[118.5,-2.5],
+    zoom:4.2,
+    pitch:0,
+    bearing:0,
+    interactive:true,
+    attributionControl:false,
+    cooperativeGestures:false,
+  });
+  // Apply night preset once style is loaded for that dark + city lights look
+  regionMap.on('style.load', () => {
+    try {
+      regionMap.setConfigProperty('basemap', 'lightPreset', 'night');
+      regionMap.setConfigProperty('basemap', 'showPlaceLabels', true);
+      regionMap.setConfigProperty('basemap', 'showRoadLabels', false);
+      regionMap.setConfigProperty('basemap', 'showPointOfInterestLabels', false);
+      regionMap.setConfigProperty('basemap', 'showTransitLabels', false);
+    } catch(e) { console.warn('Mapbox config preset not applied', e); }
+  });
+  regionMap.scrollZoom.disable();
+  regionMap.boxZoom.disable();
+  regionMap.doubleClickZoom.disable();
+  // Add zoom controls bottom-right
+  regionMap.addControl(new mapboxgl.NavigationControl({showCompass:false,visualizePitch:false}),'bottom-right');
+
+  let regionMarkers = [];
+  let regionPopup = null;
+
+  function buildMarkers(){
+    regionMarkers.forEach(m=>m.remove());
+    regionMarkers = regionData.map(r=>{
+      const el = document.createElement('div');
+      el.className = 'mb-marker-el';
+      el.style.color = r.color;
+      el.innerHTML = `
+        <div class="mb-pulse"></div>
+        <div class="mb-halo"></div>
+        <div class="mb-dot"></div>
+      `;
+      const marker = new mapboxgl.Marker({element:el,anchor:'center'})
+        .setLngLat([r.lng,r.lat])
+        .addTo(regionMap);
+      // Hover popup
+      el.addEventListener('mouseenter',()=>{
+        if(regionPopup) regionPopup.remove();
+        const trendArrow = r.trend==='up'?'▲':'▼';
+        const trendColor = r.trend==='up'?'#00FF85':'#FF4D6D';
+        const html = `<div class="mb-popup" style="border-color:${r.color};box-shadow:0 0 18px ${r.color}55">
+          <div class="mb-pop-name">${r.name}</div>
+          <div class="mb-pop-rev" style="color:${r.color}">${fmtRupiahCompact(r.revenue)}</div>
+          <div class="mb-pop-grow" style="color:${trendColor}">${trendArrow} ${Math.abs(r.growth).toFixed(1)}%</div>
+        </div>`;
+        regionPopup = new mapboxgl.Popup({closeButton:false,closeOnClick:false,offset:20,className:'mb-nexa-popup'})
+          .setLngLat([r.lng,r.lat]).setHTML(html).addTo(regionMap);
+      });
+      el.addEventListener('mouseleave',()=>{
+        if(regionPopup){regionPopup.remove();regionPopup=null}
+      });
+      return marker;
+    });
+  }
+
+  regionMap.on('load',()=>{
+    buildMarkers();
+  });
+
+  function updateMarkerData(){
+    // Markers themselves don't have text; tooltip content recalculated on hover
+    // Update colors only if needed (region color stays same per region)
+  }
+
+  function renderRegions(){
+    regionData.sort((a,b)=>b.revenue-a.revenue);
+    // Horizontal region strip (top 4: Jakarta | Jawa Barat | Jawa Timur | Banten)
+    const strip = document.getElementById('regionStrip');
+    if(strip) strip.innerHTML = regionData.slice(0,4).map((r,i)=>`
+      <div class="strip-card">
+        <div class="sdot" style="color:${r.color}"></div>
+        <div class="sinfo">
+          <div class="nm">${r.name}</div>
+          <div class="rev" style="color:${r.color}">${fmtRupiahCompact(r.revenue)}</div>
+        </div>
+        <div class="smeta">
+          <span class="gr ${r.trend}">${r.trend==='up'?'▲':'▼'} ${Math.abs(r.growth).toFixed(1)}%</span>
+          <span class="rk">Rank #${i+1}</span>
+        </div>
+      </div>
+    `).join('');
+    updateMarkerData();
+  }
+
+  // Realtime update — every 5 seconds
+  let regionUpdateAt = Date.now();
+  setInterval(()=>{
+    regionData.forEach(r=>{
+      const delta = (Math.random()-0.45)*450000;
+      r.revenue = Math.max(1000000, r.revenue + delta);
+      r.growth = +(r.growth + (Math.random()-0.5)*0.7).toFixed(1);
+      r.trend = r.growth >= 0 ? 'up' : 'down';
+      if(Math.abs(delta) > 350000){
+        regionLastEvent = {region:r.name, delta: delta>0?'spike':'drop', pct:Math.abs(r.growth).toFixed(1)};
+      }
+    });
+    regionUpdateAt = Date.now();
+    renderRegions();
+  }, 5000);
+
+  // Updated timestamp ticker
+  setInterval(()=>{
+    const sec = Math.floor((Date.now()-regionUpdateAt)/1000);
+    const el = document.getElementById('regionUpdated');
+    if(el) el.textContent = `Updated ${sec}s ago`;
+  }, 1000);
+
+  /* ===== Time & Location Selectors (Month / Year / Location dropdowns) ===== */
+  const tsMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const tsYears = [2026,2025,2024,2023,2022];
+  const tsLocations = ['Indonesia','Jakarta','Jawa Barat','Jawa Timur','Banten','Bali','Sumatera Utara','Sulawesi Selatan'];
+  let tsSelectedMonth = tsMonths[new Date().getMonth()];
+  let tsSelectedYear = new Date().getFullYear();
+  let tsSelectedLocation = 'Indonesia';
+
+  // Map zoom config per location
+  const locationCenters = {
+    'Indonesia':{center:[115.5,-3.0],zoom:4.5},
+    'Jakarta':{center:[106.8456,-6.2088],zoom:9},
+    'Jawa Barat':{center:[107.6191,-6.9175],zoom:7.5},
+    'Jawa Timur':{center:[112.7521,-7.2575],zoom:7.5},
+    'Banten':{center:[106.0640,-6.4058],zoom:8.5},
+    'Bali':{center:[115.1889,-8.4095],zoom:9},
+    'Sumatera Utara':{center:[98.6722,3.5952],zoom:7.5},
+    'Sulawesi Selatan':{center:[119.4327,-5.1477],zoom:7.5},
+  };
+
+  function renderTimePicker(type){
+    const lookup = {month:tsMonths,year:tsYears,location:tsLocations};
+    const selectedLookup = {month:tsSelectedMonth,year:tsSelectedYear,location:tsSelectedLocation};
+    const list = lookup[type];
+    const selected = selectedLookup[type];
+    const picker = document.getElementById(type+'Picker');
+    if(!picker) return;
+    picker.innerHTML = list.map(v=>`
+      <div class="time-picker-item ${v===selected?'active':''}" onclick="selectTime('${type}','${v}')">${v}</div>
+    `).join('');
+  }
+  function toggleTimePicker(type){
+    const picker = document.getElementById(type+'Picker');
+    ['month','year','location'].forEach(t=>{
+      if(t!==type) document.getElementById(t+'Picker')?.classList.remove('show');
+    });
+    if(!picker.classList.contains('show')) renderTimePicker(type);
+    picker.classList.toggle('show');
+  }
+  function selectTime(type,value){
+    if(type==='month') tsSelectedMonth = value;
+    else if(type==='year') tsSelectedYear = parseInt(value);
+    else if(type==='location'){
+      tsSelectedLocation = value;
+      const cfg = locationCenters[value];
+      if(cfg && regionMap){
+        regionMap.flyTo({center:cfg.center, zoom:cfg.zoom, duration:1500, essential:true});
+      }
+    }
+    document.getElementById(type+'Picker').classList.remove('show');
+    document.querySelector('#'+type+'Btn span').textContent = value;
+  }
+  document.addEventListener('click',(e)=>{
+    if(!e.target.closest('.time-selector')){
+      document.getElementById('monthPicker')?.classList.remove('show');
+      document.getElementById('yearPicker')?.classList.remove('show');
+      document.getElementById('locationPicker')?.classList.remove('show');
+    }
+  });
+
+  /* ===== ALERT + NEXA INSIGHT — Live AI-Driven Analyzer ===== */
+  // Watches: KPI deltas, market data (NASDAQ/BTC/USD), region events
+  function pickInsight(){
+    const r = parseFloat((document.getElementById('d-rev')?.textContent||'12').replace('%',''));
+    const e = parseFloat((document.getElementById('d-exp')?.textContent||'8').replace('%',''));
+    const nasdaq = (typeof markets !== 'undefined' && markets[0]) ? markets[0] : null;
+    const nikkei = (typeof markets !== 'undefined' && markets[2]) ? markets[2] : null;
+    const btc = (typeof cryptos !== 'undefined' && cryptos[0]) ? cryptos[0] : null;
+
+    let pick;
+    const dice = Math.random();
+    if(regionLastEvent && dice < 0.35){
+      const t = regionLastEvent.delta==='spike'
+        ? `${regionLastEvent.region} spike detected. Capture momentum with targeted campaign or stock replenishment.`
+        : `${regionLastEvent.region} revenue dropped sharply. Investigate channel mix, marketing ROAS, or supply chain.`;
+      pick = {text:t, tags:['region','alert']};
+      regionLastEvent = null;
+    } else if(nasdaq && nasdaq.dir==='dn' && dice < 0.55){
+      pick = {text:`${nasdaq.name} dropped ${Math.abs(nasdaq.chg).toFixed(2)}% — global sentiment turning bearish. Hedge exposure or pause aggressive bets.`, tags:['market','alert']};
+    } else if(nasdaq && nasdaq.dir==='up' && dice < 0.7){
+      pick = {text:`${nasdaq.name} rallying ${Math.abs(nasdaq.chg).toFixed(2)}%. Tailwind for revenue-correlated assets, watch crypto pairs.`, tags:['market','kpi']};
+    } else if(btc && Math.abs(btc.chg) > 1.5){
+      pick = {text:`BTC volatility ${Math.abs(btc.chg).toFixed(2)}% — high correlation with consumer sentiment. Monitor cash flow buffer.`, tags:['market']};
+    } else if(e > r){
+      pick = {text:`Expense rose faster than revenue (${e.toFixed(2)}%). Operational efficiency review recommended this week.`, tags:['kpi','alert']};
+    } else {
+      const top = regionData[0] || {name:'Jakarta'};
+      pick = {text:`Revenue surging ${r.toFixed(2)}%, driven by ${top.name} performance. Consider scaling marketing spend in this region.`, tags:['kpi','region']};
+    }
+    return pick;
+  }
+
+  function generateAlerts(){
+    const list = [];
+    const exp = parseFloat((document.getElementById('d-exp')?.textContent||'8').replace('%',''));
+    if(exp > 10) list.push({icon:'triangle-alert',text:'Marketing Spend up',v:exp.toFixed(1)+'%'});
+    if(exp > 8) list.push({icon:'triangle-alert',text:'Margin under pressure',v:'Watch'});
+    if(typeof markets !== 'undefined' && markets[2] && markets[2].dir === 'dn'){
+      list.push({icon:'triangle-alert',text:`${markets[2].name} down`,v:markets[2].chg.toFixed(2)+'%'});
+    }
+    if(typeof cryptos !== 'undefined' && cryptos[0] && cryptos[0].dir === 'dn'){
+      list.push({icon:'triangle-alert',text:'BTC dropping — risk-off',v:cryptos[0].chg.toFixed(2)+'%'});
+    }
+    const downRegion = regionData.find(rg=>rg.trend==='down' && Math.abs(rg.growth) > 3);
+    if(downRegion) list.push({icon:'triangle-alert',text:`${downRegion.name} revenue down`,v:Math.abs(downRegion.growth).toFixed(1)+'%'});
+    list.push({icon:'triangle-alert',text:'Low stock on 3 products',v:''});
+    return list.slice(0,4);
+  }
+
+  function renderAlertInsight(){
+    const alerts = generateAlerts();
+    const alertList = document.getElementById('alertList');
+    if(!alertList) return;
+    alertList.innerHTML = alerts.map(a=>`
+      <div class="alert-row">
+        <i data-lucide="${a.icon}"></i>
+        <span>${a.text}</span>
+        ${a.v?`<span class="v">${a.v}</span>`:''}
+      </div>
+    `).join('');
+
+    const sev = alerts.length >= 4 ? 'High' : alerts.length >= 2 ? 'Medium' : 'Low';
+    const badge = document.getElementById('severityBadge');
+    if(badge){
+      badge.textContent = sev;
+      const colors = {High:['rgba(255,77,109,0.18)','rgba(255,77,109,0.35)','#FF4D6D'],
+                      Medium:['rgba(255,159,10,0.16)','rgba(255,159,10,0.32)','#FF9F0A'],
+                      Low:['rgba(0,255,133,0.14)','rgba(0,255,133,0.3)','#00FF85']};
+      const c = colors[sev];
+      badge.style.background = c[0];
+      badge.style.borderColor = c[1];
+      badge.style.color = c[2];
+    }
+
+    const insight = pickInsight();
+    const insightEl = document.getElementById('insightText');
+    insightEl.classList.add('refresh');
+    setTimeout(()=>{
+      insightEl.textContent = insight.text;
+      insightEl.classList.remove('refresh');
+    },180);
+    document.getElementById('insightTags').innerHTML = (insight.tags||[]).map(t=>{
+      const lbl = {kpi:'KPI Signal',market:'Market Signal',region:'Region Signal',alert:'Anomaly'}[t]||t;
+      return `<span class="insight-tag ${t}"><i data-lucide="activity"></i>${lbl}</span>`;
+    }).join('');
+    lucide.createIcons();
+  }
+  setTimeout(renderAlertInsight, 1500);
+  setInterval(renderAlertInsight, 4000);
+
+  /* ===== Workspace Selector — Custom Widgets Modal ===== */
+  function toggleCashflowWidget(show){
+    const w = document.getElementById('cashflowWidget');
+    if(!w) return;
+    w.style.display = show ? 'block' : 'none';
+    sessionStorage.setItem('nexa_cashflow_visible', show ? '1' : '0');
+    // Trigger Chart.js resize when shown
+    if(show && window.cashflowChart) setTimeout(()=>window.cashflowChart.resize(),200);
+  }
+  // Restore widget state on load
+  if(sessionStorage.getItem('nexa_cashflow_visible')==='1') toggleCashflowWidget(true);
+
+  // Build modal markup once
+  function ensureWorkspaceModal(){
+    if(document.getElementById('wsModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'wsModal';
+    modal.className = 'ws-modal';
+    modal.innerHTML = `
+      <div class="ws-modal-card">
+        <div class="ws-head">
+          <div>
+            <div class="ws-title">Workspace Selector</div>
+            <div class="ws-sub">Customize your Primary Monitor with widgets</div>
+          </div>
+          <button class="ws-close" onclick="closeWorkspaceModal()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="ws-section-title">Custom Widgets Library</div>
+        <div class="ws-grid" id="wsWidgetGrid"></div>
+      </div>`;
+    document.body.appendChild(modal);
+    lucide.createIcons();
+  }
+  function renderWidgetGrid(){
+    const visible = sessionStorage.getItem('nexa_cashflow_visible')==='1';
+    document.getElementById('wsWidgetGrid').innerHTML = `
+      <div class="ws-widget ${visible?'active':''}">
+        <div class="ws-widget-icon"><i data-lucide="line-chart"></i></div>
+        <div class="ws-widget-info">
+          <div class="ws-widget-name">Cash Flow Monitor</div>
+          <div class="ws-widget-desc">Realtime revenue vs expense line chart</div>
+        </div>
+        <button class="ws-toggle ${visible?'on':''}" onclick="toggleCashflowFromModal()">
+          ${visible?'Remove':'Add to View'}
+        </button>
+      </div>`;
+    lucide.createIcons();
+  }
+  function openWorkspaceModal(){
+    ensureWorkspaceModal();
+    renderWidgetGrid();
+    document.getElementById('wsModal').classList.add('show');
+  }
+  function closeWorkspaceModal(){
+    const m = document.getElementById('wsModal');
+    if(m) m.classList.remove('show');
+  }
+  function toggleCashflowFromModal(){
+    const visible = sessionStorage.getItem('nexa_cashflow_visible')==='1';
+    toggleCashflowWidget(!visible);
+    renderWidgetGrid();
+  }
+
+  // Wire up Workspace Selector sidebar item
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    if(item.textContent.trim()==='Workspace Selector'){
+      item.style.cursor = 'pointer';
+      item.addEventListener('click',openWorkspaceModal);
+    }
+  });
+
+  /* ===== Activity ticker ===== */
+  const activityItems = [
+    {cls:'ord',ic:'shopping-bag',name:'Order #10231',time:'1 min ago'},
+    {cls:'pay',ic:'credit-card',name:'Payment Success',time:'2 min ago'},
+    {cls:'btc',ic:'bitcoin',name:'BTC Alert',time:'3 min ago'},
+    {cls:'mdl',ic:'cpu',name:'Model Update',time:'5 min ago'},
+    {cls:'eml',ic:'mail',name:'Email Received',time:'6 min ago'},
+    {cls:'ord',ic:'shopping-bag',name:'Order #10232',time:'7 min ago'},
+    {cls:'pay',ic:'credit-card',name:'Payment Success',time:'8 min ago'},
+    {cls:'mdl',ic:'cpu',name:'AutoML Training Done',time:'10 min ago'},
+  ];
+  function renderActivity(){
+    const html = activityItems.concat(activityItems).map(a=>`
+      <div class="ai-item ${a.cls}">
+        <span class="ic"><i data-lucide="${a.ic}"></i></span>
+        <span class="name">${a.name}</span>
+        <span class="time">${a.time}</span>
+      </div>`).join('');
+    document.getElementById('activity-list').innerHTML = html;
+    lucide.createIcons();
+  }
+  renderActivity();
+
+  /* ===== LIVE simulation ===== */
+  let rev = 80.1, exp = 45.3, net = 34.8;
+  setInterval(()=>{
+    rev += rand(-0.15,0.18);
+    exp += rand(-0.10,0.13);
+    net = rev - exp;
+    document.getElementById('kpi-rev').textContent = fmt(rev,1);
+    document.getElementById('kpi-exp').textContent = fmt(exp,1);
+    document.getElementById('kpi-net').textContent = fmt(net,1);
+
+    document.getElementById('d-rev').textContent = (12.45 + rand(-.4,.4)).toFixed(2)+'%';
+    document.getElementById('d-exp').textContent = (8.32 + rand(-.3,.3)).toFixed(2)+'%';
+    document.getElementById('d-net').textContent = (18.67 + rand(-.5,.5)).toFixed(2)+'%';
+
+    [spRev, spExp, spNet].forEach((sp)=>{
+      const ds = sp.data.datasets[0].data;
+      ds.push(ds[ds.length-1] + rand(-1.2,1.4));
+      ds.shift();
+      sp.update('none');
+    });
+  }, 2200);
+
+  setInterval(()=>{
+    const r = window.cashflowChart.data.datasets[0].data;
+    const e = window.cashflowChart.data.datasets[1].data;
+    r.push(Math.max(40e6, r[r.length-1] + rand(-3e6,4e6)));
+    e.push(Math.max(15e6, e[e.length-1] + rand(-2e6,2.5e6)));
+    r.shift(); e.shift();
+    window.cashflowChart.update('none');
+  }, 2600);
+
+  setInterval(()=>{
+    markets.forEach(m=>{
+      m.px = m.px * (1 + rand(-0.0008,0.0008));
+      m.chg = m.chg + rand(-0.04,0.04);
+      m.dir = m.chg >= 0 ? 'up':'dn';
+    });
+    cryptos.forEach(c=>{
+      c.px = c.px * (1 + rand(-0.0015,0.0015));
+      c.chg = c.chg + rand(-0.06,0.06);
+      c.dir = c.chg >= 0 ? 'up':'dn';
+    });
+    currencies.forEach(c=>{
+      c.px = c.px * (1 + rand(-0.0005,0.0005));
+      c.chg = c.chg + rand(-0.03,0.03);
+      c.dir = c.chg >= 0 ? 'up':'dn';
+    });
+    renderMarkets(); renderCrypto(); renderCurrency();
+  }, 1800);
+
+  const eventPool = [
+    {cls:'ord',ic:'shopping-bag',name:'New Order'},
+    {cls:'pay',ic:'credit-card',name:'Payment Success'},
+    {cls:'btc',ic:'bitcoin',name:'BTC Alert'},
+    {cls:'mdl',ic:'cpu',name:'Model Update'},
+    {cls:'eml',ic:'mail',name:'Email Received'},
+    {cls:'mdl',ic:'flask-conical',name:'Experiment Done'},
+    {cls:'pay',ic:'trending-up',name:'Revenue Spike'},
+  ];
+  let orderId = 10233;
+  setInterval(()=>{
+    const ev = {...eventPool[Math.floor(rand(0,eventPool.length))]};
+    if(ev.name==='New Order'){ev.name='Order #'+(orderId++)}
+    ev.time='just now';
+    activityItems.unshift(ev);
+    activityItems.pop();
+    renderActivity();
+  }, 7000);
+
+</script>
+</body>
+</html>

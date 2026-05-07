@@ -1,0 +1,24 @@
+{
+  "name": "@nexlytics/ai-engine",
+  "version": "1.0.0",
+  "description": "Nexlytics client-side AI Engine - rule-based ML preview + backend API client",
+  "main": "../dist/index.js",
+  "types": "../dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai-engine",
+    "ml",
+    "analytics",
+    "explainable-ai",
+    "crisp-dm"
+  ],
+  "license": "Proprietary",
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

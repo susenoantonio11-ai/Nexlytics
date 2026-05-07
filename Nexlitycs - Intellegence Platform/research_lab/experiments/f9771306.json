@@ -1,0 +1,143 @@
+{
+  "experiment_id": "f9771306",
+  "name": "demo_revenue_prediction",
+  "timestamp": "2026-05-07T14:33:45.734887",
+  "config": {
+    "target_column": "total_amount",
+    "task_type": "auto",
+    "datetime_column": "transaction_date",
+    "test_size": 0.2,
+    "n_cv_splits": 5,
+    "tune_hyperparameters": false,
+    "random_seed": 42,
+    "selected_model": "gradient_boosting_regressor",
+    "scaler_strategy": "robust",
+    "dropped_cols": [
+      "transaction_id"
+    ]
+  },
+  "metrics": {
+    "primary_metric": "r2",
+    "primary_value": 0.8425,
+    "test_set": {
+      "n_samples": 300,
+      "rmse": 10987285.8047,
+      "mae": 2218359.4032,
+      "median_absolute_error": 407893.2495,
+      "r2": 0.8425,
+      "explained_variance": 0.8428,
+      "mape": 0.0879,
+      "residual_mean": 474055.1316,
+      "residual_std": 10977054.2991,
+      "residual_min": -65744822.8596,
+      "residual_max": 124790319.8497,
+      "interpretation": "Model shows strong predictive power (R\u00b2 = 0.842). On average, predictions deviate by 8.8% from actual values. RMSE = 10987285.80, MAE = 2218359.40."
+    },
+    "cv_score_mean": 0.9173,
+    "cv_score_std": 0.0508,
+    "baseline_score": -0.006,
+    "improvement_over_baseline": 0.8485
+  },
+  "method_monitor": [
+    {
+      "step": "metric_selection",
+      "step_order": 1,
+      "selected_method": "R\u00b2 (coefficient of determination)",
+      "why_chosen": "For regression: R\u00b2 explains proportion of variance captured. RMSE penalizes large errors more (good when big errors are costly). MAE is robust to outliers. MAPE is scale-free, useful for comparing across different targets. Reference: Hyndman & Athanasopoulos (2018).",
+      "why_not_alternatives": [],
+      "benefits": [],
+      "limitations": [],
+      "input_summary": {},
+      "output_summary": {},
+      "intermediate_results": {},
+      "goal_alignment": "This step contributes to the overall goal: Predict transaction revenue with maximum generalization",
+      "duration_ms": 0,
+      "timestamp": "2026-05-07T14:33:42.789316"
+    },
+    {
+      "step": "feature_engineering",
+      "step_order": 2,
+      "selected_method": "Added 6 features",
+      "why_chosen": "Datetime decomposition is deterministic (no leakage) and helps tree models capture seasonality.",
+      "why_not_alternatives": [],
+      "benefits": [],
+      "limitations": [],
+      "input_summary": {},
+      "output_summary": {},
+      "intermediate_results": {},
+      "goal_alignment": "This step contributes to the overall goal: Predict transaction revenue with maximum generalization",
+      "duration_ms": 0,
+      "timestamp": "2026-05-07T14:33:42.792542"
+    },
+    {
+      "step": "train_test_split",
+      "step_order": 3,
+      "selected_method": "random",
+      "why_chosen": "Regression or generic task. Random split is appropriate when target is continuous and there is no temporal ordering.",
+      "why_not_alternatives": [],
+      "benefits": [],
+      "limitations": [],
+      "input_summary": {},
+      "output_summary": {},
+      "intermediate_results": {},
+      "goal_alignment": "This step contributes to the overall goal: Predict transaction revenue with maximum generalization",
+      "duration_ms": 0,
+      "timestamp": "2026-05-07T14:33:42.795264"
+    },
+    {
+      "step": "baseline",
+      "step_order": 4,
+      "selected_method": "mean (predicts training mean)",
+      "why_chosen": "DummyRegressor with strategy='mean' always predicts the training set mean. Any regression model must achieve significantly lower RMSE/MAE than this to justify use.",
+      "why_not_alternatives": [],
+      "benefits": [],
+      "limitations": [],
+      "input_summary": {},
+      "output_summary": {},
+      "intermediate_results": {},
+      "goal_alignment": "This step contributes to the overall goal: Predict transaction revenue with maximum generalization",
+      "duration_ms": 0,
+      "timestamp": "2026-05-07T14:33:44.326568"
+    },
+    {
+      "step": "model_comparison",
+      "step_order": 5,
+      "selected_method": "gradient_boosting_regressor",
+      "why_chosen": "Best model selected: 'gradient_boosting_regressor' with CV r2 = 0.9173 \u00b1 0.0508 (5 folds). NOTE: train-test gap of 0.080 indicates moderate overfitting risk. Consider regularization or more training data. Sequential boosting. Often top performer on tabular data, slower than RF. Second best: 'random_forest_regressor' with score 0.8942. Selected model wins by 0.0231.",
+      "why_not_alternatives": [
+        {
+          "model": "random_forest_regressor",
+          "score": 0.8942,
+          "reason_rejected": "Lower CV score (0.8942 vs 0.9173) and higher overfitting risk."
+        },
+        {
+          "model": "ridge_regression",
+          "score": 0.6745,
+          "reason_rejected": "Lower CV score (0.6745 vs 0.9173) ."
+        },
+        {
+          "model": "linear_regression",
+          "score": 0.6701,
+          "reason_rejected": "Lower CV score (0.6701 vs 0.9173) ."
+        }
+      ],
+      "benefits": [],
+      "limitations": [],
+      "input_summary": {},
+      "output_summary": {},
+      "intermediate_results": {},
+      "goal_alignment": "This step contributes to the overall goal: Predict transaction revenue with maximum generalization",
+      "duration_ms": 0,
+      "timestamp": "2026-05-07T14:33:45.540339"
+    }
+  ],
+  "data_hash": "210b1d4184249026",
+  "environment": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-106-generic-aarch64-with-glibc2.35",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2"
+  },
+  "notes": "Goal: Predict transaction revenue with maximum generalization"
+}

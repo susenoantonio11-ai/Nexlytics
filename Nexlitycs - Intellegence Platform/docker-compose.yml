@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexlytics-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexlytics
+      POSTGRES_PASSWORD: changeme_in_production
+      POSTGRES_DB: nexlytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexlytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: nexlytics-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nexlytics:changeme_in_production@postgres:5432/nexlytics
+      SECRET_KEY: ${SECRET_KEY:-change_me_to_random_64_char_hex_in_production}
+      DEBUG: "False"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+
+volumes:
+  pg_data:

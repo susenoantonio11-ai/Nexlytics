@@ -1,0 +1,1501 @@
+transaction_id,transaction_date,product,region,channel,customer_segment,quantity,unit_price,discount_pct,total_amount,is_fraud_suspect
+TXN-00001,2025-03-23,Smartphone X,Jakarta,Marketplace B,Regular,1,7681996.14,7.41,7113015.47,0
+TXN-00002,2025-01-05,Laptop Pro,Jakarta,Marketplace A,Regular,2,15091867.59,7.16,28022520.55,0
+TXN-00003,2025-02-27,Smartwatch Z,Jakarta,Marketplace A,Regular,1,3379417.82,9.57,3055935.53,0
+TXN-00004,2025-01-13,Camera DSLR,Bandung,Reseller,Regular,1,11951309.86,1.25,11802126.24,0
+TXN-00005,2025-02-07,Camera DSLR,Makassar,Marketplace A,Occasional,1,11673477.93,1.45,11504569.73,0
+TXN-00006,2025-01-13,Gaming Console,Bandung,Retail Store,Regular,1,6415617.63,2.1,6281205.93,0
+TXN-00007,2025-03-24,Smartphone X,Makassar,Marketplace A,Regular,1,7969808.17,2.7,7754664.93,0
+TXN-00008,2025-01-29,Camera DSLR,Jakarta,Marketplace A,Occasional,3,11881397.74,0.33,35526231.26,0
+TXN-00009,2025-04-02,Camera DSLR,Surabaya,Retail Store,Regular,4,11950622.22,2.65,46536295.77,0
+TXN-00010,2025-02-03,Gaming Console,Makassar,Retail Store,Regular,5,6264915.63,4.94,29778660.64,0
+TXN-00011,2025-01-20,Headphones Ultra,Denpasar,Retail Store,Regular,1,1514383.26,4.68,1443502.57,0
+TXN-00012,2025-05-01,Laptop Pro,Denpasar,Online Direct,Regular,2,14650237.78,6.41,27422427.02,0
+TXN-00013,2025-02-28,Laptop Pro,Denpasar,Marketplace B,Occasional,3,15011522.51,0.53,44794959.27,0
+TXN-00014,2025-03-06,Tablet Mini,,Marketplace B,Occasional,2,5139313.24,2.65,46235809.93,1
+TXN-00015,2025-04-29,Camera DSLR,Bandung,Marketplace A,Premium,4,12536339.33,1.28,49501088.89,0
+TXN-00016,2025-04-08,Headphones Ultra,Surabaya,Retail Store,Occasional,1,1504151.07,3.03,1458530.62,0
+TXN-00017,2025-04-07,Tablet Mini,Denpasar,Marketplace B,Regular,2,4936710.25,9.0,8985193.69,0
+TXN-00018,2025-01-09,Camera DSLR,Jakarta,Reseller,Regular,2,11408629.01,7.08,21202159.06,0
+TXN-00019,2025-01-05,Camera DSLR,Jakarta,Reseller,Regular,2,11657084.17,1.32,23005694.27,0
+TXN-00020,2025-03-02,Tablet Mini,Medan,Retail Store,Premium,1,4965525.59,6.35,4650032.02,0
+TXN-00021,2025-03-28,Smartphone X,Jakarta,Retail Store,Occasional,3,7687415.23,0.96,22841320.81,0
+TXN-00022,2025-01-24,Smartwatch Z,Medan,Marketplace A,Occasional,1,3607807.79,4.28,3453399.58,0
+TXN-00023,2025-03-11,Laptop Pro,Jakarta,Marketplace A,Premium,1,14570620.95,6.02,13694110.04,0
+TXN-00024,2025-02-19,Smartwatch Z,Medan,Marketplace B,Regular,5,3673397.94,5.56,17346210.6,0
+TXN-00025,2025-02-07,Tablet Mini,Jakarta,Reseller,Occasional,1,4906802.4,0.25,4894500.48,0
+TXN-00026,2025-03-09,Headphones Ultra,Jakarta,Reseller,Premium,1,1514255.27,10.13,1360888.64,0
+TXN-00027,2025-04-24,Tablet Mini,Makassar,Reseller,Premium,1,5078686.58,8.48,4648095.02,0
+TXN-00028,2025-03-27,Camera DSLR,Surabaya,Marketplace B,Regular,2,11759996.5,3.16,22776344.45,0
+TXN-00029,2025-02-28,Smartphone X,Jakarta,Reseller,Regular,1,8346607.5,8.81,7611384.75,0
+TXN-00030,2025-01-21,Monitor 4K,Makassar,Marketplace B,Regular,5,4569289.34,0.08,22828573.69,0
+TXN-00031,2025-03-26,Smartphone X,Surabaya,Marketplace B,Premium,1,8042578.91,4.09,7714021.61,0
+TXN-00032,2025-01-27,Smartwatch Z,Makassar,Retail Store,Regular,4,3342779.61,6.34,12523009.2,0
+TXN-00033,2025-02-12,Headphones Ultra,Denpasar,Marketplace B,Premium,1,1530850.12,8.41,1402050.47,0
+TXN-00034,2025-03-30,Headphones Ultra,Makassar,Online Direct,Occasional,2,1447214.07,0.64,2875984.04,0
+TXN-00035,2025-04-12,Laptop Pro,Bandung,Marketplace A,Regular,2,14780517.95,5.6,27905962.22,0
+TXN-00036,2025-04-06,Headphones Ultra,Surabaya,Marketplace A,Occasional,3,1557212.43,0.12,4665847.65,0
+TXN-00037,2025-04-30,Gaming Console,Denpasar,Marketplace A,Regular,3,6245262.16,8.72,17101713.41,0
+TXN-00038,2025-04-15,Monitor 4K,Bandung,Marketplace B,Occasional,4,4375315.6,3.3,16923691.69,0
+TXN-00039,2025-01-09,Smartwatch Z,Bandung,Reseller,Regular,5,3512675.51,9.39,15913759.88,0
+TXN-00040,2025-01-23,Smartwatch Z,Jakarta,Online Direct,Regular,1,3600249.86,4.36,3443137.16,0
+TXN-00041,2025-04-26,Tablet Mini,Bandung,Online Direct,Occasional,1,5212787.58,2.69,5072445.79,0
+TXN-00042,2025-03-27,Tablet Mini,Bandung,Retail Store,Premium,2,4915100.02,4.71,9367322.0,0
+TXN-00043,2025-02-08,Smartwatch Z,Denpasar,Retail Store,Regular,2,3519044.37,1.92,6903069.97,0
+TXN-00044,2025-04-06,Headphones Ultra,Makassar,Reseller,Regular,2,1425060.89,2.87,2768347.88,0
+TXN-00045,2025-03-25,Camera DSLR,Medan,Retail Store,Regular,1,11967823.42,9.01,10889306.12,0
+TXN-00046,2025-01-11,Smartwatch Z,Makassar,Reseller,Regular,3,3587898.35,6.73,10039518.3,0
+TXN-00047,2025-01-04,Laptop Pro,Surabaya,Retail Store,Regular,3,14933124.25,8.86,40829534.99,0
+TXN-00048,2025-02-19,Monitor 4K,Medan,Marketplace A,Premium,2,4676696.92,12.91,8146187.92,0
+TXN-00049,2025-01-29,Headphones Ultra,Denpasar,Reseller,Regular,2,1562620.5,1.21,3087313.52,0
+TXN-00050,2025-03-09,Camera DSLR,Medan,Reseller,Occasional,4,11912088.91,4.53,45487848.8,0
+TXN-00051,2025-04-21,Monitor 4K,Medan,Marketplace B,Occasional,3,4399790.11,3.89,12686129.42,0
+TXN-00052,2025-02-26,Smartphone X,Denpasar,Marketplace B,Regular,1,8314421.47,0.81,8247425.81,0
+TXN-00053,2025-01-20,Tablet Mini,Jakarta,Retail Store,Regular,2,4957887.12,2.07,9710681.92,0
+TXN-00054,2025-03-16,Laptop Pro,Makassar,Retail Store,Regular,4,14697918.98,3.9,56498879.05,0
+TXN-00055,2025-03-10,Tablet Mini,Medan,Marketplace A,Regular,1,4944428.6,6.69,4613708.82,0
+TXN-00056,2025-04-18,Monitor 4K,Surabaya,Reseller,Regular,4,4541351.75,6.63,16961040.95,0
+TXN-00057,2025-04-21,Monitor 4K,Surabaya,Online Direct,Regular,1,4479614.7,3.38,4328427.45,0
+TXN-00058,2025-04-17,Gaming Console,Bandung,Online Direct,Regular,2,6208855.65,9.52,11235644.9,0
+TXN-00059,2025-03-25,Laptop Pro,Jakarta,Marketplace A,Premium,1,14478573.52,1.89,14204448.57,0
+TXN-00060,2025-01-28,Monitor 4K,Denpasar,Marketplace B,Occasional,1,4548261.37,3.74,4378173.3,0
+TXN-00061,2025-02-09,Smartphone X,Makassar,Online Direct,Occasional,2,8326420.92,1.88,16340345.47,0
+TXN-00062,2025-03-17,Tablet Mini,Jakarta,Marketplace B,Occasional,2,4810527.53,4.92,9147774.03,0
+TXN-00063,2025-02-24,Camera DSLR,Jakarta,Reseller,Regular,1,11904070.49,4.9,11320530.92,0
+TXN-00064,2025-04-25,Monitor 4K,Denpasar,Marketplace A,Regular,2,4709463.18,2.7,9164537.74,0
+TXN-00065,2025-03-03,Monitor 4K,Medan,Reseller,Regular,3,4648828.96,0.87,13825622.58,0
+TXN-00066,2025-03-01,Gaming Console,Bandung,Online Direct,Regular,1,6491907.46,3.55,6261558.37,0
+TXN-00067,2025-03-18,Smartwatch Z,Makassar,Online Direct,Regular,1,3409474.62,4.06,3270903.98,0
+TXN-00068,2025-03-02,Monitor 4K,Medan,Online Direct,Premium,1,4586304.22,4.59,4375651.12,0
+TXN-00069,2025-03-09,Camera DSLR,Medan,Reseller,Regular,2,11725099.71,2.51,22860652.79,0
+TXN-00070,2025-01-16,Headphones Ultra,Surabaya,Marketplace A,Occasional,1,1513438.04,3.8,1455911.66,0
+TXN-00071,2025-04-17,Tablet Mini,Bandung,Marketplace A,Regular,1,5104009.24,1.27,5039401.18,0
+TXN-00072,2025-02-07,Headphones Ultra,Denpasar,Retail Store,Premium,1,1467650.9,7.18,1362263.1,0
+TXN-00073,2025-02-02,Monitor 4K,Jakarta,Online Direct,Regular,1,4558250.57,0.54,4533814.21,0
+TXN-00074,2025-02-08,Smartphone X,Surabaya,Online Direct,Regular,1,8076901.48,6.18,7577411.07,0
+TXN-00075,2025-04-27,Monitor 4K,Bandung,Reseller,Occasional,1,4554462.29,3.05,4415635.24,0
+TXN-00076,2025-01-27,Tablet Mini,Bandung,Online Direct,Premium,1,4787532.43,0.04,4785610.92,0
+TXN-00077,2025-02-07,Laptop Pro,Surabaya,Marketplace B,Occasional,2,14931046.99,3.44,28835756.33,0
+TXN-00078,2025-03-22,Tablet Mini,Medan,Online Direct,Regular,2,5204205.72,8.27,9548019.72,0
+TXN-00079,2025-02-09,Smartwatch Z,Medan,Online Direct,Regular,1,3465877.98,2.72,3371520.77,0
+TXN-00080,2025-03-18,Laptop Pro,Medan,Marketplace B,Regular,1,14593386.62,6.74,13609356.95,0
+TXN-00081,2025-01-03,Smartwatch Z,Makassar,Online Direct,Occasional,1,3506637.34,2.21,3429100.44,0
+TXN-00082,2025-02-25,Monitor 4K,Jakarta,Retail Store,Regular,1,4576560.08,8.58,4184013.38,0
+TXN-00083,2025-02-06,Gaming Console,Makassar,Online Direct,Regular,1,6385127.96,9.7,5765652.6,0
+TXN-00084,2025-01-01,Monitor 4K,Medan,Online Direct,Premium,1,4615399.42,9.38,4182422.75,0
+TXN-00085,2025-03-12,Headphones Ultra,Bandung,Retail Store,Occasional,1,1429330.42,3.15,1384304.92,0
+TXN-00086,2025-02-09,Laptop Pro,Makassar,Retail Store,Premium,5,15619394.82,6.92,72691321.45,0
+TXN-00087,2025-03-05,Smartwatch Z,Makassar,Marketplace B,Regular,1,3490276.92,4.57,3330845.8,0
+TXN-00088,2025-03-18,Headphones Ultra,,Marketplace B,Occasional,3,1475981.29,3.94,4253545.44,0
+TXN-00089,2025-04-03,Smartwatch Z,Makassar,Reseller,Occasional,1,3377008.4,2.69,3286068.84,0
+TXN-00090,2025-03-11,Gaming Console,Medan,Marketplace B,Occasional,5,6330223.6,1.91,31045045.24,0
+TXN-00091,2025-02-10,Monitor 4K,Denpasar,Retail Store,Regular,2,4644336.4,9.81,8377622.92,0
+TXN-00092,2025-03-06,Camera DSLR,Jakarta,Retail Store,Premium,4,11418417.12,2.16,44686052.47,0
+TXN-00093,2025-01-10,Monitor 4K,Bandung,Marketplace B,Regular,1,4311141.89,3.29,4169492.61,0
+TXN-00094,2025-02-10,Monitor 4K,Makassar,Online Direct,Regular,1,4582979.81,2.87,4451274.59,0
+TXN-00095,2025-01-13,Smartphone X,Medan,Marketplace A,Regular,4,7636792.77,7.96,28115178.03,0
+TXN-00096,2025-01-19,Tablet Mini,Makassar,Retail Store,Regular,3,4834991.82,0.79,14390432.07,0
+TXN-00097,2025-01-31,Monitor 4K,Makassar,Marketplace A,Regular,2,4481806.72,6.67,8365883.21,0
+TXN-00098,2025-02-06,Headphones Ultra,Jakarta,Retail Store,Occasional,5,1469873.14,4.81,6995850.51,0
+TXN-00099,2025-02-08,Tablet Mini,Medan,Retail Store,Premium,1,4929479.58,4.44,4710705.04,0
+TXN-00100,2025-04-17,Gaming Console,Bandung,Online Direct,Regular,2,6659034.75,0.49,13252752.02,0
+TXN-00101,2025-04-26,Smartwatch Z,Surabaya,Reseller,Occasional,1,3391546.2,1.25,3349045.58,0
+TXN-00102,2025-03-29,Headphones Ultra,Denpasar,Online Direct,Occasional,2,1471339.93,2.2,2877819.79,0
+TXN-00103,2025-01-12,Smartwatch Z,Bandung,Retail Store,Premium,1,3513792.72,14.57,3001750.76,0
+TXN-00104,2025-04-17,Headphones Ultra,Bandung,Retail Store,Occasional,1,1555559.54,4.02,1493007.96,0
+TXN-00105,2025-04-07,Tablet Mini,Denpasar,Retail Store,Occasional,3,4932887.52,3.95,80773982.13,1
+TXN-00106,2025-03-28,Smartwatch Z,Makassar,Retail Store,Occasional,4,3362921.14,1.17,98660204.23,1
+TXN-00107,2025-04-28,Tablet Mini,Denpasar,Online Direct,Regular,1,5100538.58,6.49,4769391.5,0
+TXN-00108,2025-01-05,Smartwatch Z,Medan,Online Direct,Premium,4,3372482.42,6.8,12571986.31,0
+TXN-00109,2025-03-11,Gaming Console,Makassar,Marketplace A,Occasional,2,6716900.5,3.08,13020273.54,0
+TXN-00110,2025-03-30,Camera DSLR,Surabaya,Retail Store,Regular,1,11835223.25,9.81,10674273.39,0
+TXN-00111,2025-03-24,Camera DSLR,Jakarta,Retail Store,Regular,5,12538812.95,8.24,57526875.83,0
+TXN-00112,2025-03-23,Laptop Pro,Jakarta,Marketplace B,Regular,1,15096866.96,0.69,14993287.13,0
+TXN-00113,2025-01-28,Tablet Mini,Bandung,Marketplace A,Occasional,2,4888637.42,4.92,9296219.17,0
+TXN-00114,2025-04-13,Headphones Ultra,Jakarta,Online Direct,Premium,1,1543264.73,8.83,6087649.87,1
+TXN-00115,2025-02-23,Smartphone X,Denpasar,Online Direct,Regular,3,8010590.37,1.09,23769695.0,0
+TXN-00116,2025-01-06,Smartwatch Z,Medan,Online Direct,Premium,1,3465566.04,10.29,3108908.61,0
+TXN-00117,2025-01-10,Smartphone X,Bandung,Reseller,Premium,1,8099454.0,8.78,7388283.84,0
+TXN-00118,2025-03-18,Smartwatch Z,Medan,Reseller,Regular,1,3570622.8,8.53,3266122.68,0
+TXN-00119,2025-04-03,Tablet Mini,Medan,Retail Store,Occasional,1,5163709.61,1.99,5060763.27,0
+TXN-00120,2025-02-10,Smartwatch Z,Bandung,Marketplace A,Regular,1,3356928.68,0.85,3328272.47,0
+TXN-00121,2025-02-17,Headphones Ultra,Makassar,Online Direct,Regular,2,1474446.9,1.22,2912849.09,0
+TXN-00122,2025-04-07,Gaming Console,Denpasar,Online Direct,Occasional,2,6403570.02,2.89,12437065.87,0
+TXN-00123,2025-01-29,Smartphone X,Bandung,Reseller,Regular,3,8059280.0,8.07,22226153.09,0
+TXN-00124,2025-04-15,Laptop Pro,Makassar,Marketplace B,Premium,1,15393614.28,13.82,13265745.31,0
+TXN-00125,2025-01-19,Gaming Console,Jakarta,Marketplace A,Occasional,5,6234642.49,2.65,30346369.99,0
+TXN-00126,2025-01-21,Camera DSLR,Bandung,Marketplace B,Occasional,2,11501948.45,0.26,22943386.49,0
+TXN-00127,2025-03-28,Smartphone X,Bandung,Retail Store,Regular,1,7953635.35,2.73,7736368.4,0
+TXN-00128,2025-02-25,Smartphone X,,Reseller,Regular,2,7636333.89,3.95,14668995.13,0
+TXN-00129,2025-02-08,Tablet Mini,Surabaya,Marketplace B,Regular,1,4998692.66,4.31,4783421.46,0
+TXN-00130,2025-01-30,Camera DSLR,Jakarta,Retail Store,Occasional,1,11422489.84,4.61,10896391.42,0
+TXN-00131,2025-03-15,Gaming Console,Denpasar,Retail Store,Regular,1,6803029.8,1.72,6686103.96,0
+TXN-00132,2025-03-30,Camera DSLR,Jakarta,Retail Store,Occasional,1,12106645.55,2.62,11789474.11,0
+TXN-00133,2025-02-13,Tablet Mini,Bandung,Marketplace A,Premium,2,5015302.41,2.91,9738859.1,0
+TXN-00134,2025-04-15,Headphones Ultra,Surabaya,Online Direct,Premium,1,1515359.85,11.4,1342559.89,0
+TXN-00135,2025-04-09,Monitor 4K,Medan,Reseller,Occasional,1,4690869.42,2.82,4558471.55,0
+TXN-00136,2025-04-21,Camera DSLR,Surabaya,Retail Store,Premium,1,11763384.52,4.12,11278720.73,0
+TXN-00137,2025-02-09,Monitor 4K,Medan,Online Direct,Premium,3,4309528.95,12.96,11252557.11,0
+TXN-00138,2025-03-06,Gaming Console,Medan,Reseller,Regular,3,6757319.9,4.5,19360261.34,0
+TXN-00139,2025-02-11,Monitor 4K,Makassar,Marketplace A,Occasional,1,4639935.07,4.19,4445666.28,0
+TXN-00140,2025-03-24,Headphones Ultra,Jakarta,Marketplace A,Occasional,5,1503610.28,3.05,7288823.99,0
+TXN-00141,2025-02-19,Gaming Console,Bandung,Reseller,Premium,2,6392522.08,4.95,12152777.52,0
+TXN-00142,2025-02-02,Headphones Ultra,Bandung,Online Direct,Regular,1,1477473.12,9.68,1334498.56,0
+TXN-00143,2025-03-18,Smartphone X,Bandung,Reseller,Regular,3,8250547.83,6.7,23092995.26,0
+TXN-00144,2025-03-29,Smartphone X,Denpasar,Retail Store,Regular,1,7847092.86,9.51,7100701.46,0
+TXN-00145,2025-01-25,Tablet Mini,Surabaya,Marketplace A,Premium,3,4800570.38,11.56,12736423.89,0
+TXN-00146,2025-01-05,Camera DSLR,Makassar,Marketplace A,Regular,1,11617015.16,6.93,10812135.33,0
+TXN-00147,2025-04-03,Monitor 4K,Jakarta,Retail Store,Regular,2,4711314.87,6.11,8847288.28,0
+TXN-00148,2025-01-30,Tablet Mini,Bandung,Retail Store,Occasional,1,5089153.41,2.85,4944005.82,0
+TXN-00149,2025-04-10,Gaming Console,Makassar,Reseller,Regular,1,6304803.53,6.05,5923575.1,0
+TXN-00150,2025-03-03,Camera DSLR,Makassar,Online Direct,Occasional,2,11549613.33,0.42,23002354.13,0
+TXN-00151,2025-03-07,Headphones Ultra,Medan,Online Direct,Occasional,1,1492669.2,1.75,4790262.38,1
+TXN-00152,2025-01-31,Gaming Console,Jakarta,Marketplace B,Regular,1,6239404.03,7.15,5793471.16,0
+TXN-00153,2025-01-05,Smartwatch Z,Medan,Marketplace A,Occasional,1,3540371.89,4.53,13784639.69,1
+TXN-00154,2025-05-01,Gaming Console,Jakarta,Marketplace B,Regular,1,6329985.68,6.39,5925530.15,0
+TXN-00155,2025-04-18,Monitor 4K,Makassar,Reseller,Premium,2,4383872.16,2.15,8578917.57,0
+TXN-00156,2025-01-31,Gaming Console,Surabaya,Online Direct,Regular,1,6794712.39,5.44,6425024.35,0
+TXN-00157,2025-01-03,Gaming Console,Medan,Online Direct,Regular,5,6339872.67,0.16,31647876.51,0
+TXN-00158,2025-04-04,Smartphone X,Makassar,Marketplace B,Premium,1,7870837.81,9.64,7111936.8,0
+TXN-00159,2025-03-31,Monitor 4K,Denpasar,Marketplace A,Occasional,1,4624285.68,2.29,4518463.62,0
+TXN-00160,2025-01-26,Laptop Pro,Bandung,Marketplace B,Regular,5,15064546.05,2.53,73414701.79,0
+TXN-00161,2025-02-15,Laptop Pro,Denpasar,Marketplace B,Regular,3,14905427.07,4.0,42927532.61,0
+TXN-00162,2025-02-13,Headphones Ultra,Medan,Retail Store,Regular,3,1465008.1,0.83,4358716.36,0
+TXN-00163,2025-04-16,Headphones Ultra,Makassar,Marketplace B,Regular,1,1524137.88,3.06,1477423.69,0
+TXN-00164,2025-03-30,Monitor 4K,Bandung,Retail Store,Premium,4,4433651.69,14.97,15079335.51,0
+TXN-00165,2025-01-08,Smartphone X,Denpasar,Retail Store,Regular,3,8143528.49,9.53,22102865.18,0
+TXN-00166,2025-04-11,Monitor 4K,Jakarta,Marketplace A,Premium,3,4439847.81,5.74,12554626.56,0
+TXN-00167,2025-03-28,Monitor 4K,Bandung,Marketplace B,Regular,1,4336962.8,3.67,4177817.97,0
+TXN-00168,2025-01-15,Laptop Pro,Denpasar,Marketplace A,Regular,1,15092509.07,2.62,14697422.38,0
+TXN-00169,2025-03-20,Smartwatch Z,Denpasar,Retail Store,Regular,1,3350918.21,1.73,3293062.48,0
+TXN-00170,2025-04-14,Camera DSLR,Denpasar,Marketplace B,Occasional,2,11748434.74,1.5,23144467.33,0
+TXN-00171,2025-03-31,Headphones Ultra,Bandung,Reseller,Regular,5,1543809.85,2.37,7536311.43,0
+TXN-00172,2025-03-15,Camera DSLR,Medan,Reseller,Premium,4,11478897.73,5.97,43173328.29,0
+TXN-00173,2025-02-22,Gaming Console,Makassar,Online Direct,Premium,1,6223207.26,6.99,5788360.78,0
+TXN-00174,2025-04-17,Headphones Ultra,Surabaya,Retail Store,Regular,3,1549708.62,5.18,4408253.66,0
+TXN-00175,2025-04-30,Tablet Mini,Bandung,Reseller,Occasional,3,4875302.65,3.18,14161493.63,0
+TXN-00176,2025-02-08,Smartphone X,Makassar,Marketplace A,Regular,2,7736960.5,6.24,14507606.84,0
+TXN-00177,2025-04-29,Laptop Pro,Jakarta,Online Direct,Premium,2,15115156.85,9.77,27277734.17,0
+TXN-00178,2025-03-23,Laptop Pro,Medan,Reseller,Regular,5,14974417.23,8.05,68847218.06,0
+TXN-00179,2025-01-10,Laptop Pro,Surabaya,Retail Store,Regular,1,14760288.85,1.44,14548229.71,0
+TXN-00180,2025-04-21,Camera DSLR,Medan,Marketplace A,Occasional,2,11527420.72,1.21,22776180.04,0
+TXN-00181,2025-01-19,Smartphone X,Jakarta,Marketplace B,Occasional,3,7934507.79,4.81,22657757.62,0
+TXN-00182,2025-04-30,Camera DSLR,Surabaya,Marketplace A,Regular,2,11998511.65,3.09,179684445.12,1
+TXN-00183,2025-01-31,Tablet Mini,Makassar,Marketplace B,Premium,1,5048759.39,12.64,4410457.63,0
+TXN-00184,2025-01-02,Smartphone X,Medan,Marketplace A,Occasional,2,8211085.41,1.83,16121696.54,0
+TXN-00185,2025-01-25,Camera DSLR,Makassar,Marketplace B,Premium,2,12317284.94,4.2,23600950.09,0
+TXN-00186,2025-01-16,Headphones Ultra,Jakarta,Retail Store,Regular,5,1508674.78,3.66,7267583.32,0
+TXN-00187,2025-02-21,Laptop Pro,Jakarta,Online Direct,Premium,1,14960616.23,6.85,13935091.66,0
+TXN-00188,2025-02-11,Camera DSLR,Surabaya,Retail Store,Occasional,2,11759081.21,1.68,23122618.15,0
+TXN-00189,2025-04-01,Smartwatch Z,Medan,Online Direct,Regular,2,3667964.31,5.84,6907728.9,0
+TXN-00190,2025-03-30,Laptop Pro,Makassar,Retail Store,Regular,2,15708085.3,5.78,29598825.76,0
+TXN-00191,2025-03-03,Headphones Ultra,Makassar,Reseller,Occasional,1,1548249.19,1.21,1529500.16,0
+TXN-00192,2025-01-25,Laptop Pro,Medan,Marketplace B,Regular,1,14555837.52,5.02,13825397.21,0
+TXN-00193,2025-04-19,Laptop Pro,Denpasar,Marketplace A,Regular,2,15747184.3,4.78,29987769.4,0
+TXN-00194,2025-02-28,Camera DSLR,Makassar,Marketplace B,Regular,3,12216895.07,8.04,33705243.61,0
+TXN-00195,2025-02-01,Smartwatch Z,Makassar,Marketplace B,Regular,5,3429165.1,2.89,16650304.04,0
+TXN-00196,2025-02-10,Monitor 4K,Bandung,Reseller,Occasional,3,4398055.89,0.61,13113766.31,0
+TXN-00197,2025-02-20,Camera DSLR,Surabaya,Marketplace B,Premium,5,11494835.32,13.86,49508172.7,0
+TXN-00198,2025-01-28,Tablet Mini,Makassar,Marketplace B,Occasional,2,4818636.48,3.08,9340600.57,0
+TXN-00199,2025-03-27,Tablet Mini,,Marketplace A,Premium,1,5108679.03,1.51,5031631.28,0
+TXN-00200,2025-03-12,Headphones Ultra,Medan,Retail Store,Regular,1,1569587.11,3.21,1519177.04,0
+TXN-00201,2025-01-12,Tablet Mini,Makassar,Online Direct,Occasional,1,5191122.49,0.88,5145495.45,0
+TXN-00202,2025-02-20,Monitor 4K,Surabaya,Marketplace B,Occasional,1,4530582.84,0.54,4506276.11,0
+TXN-00203,2025-03-24,Monitor 4K,Surabaya,Reseller,Regular,1,4325691.04,1.62,4255401.04,0
+TXN-00204,2025-01-24,Laptop Pro,Denpasar,Marketplace B,Occasional,2,15385924.13,0.88,30501833.11,0
+TXN-00205,2025-04-16,Gaming Console,Makassar,Marketplace B,Premium,2,6295107.78,2.11,12324665.49,0
+TXN-00206,2025-02-03,Gaming Console,Surabaya,Retail Store,Occasional,5,6371264.8,3.61,192471143.29,1
+TXN-00207,2025-01-08,Smartphone X,Medan,Marketplace B,Premium,2,8338484.81,13.32,14456094.04,0
+TXN-00208,2025-03-23,Smartwatch Z,Bandung,Reseller,Regular,5,3492363.66,4.55,16667342.83,0
+TXN-00209,2025-03-31,Monitor 4K,Makassar,Marketplace A,Occasional,2,4543116.51,3.94,8728521.34,0
+TXN-00210,2025-02-16,Smartphone X,Makassar,Online Direct,Premium,2,8004389.64,8.59,14633541.08,0
+TXN-00211,2025-03-08,Monitor 4K,Jakarta,Marketplace A,Occasional,1,4679500.21,2.23,4575268.39,0
+TXN-00212,2025-02-23,Monitor 4K,,Online Direct,Regular,2,4413676.3,0.22,8808135.06,0
+TXN-00213,2025-01-28,Smartphone X,Jakarta,Retail Store,Regular,1,8395298.93,9.35,7610688.73,0
+TXN-00214,2025-01-05,Smartwatch Z,Medan,Marketplace A,Occasional,3,3667416.65,3.23,10646942.84,0
+TXN-00215,2025-02-18,Monitor 4K,Medan,Retail Store,Premium,5,4668549.17,1.99,22877093.79,0
+TXN-00216,2025-03-10,Gaming Console,Makassar,Marketplace A,Occasional,1,6177257.64,0.11,6170235.54,0
+TXN-00217,2025-03-11,Gaming Console,Makassar,Retail Store,Occasional,1,6400003.83,1.38,6311795.86,0
+TXN-00218,2025-01-15,Laptop Pro,Denpasar,Retail Store,Regular,4,15583562.01,2.41,60834072.8,0
+TXN-00219,2025-02-27,Laptop Pro,Surabaya,Online Direct,Regular,1,14575903.82,8.64,13316938.92,0
+TXN-00220,2025-02-07,Tablet Mini,Denpasar,Reseller,Regular,2,5086265.95,3.21,9846334.29,0
+TXN-00221,2025-03-26,Tablet Mini,Medan,Marketplace B,Regular,2,5045833.56,7.35,9349715.54,0
+TXN-00222,2025-03-13,Monitor 4K,Jakarta,Marketplace B,Occasional,2,4628612.07,1.59,9109694.32,0
+TXN-00223,2025-02-18,Headphones Ultra,Makassar,Retail Store,Regular,1,1553631.19,1.44,1531204.25,0
+TXN-00224,2025-02-22,Gaming Console,Makassar,Reseller,Premium,1,6307168.88,9.7,5695336.42,0
+TXN-00225,2025-01-12,Tablet Mini,Jakarta,Marketplace B,Regular,2,4769773.78,0.73,9470114.6,0
+TXN-00226,2025-03-27,Tablet Mini,Medan,Marketplace A,Occasional,1,5228509.88,0.08,5224501.26,0
+TXN-00227,2025-01-16,Monitor 4K,Surabaya,Reseller,Occasional,1,4382698.93,1.61,4312221.84,0
+TXN-00228,2025-03-25,Camera DSLR,Bandung,Marketplace B,Regular,4,11959204.88,8.03,43996400.14,0
+TXN-00229,2025-02-10,Tablet Mini,Bandung,Marketplace B,Regular,2,4860637.05,1.46,9579418.63,0
+TXN-00230,2025-03-16,Gaming Console,Bandung,Marketplace A,Premium,1,6545363.18,3.69,6304104.35,0
+TXN-00231,2025-02-13,Smartwatch Z,Medan,Retail Store,Regular,2,3448261.66,1.4,6800000.59,0
+TXN-00232,2025-04-24,Laptop Pro,Makassar,Online Direct,Occasional,1,15476993.87,0.24,56932321.8,1
+TXN-00233,2025-01-09,Headphones Ultra,Jakarta,Marketplace A,Regular,1,1517675.29,6.67,1416483.57,0
+TXN-00234,2025-03-04,Laptop Pro,,Reseller,Regular,1,15044126.47,2.75,14630803.03,0
+TXN-00235,2025-04-15,Gaming Console,Surabaya,Online Direct,Occasional,2,6331629.74,3.1,12270837.2,0
+TXN-00236,2025-04-12,Gaming Console,Jakarta,Marketplace B,Occasional,1,6333085.13,3.49,6112302.28,0
+TXN-00237,2025-01-11,Laptop Pro,Jakarta,Retail Store,Regular,2,14334172.41,0.09,28641252.74,0
+TXN-00238,2025-02-25,Camera DSLR,Makassar,Online Direct,Occasional,4,11675719.8,4.51,44598277.08,0
+TXN-00239,2025-02-04,Laptop Pro,Jakarta,Marketplace B,Occasional,2,14299352.67,4.64,27270629.57,0
+TXN-00240,2025-03-17,Headphones Ultra,Denpasar,Retail Store,Occasional,1,1509593.73,2.83,1466819.7,0
+TXN-00241,2025-03-11,Camera DSLR,Medan,Marketplace A,Occasional,2,11494113.23,3.73,22131390.25,0
+TXN-00242,2025-01-30,Smartphone X,Bandung,Reseller,Occasional,5,7917362.44,3.87,166175285.13,1
+TXN-00243,2025-03-04,Tablet Mini,Bandung,Reseller,Occasional,1,5089847.43,3.3,4921711.47,0
+TXN-00244,2025-04-13,Tablet Mini,Denpasar,Online Direct,Premium,1,5105838.58,9.51,4620349.24,0
+TXN-00245,2025-01-14,Smartphone X,Jakarta,Marketplace B,Regular,3,7681785.13,0.87,22844175.82,0
+TXN-00246,2025-03-07,Gaming Console,,Online Direct,Premium,2,6563000.96,11.77,11581520.29,0
+TXN-00247,2025-02-22,Gaming Console,Jakarta,Reseller,Occasional,5,6546774.28,0.85,32456316.12,0
+TXN-00248,2025-02-08,Smartwatch Z,Medan,Marketplace A,Premium,1,3472385.82,7.26,3220170.13,0
+TXN-00249,2025-02-01,Monitor 4K,Makassar,Reseller,Premium,1,4412096.1,14.23,3784151.05,0
+TXN-00250,2025-04-13,Camera DSLR,Medan,Marketplace B,Regular,3,12181244.23,5.94,34371599.1,0
+TXN-00251,2025-03-30,Tablet Mini,Medan,Marketplace B,Premium,1,4909568.83,11.02,4368381.39,0
+TXN-00252,2025-04-11,Tablet Mini,Bandung,Retail Store,Regular,3,4932507.77,9.32,13418294.76,0
+TXN-00253,2025-01-24,Laptop Pro,Denpasar,Retail Store,Occasional,1,15446528.28,4.16,14804507.38,0
+TXN-00254,2025-04-12,Gaming Console,Denpasar,Retail Store,Premium,1,6339243.1,2.31,6192670.38,0
+TXN-00255,2025-02-27,Monitor 4K,Makassar,Retail Store,Regular,4,4666335.18,4.18,17884568.21,0
+TXN-00256,2025-03-31,Smartphone X,Jakarta,Marketplace A,Regular,1,8117599.88,0.44,8081641.59,0
+TXN-00257,2025-02-21,Camera DSLR,Medan,Online Direct,Premium,1,12012811.49,7.78,11077978.52,0
+TXN-00258,2025-02-27,Camera DSLR,Medan,Retail Store,Occasional,2,12000558.94,1.72,83091513.72,1
+TXN-00259,2025-01-11,Smartphone X,Denpasar,Marketplace A,Regular,1,8227416.0,5.21,7798673.15,0
+TXN-00260,2025-04-03,Monitor 4K,Bandung,Online Direct,Regular,3,4326788.37,8.49,11878098.46,0
+TXN-00261,2025-01-22,Tablet Mini,Makassar,Marketplace A,Regular,1,4963184.69,4.62,4733858.68,0
+TXN-00262,2025-01-24,Gaming Console,Medan,Online Direct,Occasional,4,6467223.76,2.15,103125859.3,1
+TXN-00263,2025-04-01,Smartphone X,Makassar,Online Direct,Occasional,2,7892634.42,0.99,15629725.33,0
+TXN-00264,2025-03-04,Camera DSLR,Makassar,Retail Store,Regular,2,11817509.56,8.46,21636636.19,0
+TXN-00265,2025-04-01,Smartwatch Z,Makassar,Reseller,Premium,1,3366251.58,4.58,3212053.69,0
+TXN-00266,2025-03-07,Gaming Console,Medan,Reseller,Premium,1,6295739.9,9.53,5695596.95,0
+TXN-00267,2025-01-23,Headphones Ultra,,Marketplace B,Premium,1,1492650.15,0.8,1480646.72,0
+TXN-00268,2025-01-18,Tablet Mini,Medan,Reseller,Regular,1,5092348.34,4.16,4880694.84,0
+TXN-00269,2025-01-11,Laptop Pro,Surabaya,Marketplace B,Premium,1,14683005.47,11.71,12963463.58,0
+TXN-00270,2025-03-05,Smartphone X,Makassar,Online Direct,Regular,2,8392714.9,5.42,15875586.68,0
+TXN-00271,2025-02-26,Tablet Mini,Medan,Online Direct,Occasional,2,4873765.81,4.37,9321169.79,0
+TXN-00272,2025-04-21,Smartphone X,Medan,Online Direct,Occasional,1,8248562.17,2.94,8006085.83,0
+TXN-00273,2025-03-22,Gaming Console,Surabaya,Reseller,Premium,1,6309512.77,0.89,6253334.92,0
+TXN-00274,2025-03-10,Headphones Ultra,Bandung,Marketplace B,Regular,1,1553702.53,9.85,1400586.96,0
+TXN-00275,2025-04-07,Gaming Console,Jakarta,Marketplace B,Occasional,1,6737951.22,1.25,6653835.56,0
+TXN-00276,2025-04-08,Gaming Console,Medan,Marketplace A,Regular,1,6444246.31,4.52,6152971.71,0
+TXN-00277,2025-01-12,Gaming Console,Makassar,Marketplace B,Regular,4,6470552.17,4.88,24619041.78,0
+TXN-00278,2025-04-19,Smartphone X,Denpasar,Retail Store,Regular,2,8280084.99,7.96,15242513.81,0
+TXN-00279,2025-04-16,Tablet Mini,Medan,Marketplace B,Regular,1,5023655.27,1.31,4958049.22,0
+TXN-00280,2025-04-25,Laptop Pro,Jakarta,Online Direct,Regular,3,14274422.03,9.29,38843130.95,0
+TXN-00281,2025-02-24,Tablet Mini,Denpasar,Marketplace A,Occasional,1,5187211.68,4.38,4959857.48,0
+TXN-00282,2025-01-11,Camera DSLR,Denpasar,Marketplace A,Premium,2,12271186.04,11.33,21762093.78,0
+TXN-00283,2025-01-13,Laptop Pro,Surabaya,Retail Store,Premium,2,15029166.38,6.68,132344000.16,1
+TXN-00284,2025-04-21,Gaming Console,Denpasar,Marketplace A,Regular,1,6233065.2,8.06,5730707.05,0
+TXN-00285,2025-02-08,Headphones Ultra,Medan,Marketplace A,Regular,2,1435261.74,5.63,2708829.42,0
+TXN-00286,2025-02-14,Tablet Mini,Denpasar,Marketplace A,Occasional,2,4971191.93,1.09,9834387.37,0
+TXN-00287,2025-01-16,Gaming Console,Bandung,Retail Store,Regular,1,6355028.98,0.84,6301488.67,0
+TXN-00288,2025-03-19,Smartwatch Z,Denpasar,Online Direct,Occasional,2,3430577.27,2.59,6683536.69,0
+TXN-00289,2025-02-07,Laptop Pro,,Retail Store,Regular,1,15207123.49,0.71,15099134.67,0
+TXN-00290,2025-02-16,Camera DSLR,Surabaya,Retail Store,Occasional,2,11838494.96,3.41,22868489.31,0
+TXN-00291,2025-04-09,Smartphone X,Jakarta,Reseller,Premium,1,7631861.49,0.91,7562638.0,0
+TXN-00292,2025-03-22,Gaming Console,Medan,Retail Store,Premium,2,6575430.59,4.16,12603520.22,0
+TXN-00293,2025-01-27,Headphones Ultra,Makassar,Marketplace B,Regular,2,1550178.97,6.81,2889206.3,0
+TXN-00294,2025-04-04,Tablet Mini,Jakarta,Marketplace A,Premium,1,4976685.92,9.13,4522190.77,0
+TXN-00295,2025-04-05,Headphones Ultra,Jakarta,Online Direct,Occasional,2,1449574.89,4.77,2761002.95,0
+TXN-00296,2025-04-03,Smartwatch Z,Surabaya,Marketplace B,Premium,3,3419067.57,13.3,8893382.33,0
+TXN-00297,2025-04-14,Gaming Console,Bandung,Reseller,Premium,2,6549823.59,1.16,12948208.64,0
+TXN-00298,2025-03-05,Headphones Ultra,Bandung,Marketplace A,Regular,1,1511086.85,7.23,1401868.76,0
+TXN-00299,2025-01-06,Laptop Pro,Surabaya,Online Direct,Regular,1,14475127.0,9.31,13127260.96,0
+TXN-00300,2025-04-27,Gaming Console,Surabaya,Marketplace B,Regular,4,6382957.84,8.26,23422909.76,0
+TXN-00301,2025-03-28,Laptop Pro,Surabaya,Marketplace A,Occasional,5,15681119.11,0.34,78135384.64,0
+TXN-00302,2025-04-19,Smartwatch Z,Bandung,Online Direct,Regular,1,3395234.9,5.64,3203809.27,0
+TXN-00303,2025-03-01,Camera DSLR,Makassar,Retail Store,Occasional,3,12278956.0,2.73,35830191.48,0
+TXN-00304,2025-04-30,Gaming Console,Jakarta,Marketplace A,Regular,2,6625749.52,0.1,13238784.47,0
+TXN-00305,2025-02-18,Smartwatch Z,Jakarta,Marketplace A,Regular,1,3497210.11,0.6,3476263.54,0
+TXN-00306,2025-01-12,Laptop Pro,Surabaya,Reseller,Regular,4,14937687.04,7.48,55281993.31,0
+TXN-00307,2025-03-23,Gaming Console,Jakarta,Reseller,Regular,1,6801741.88,2.37,6640695.86,0
+TXN-00308,2025-04-13,Gaming Console,Denpasar,Marketplace B,Regular,1,6223546.83,2.03,6097387.68,0
+TXN-00309,2025-01-20,Smartphone X,Surabaya,Retail Store,Regular,1,8028739.64,9.65,7254259.54,0
+TXN-00310,2025-02-03,Smartphone X,Jakarta,Marketplace A,Occasional,1,8163763.84,3.02,7917502.89,0
+TXN-00311,2025-01-19,Smartphone X,Denpasar,Marketplace A,Occasional,1,7639160.49,1.49,7525015.89,0
+TXN-00312,2025-02-21,Monitor 4K,Makassar,Reseller,Regular,1,4636753.54,1.4,32697846.29,1
+TXN-00313,2025-01-17,Tablet Mini,Medan,Marketplace B,Regular,4,4792019.71,5.86,18044601.8,0
+TXN-00314,2025-01-09,Tablet Mini,Denpasar,Retail Store,Occasional,1,5173637.72,4.04,4964393.25,0
+TXN-00315,2025-01-07,Headphones Ultra,Makassar,Retail Store,Occasional,1,1429422.34,3.42,1380592.35,0
+TXN-00316,2025-01-24,Smartwatch Z,Bandung,Retail Store,Occasional,1,3541711.79,1.23,3498186.85,0
+TXN-00317,2025-03-12,Monitor 4K,Jakarta,Online Direct,Regular,1,4364756.01,8.85,3978626.77,0
+TXN-00318,2025-04-13,Laptop Pro,Medan,Marketplace B,Regular,3,14766051.18,5.66,41792423.54,0
+TXN-00319,2025-01-04,Camera DSLR,Makassar,Marketplace A,Premium,3,11737119.2,12.13,30940287.44,0
+TXN-00320,2025-03-16,Tablet Mini,Surabaya,Online Direct,Regular,1,5016844.78,7.91,4619893.35,0
+TXN-00321,2025-01-29,Gaming Console,Bandung,Marketplace A,Premium,2,6699036.65,10.46,11996045.52,0
+TXN-00322,2025-03-31,Camera DSLR,Makassar,Reseller,Premium,4,12404036.21,12.16,43584797.61,0
+TXN-00323,2025-01-23,Monitor 4K,Jakarta,Online Direct,Premium,2,4283967.6,7.17,7953628.39,0
+TXN-00324,2025-04-14,Headphones Ultra,Bandung,Marketplace A,Occasional,3,1473538.32,0.11,4415771.54,0
+TXN-00325,2025-04-10,Smartphone X,Makassar,Marketplace B,Occasional,1,8353538.57,1.98,8188307.43,0
+TXN-00326,2025-01-18,Headphones Ultra,Denpasar,Retail Store,Occasional,5,1522377.04,0.87,7545584.66,0
+TXN-00327,2025-04-29,Camera DSLR,,Reseller,Occasional,1,12280793.97,1.47,12099948.68,0
+TXN-00328,2025-03-31,Gaming Console,Makassar,Online Direct,Premium,1,6700724.5,9.17,6086220.0,0
+TXN-00329,2025-03-05,Headphones Ultra,Bandung,Online Direct,Regular,5,1450183.11,8.85,6608977.32,0
+TXN-00330,2025-03-23,Camera DSLR,,Online Direct,Regular,1,11481353.74,2.57,11186675.67,0
+TXN-00331,2025-02-19,Monitor 4K,Denpasar,Retail Store,Occasional,4,4496886.9,1.89,17646942.07,0
+TXN-00332,2025-03-03,Tablet Mini,Surabaya,Retail Store,Premium,3,4897454.31,4.78,13989957.25,0
+TXN-00333,2025-01-22,Gaming Console,Surabaya,Online Direct,Regular,4,6235518.05,5.94,23460436.91,0
+TXN-00334,2025-01-04,Gaming Console,Denpasar,Marketplace A,Regular,1,6209811.23,3.31,6004207.75,0
+TXN-00335,2025-03-12,Smartwatch Z,Denpasar,Marketplace B,Regular,1,3462515.78,5.5,3272194.22,0
+TXN-00336,2025-01-01,Gaming Console,Jakarta,Marketplace B,Occasional,2,6487213.46,0.48,12911509.45,0
+TXN-00337,2025-01-11,Monitor 4K,Jakarta,Marketplace B,Occasional,1,4677694.87,1.33,4615714.38,0
+TXN-00338,2025-02-17,Gaming Console,Bandung,Marketplace A,Regular,1,6477287.67,2.26,6330744.04,0
+TXN-00339,2025-04-07,Smartphone X,Jakarta,Marketplace B,Occasional,1,8205165.51,1.14,8111826.52,0
+TXN-00340,2025-03-08,Gaming Console,Makassar,Retail Store,Regular,1,6369253.87,3.95,6117792.95,0
+TXN-00341,2025-03-15,Headphones Ultra,Jakarta,Retail Store,Premium,5,1570824.73,12.13,6901661.09,0
+TXN-00342,2025-03-29,Gaming Console,Surabaya,Marketplace A,Occasional,1,6767022.92,4.57,6457711.12,0
+TXN-00343,2025-02-20,Camera DSLR,Bandung,Reseller,Regular,4,12343860.77,6.23,46299066.94,0
+TXN-00344,2025-02-23,Headphones Ultra,Surabaya,Reseller,Regular,3,1565947.5,9.25,4263325.81,0
+TXN-00345,2025-02-06,Camera DSLR,Medan,Marketplace B,Regular,1,12130754.58,0.37,12085305.9,0
+TXN-00346,2025-03-19,Gaming Console,Jakarta,Retail Store,Occasional,1,6329426.54,3.73,6093418.11,0
+TXN-00347,2025-01-03,Camera DSLR,Bandung,Marketplace B,Regular,1,12235419.41,0.98,12115246.32,0
+TXN-00348,2025-04-06,Monitor 4K,Bandung,Marketplace B,Occasional,2,4315179.08,2.21,8439749.54,0
+TXN-00349,2025-03-04,Camera DSLR,Jakarta,Reseller,Occasional,1,12251483.28,2.02,12004379.96,0
+TXN-00350,2025-03-14,Laptop Pro,Surabaya,Marketplace A,Occasional,1,14336441.27,0.17,14312735.22,0
+TXN-00351,2025-01-26,Smartwatch Z,Bandung,Retail Store,Regular,2,3368355.5,0.31,6716121.46,0
+TXN-00352,2025-01-23,Monitor 4K,Makassar,Reseller,Regular,1,4677521.36,7.49,4327193.19,0
+TXN-00353,2025-02-19,Laptop Pro,Surabaya,Reseller,Occasional,1,14582026.62,1.13,14417897.13,0
+TXN-00354,2025-03-07,Laptop Pro,Denpasar,Online Direct,Regular,1,14509800.98,8.01,13347762.09,0
+TXN-00355,2025-05-01,Smartwatch Z,Denpasar,Marketplace B,Regular,1,3447048.22,2.52,3360183.05,0
+TXN-00356,2025-04-16,Gaming Console,Makassar,Online Direct,Premium,5,6803215.55,12.59,29733223.49,0
+TXN-00357,2025-02-06,Smartwatch Z,Denpasar,Online Direct,Regular,1,3421769.14,3.25,3310514.74,0
+TXN-00358,2025-04-25,Smartwatch Z,Surabaya,Marketplace A,Regular,1,3344871.14,8.57,3058110.2,0
+TXN-00359,2025-02-10,Headphones Ultra,Denpasar,Online Direct,Regular,5,1463913.94,4.19,7013197.63,0
+TXN-00360,2025-04-01,Tablet Mini,Bandung,Marketplace A,Regular,2,4987867.6,9.41,9037349.76,0
+TXN-00361,2025-01-22,Headphones Ultra,Bandung,Online Direct,Regular,2,1533778.0,5.59,2896069.9,0
+TXN-00362,2025-04-26,Camera DSLR,Denpasar,Online Direct,Regular,1,12445718.68,4.2,11922410.35,0
+TXN-00363,2025-03-16,Smartwatch Z,Medan,Online Direct,Regular,3,3529251.12,9.44,9587950.76,0
+TXN-00364,2025-03-06,Smartphone X,Denpasar,Retail Store,Regular,1,8296679.32,1.51,8171583.27,0
+TXN-00365,2025-03-14,Monitor 4K,Surabaya,Marketplace B,Occasional,1,4311365.16,1.66,4239660.81,0
+TXN-00366,2025-01-08,Laptop Pro,Medan,Marketplace B,Regular,3,15114418.37,1.58,44624858.73,0
+TXN-00367,2025-01-17,Gaming Console,Denpasar,Retail Store,Regular,5,6424155.67,0.38,31999601.71,0
+TXN-00368,2025-01-02,Camera DSLR,Makassar,Marketplace A,Premium,1,12280323.89,3.39,11863531.46,0
+TXN-00369,2025-01-14,Gaming Console,Makassar,Reseller,Regular,1,6204716.93,9.48,5616222.25,0
+TXN-00370,2025-03-09,Camera DSLR,Medan,Marketplace A,Regular,4,11831101.06,1.88,46432689.27,0
+TXN-00371,2025-02-21,Laptop Pro,Surabaya,Marketplace A,Occasional,1,15351114.93,2.95,14898492.8,0
+TXN-00372,2025-03-25,Laptop Pro,Medan,Marketplace B,Occasional,2,15140886.1,0.24,30209155.95,0
+TXN-00373,2025-01-07,Smartphone X,Medan,Retail Store,Regular,2,7979517.07,1.53,15714658.08,0
+TXN-00374,2025-02-08,Gaming Console,Denpasar,Online Direct,Regular,1,6568662.32,1.37,6478564.23,0
+TXN-00375,2025-04-03,Smartphone X,Bandung,Online Direct,Occasional,1,8087201.45,3.89,7772625.92,0
+TXN-00376,2025-02-15,Gaming Console,,Marketplace A,Premium,1,6310001.09,14.0,5426798.75,0
+TXN-00377,2025-03-27,Smartphone X,Jakarta,Reseller,Regular,1,7672066.14,5.12,7279482.41,0
+TXN-00378,2025-02-02,Tablet Mini,Medan,Marketplace B,Regular,1,5156589.21,8.74,4705830.89,0
+TXN-00379,2025-03-28,Camera DSLR,Medan,Online Direct,Premium,3,11455066.9,12.78,29973334.63,0
+TXN-00380,2025-02-15,Monitor 4K,Makassar,Marketplace B,Occasional,1,4641733.93,0.91,4599292.37,0
+TXN-00381,2025-02-04,Gaming Console,Denpasar,Retail Store,Occasional,2,6692991.21,0.57,13310313.77,0
+TXN-00382,2025-05-01,Headphones Ultra,Jakarta,Retail Store,Occasional,1,1510341.51,2.19,1477252.74,0
+TXN-00383,2025-03-20,Laptop Pro,Denpasar,Marketplace A,Regular,1,15581390.89,4.41,14894737.88,0
+TXN-00384,2025-01-02,Tablet Mini,Denpasar,Marketplace B,Regular,2,5059119.51,4.33,9680273.16,0
+TXN-00385,2025-03-26,Gaming Console,Surabaya,Reseller,Occasional,2,6182569.16,4.67,11787456.73,0
+TXN-00386,2025-03-05,Headphones Ultra,Jakarta,Retail Store,Regular,1,1466723.57,5.07,1392371.05,0
+TXN-00387,2025-04-15,Tablet Mini,Jakarta,Retail Store,Regular,2,4794009.93,4.98,9110099.12,0
+TXN-00388,2025-04-06,Laptop Pro,Jakarta,Retail Store,Regular,2,14250254.57,0.91,28241452.21,0
+TXN-00389,2025-02-08,Tablet Mini,Denpasar,Retail Store,Occasional,1,4777137.61,1.11,4723892.08,0
+TXN-00390,2025-03-21,Monitor 4K,Denpasar,Marketplace B,Occasional,1,4616693.98,1.11,4565507.05,0
+TXN-00391,2025-04-13,Smartwatch Z,Makassar,Reseller,Regular,1,3638906.99,4.92,3459719.15,0
+TXN-00392,2025-02-22,Smartphone X,Bandung,Reseller,Premium,1,8281755.5,3.23,8013936.56,0
+TXN-00393,2025-02-13,Smartphone X,Medan,Online Direct,Occasional,3,8071048.89,3.86,23278343.44,0
+TXN-00394,2025-03-06,Headphones Ultra,Medan,Online Direct,Regular,1,1565296.24,8.39,1433996.67,0
+TXN-00395,2025-04-28,Headphones Ultra,Denpasar,Reseller,Premium,3,1440533.09,9.86,3895367.41,0
+TXN-00396,2025-04-23,Gaming Console,Medan,Reseller,Occasional,3,6352837.32,4.82,18140279.02,0
+TXN-00397,2025-01-18,Headphones Ultra,Medan,Reseller,Occasional,2,1469836.97,3.51,2836565.71,0
+TXN-00398,2025-04-30,Tablet Mini,Surabaya,Marketplace A,Regular,1,4922646.79,6.72,4591660.96,0
+TXN-00399,2025-01-23,Camera DSLR,Denpasar,Online Direct,Occasional,2,12099367.53,4.71,23058159.55,0
+TXN-00400,2025-04-25,Smartwatch Z,Medan,Online Direct,Regular,1,3375864.35,6.7,3149595.63,0
+TXN-00401,2025-01-21,Smartwatch Z,Denpasar,Marketplace B,Premium,1,3599525.09,3.06,3489379.13,0
+TXN-00402,2025-02-27,Smartphone X,Makassar,Reseller,Occasional,2,8049016.44,1.19,15906791.9,0
+TXN-00403,2025-02-06,Laptop Pro,Medan,Retail Store,Regular,3,15277723.14,9.66,41406449.7,0
+TXN-00404,2025-01-26,Monitor 4K,Surabaya,Marketplace B,Occasional,2,4546524.14,3.88,8740171.29,0
+TXN-00405,2025-01-23,Smartphone X,Surabaya,Marketplace A,Occasional,1,7632507.39,1.4,7525991.07,0
+TXN-00406,2025-04-19,Smartwatch Z,Jakarta,Marketplace B,Regular,4,3338979.21,9.29,12115648.67,0
+TXN-00407,2025-03-22,Smartwatch Z,Medan,Reseller,Regular,1,3572688.55,5.25,3384981.25,0
+TXN-00408,2025-04-11,Headphones Ultra,Medan,Reseller,Regular,1,1458179.71,2.13,1427068.89,0
+TXN-00409,2025-01-28,Monitor 4K,Makassar,Online Direct,Premium,1,4383156.54,9.63,3960884.76,0
+TXN-00410,2025-01-06,Camera DSLR,Medan,Online Direct,Regular,2,11739394.79,9.11,21339083.14,0
+TXN-00411,2025-04-13,Monitor 4K,Medan,Online Direct,Regular,2,4419140.74,0.82,8765502.26,0
+TXN-00412,2025-04-09,Laptop Pro,Denpasar,Online Direct,Regular,2,14569762.7,6.85,27142287.22,0
+TXN-00413,2025-04-17,Gaming Console,Denpasar,Online Direct,Occasional,1,6473496.4,1.66,6366128.49,0
+TXN-00414,2025-04-12,Smartwatch Z,Makassar,Online Direct,Regular,1,3415526.79,3.88,3282993.21,0
+TXN-00415,2025-01-03,Gaming Console,Denpasar,Online Direct,Regular,2,6576927.08,7.56,12159474.62,0
+TXN-00416,2025-01-10,Camera DSLR,Makassar,Online Direct,Regular,2,12127879.01,2.82,23572916.12,0
+TXN-00417,2025-04-16,Laptop Pro,Medan,Marketplace A,Regular,1,14836488.85,7.97,13653301.69,0
+TXN-00418,2025-01-19,Smartwatch Z,Denpasar,Marketplace B,Occasional,1,3631168.42,0.71,3605500.81,0
+TXN-00419,2025-02-20,Smartphone X,Bandung,Marketplace A,Occasional,4,7875081.32,2.06,30850387.74,0
+TXN-00420,2025-01-21,Headphones Ultra,Surabaya,Reseller,Occasional,1,1452203.7,4.0,1394140.23,0
+TXN-00421,2025-04-30,Monitor 4K,Denpasar,Reseller,Premium,2,4387809.43,2.96,8515749.62,0
+TXN-00422,2025-02-15,Headphones Ultra,Denpasar,Marketplace A,Premium,2,1560017.79,4.77,2971310.06,0
+TXN-00423,2025-02-09,Headphones Ultra,Makassar,Reseller,Regular,1,1489246.11,0.05,1488526.52,0
+TXN-00424,2025-04-05,Gaming Console,Bandung,Marketplace B,Premium,2,6745625.79,6.94,12554591.0,0
+TXN-00425,2025-03-12,Smartphone X,Surabaya,Reseller,Premium,1,8261154.94,13.37,7156683.5,0
+TXN-00426,2025-03-22,Smartphone X,Denpasar,Online Direct,Occasional,3,8105301.2,4.06,23327896.87,0
+TXN-00427,2025-01-28,Laptop Pro,Makassar,Marketplace B,Regular,5,14958155.93,7.75,68993019.04,0
+TXN-00428,2025-04-09,Smartwatch Z,Surabaya,Retail Store,Regular,1,3452352.95,0.11,3448696.32,0
+TXN-00429,2025-03-20,Headphones Ultra,Makassar,Marketplace A,Regular,1,1567306.77,6.59,1463956.48,0
+TXN-00430,2025-03-03,Camera DSLR,Jakarta,Marketplace A,Occasional,1,11717228.54,1.17,11580126.03,0
+TXN-00431,2025-04-12,Camera DSLR,Medan,Retail Store,Occasional,4,11447885.64,3.24,44306695.12,0
+TXN-00432,2025-03-23,Smartwatch Z,Denpasar,Marketplace B,Regular,2,3456830.85,3.79,6651966.8,0
+TXN-00433,2025-01-10,Smartwatch Z,Medan,Marketplace A,Regular,1,3628701.8,4.87,3452034.25,0
+TXN-00434,2025-03-06,Headphones Ultra,Medan,Marketplace A,Regular,2,1467121.43,1.5,2890158.67,0
+TXN-00435,2025-04-15,Smartphone X,Denpasar,Marketplace A,Regular,1,7690670.96,6.75,7171374.22,0
+TXN-00436,2025-03-24,Gaming Console,Jakarta,Marketplace A,Premium,2,6279733.94,9.44,11373463.97,0
+TXN-00437,2025-01-08,Headphones Ultra,Bandung,Marketplace A,Regular,1,1570386.55,6.38,1470255.14,0
+TXN-00438,2025-04-16,Smartwatch Z,Jakarta,Marketplace A,Regular,5,3628555.84,1.71,17833323.65,0
+TXN-00439,2025-04-12,Headphones Ultra,Makassar,Reseller,Regular,2,1476400.69,4.53,2818900.66,0
+TXN-00440,2025-02-19,Headphones Ultra,Jakarta,Online Direct,Regular,3,1500653.93,4.2,4312971.68,0
+TXN-00441,2025-03-02,Laptop Pro,,Reseller,Occasional,1,15239088.92,4.51,14551817.62,0
+TXN-00442,2025-05-01,Gaming Console,Makassar,Retail Store,Regular,1,6519380.74,2.29,6369769.91,0
+TXN-00443,2025-02-18,Camera DSLR,Makassar,Reseller,Premium,1,11972569.48,3.49,11555002.97,0
+TXN-00444,2025-04-23,Gaming Console,Bandung,Marketplace A,Premium,2,6179624.15,7.84,11390516.89,0
+TXN-00445,2025-01-27,Camera DSLR,Medan,Marketplace B,Premium,1,12102444.22,3.92,11628083.67,0
+TXN-00446,2025-03-20,Smartwatch Z,Denpasar,Retail Store,Occasional,1,3599325.95,2.41,3512498.01,0
+TXN-00447,2025-02-02,Smartwatch Z,Makassar,Marketplace B,Occasional,1,3373323.98,4.32,3227624.97,0
+TXN-00448,2025-04-11,Headphones Ultra,Jakarta,Marketplace A,Regular,3,1545128.06,6.14,4350759.83,0
+TXN-00449,2025-02-19,Laptop Pro,Jakarta,Marketplace A,Regular,2,14382211.03,2.63,28007653.14,0
+TXN-00450,2025-04-03,Gaming Console,Medan,Reseller,Regular,1,6801294.38,0.57,6762212.08,0
+TXN-00451,2025-03-05,Monitor 4K,Jakarta,Marketplace A,Occasional,4,4508168.98,0.97,17857085.89,0
+TXN-00452,2025-03-31,Tablet Mini,Makassar,Marketplace A,Regular,1,5077509.56,9.76,4582124.42,0
+TXN-00453,2025-02-21,Camera DSLR,Denpasar,Retail Store,Regular,1,11418439.83,7.04,10615013.37,0
+TXN-00454,2025-04-03,Camera DSLR,Bandung,Marketplace B,Regular,5,11945710.81,4.04,222108618.48,1
+TXN-00455,2025-03-13,Smartphone X,Makassar,Marketplace B,Regular,1,8010629.35,2.58,7804200.73,0
+TXN-00456,2025-02-02,Monitor 4K,Medan,Reseller,Regular,1,4427847.34,7.76,4084424.03,0
+TXN-00457,2025-04-21,Laptop Pro,Medan,Online Direct,Regular,1,15432984.03,2.2,15092868.34,0
+TXN-00458,2025-02-22,Camera DSLR,Makassar,Reseller,Premium,3,11697909.13,1.4,34604120.26,0
+TXN-00459,2025-01-10,Headphones Ultra,Medan,Marketplace B,Regular,4,1465361.37,9.47,5306297.35,0
+TXN-00460,2025-03-05,Tablet Mini,Surabaya,Marketplace A,Occasional,1,4851383.28,1.25,4790814.87,0
+TXN-00461,2025-01-14,Smartphone X,Jakarta,Retail Store,Regular,3,8033179.16,0.42,23997685.31,0
+TXN-00462,2025-03-05,Smartwatch Z,Medan,Marketplace A,Occasional,4,3423093.32,1.11,13540324.41,0
+TXN-00463,2025-04-13,Gaming Console,Medan,Reseller,Premium,1,6734260.08,11.64,5950489.22,0
+TXN-00464,2025-03-08,Monitor 4K,Bandung,Online Direct,Premium,1,4536453.7,4.88,4315004.76,0
+TXN-00465,2025-03-12,Smartwatch Z,Surabaya,Marketplace B,Regular,2,3453073.45,4.99,6561689.01,0
+TXN-00466,2025-02-17,Camera DSLR,Medan,Marketplace B,Regular,2,12575126.94,6.86,23424916.51,0
+TXN-00467,2025-04-13,Tablet Mini,,Retail Store,Occasional,1,5150018.73,3.69,4959843.47,0
+TXN-00468,2025-02-23,Monitor 4K,Surabaya,Reseller,Regular,1,4493979.09,2.51,4381191.88,0
+TXN-00469,2025-01-13,Headphones Ultra,Jakarta,Marketplace A,Occasional,1,1519479.33,2.25,1485302.08,0
+TXN-00470,2025-03-13,Smartwatch Z,Bandung,Online Direct,Regular,1,3562855.05,6.06,3347097.09,0
+TXN-00471,2025-03-10,Headphones Ultra,Bandung,Marketplace B,Regular,2,1541211.66,4.47,2944660.53,0
+TXN-00472,2025-03-01,Headphones Ultra,Surabaya,Marketplace B,Regular,2,1485715.91,9.07,2701901.24,0
+TXN-00473,2025-02-10,Camera DSLR,Denpasar,Marketplace B,Occasional,2,11874546.39,4.44,22694999.03,0
+TXN-00474,2025-04-06,Monitor 4K,Medan,Marketplace A,Premium,1,4602497.59,9.93,4145454.01,0
+TXN-00475,2025-01-11,Tablet Mini,Surabaya,Retail Store,Premium,1,5189345.49,8.23,23741079.8,1
+TXN-00476,2025-01-11,Smartphone X,Bandung,Reseller,Premium,2,8308377.05,4.64,15845643.7,0
+TXN-00477,2025-03-22,Headphones Ultra,Surabaya,Reseller,Occasional,1,1524532.37,4.3,1458949.36,0
+TXN-00478,2025-04-22,Smartwatch Z,Makassar,Retail Store,Premium,4,3513750.65,8.86,12809383.06,0
+TXN-00479,2025-04-23,Gaming Console,Makassar,Reseller,Regular,1,6525784.28,8.05,6000649.35,0
+TXN-00480,2025-02-03,Headphones Ultra,,Online Direct,Premium,3,1552191.97,5.16,4416376.99,0
+TXN-00481,2025-04-29,Monitor 4K,Medan,Marketplace B,Premium,1,4406815.18,3.47,20709291.58,1
+TXN-00482,2025-03-13,Gaming Console,Medan,Marketplace A,Premium,2,6428320.13,5.68,12126978.23,0
+TXN-00483,2025-01-31,Smartwatch Z,Bandung,Reseller,Occasional,1,3623718.71,0.91,3590669.09,0
+TXN-00484,2025-03-21,Monitor 4K,Bandung,Reseller,Regular,1,4343467.19,9.7,30835597.5,1
+TXN-00485,2025-01-17,Monitor 4K,Denpasar,Online Direct,Regular,1,4497110.8,3.42,4343348.8,0
+TXN-00486,2025-02-17,Monitor 4K,Denpasar,Online Direct,Regular,3,4703239.82,0.56,14030650.92,0
+TXN-00487,2025-03-02,Headphones Ultra,Surabaya,Marketplace B,Occasional,3,1443294.23,3.84,4163583.67,0
+TXN-00488,2025-02-26,Tablet Mini,Denpasar,Online Direct,Premium,2,4796980.15,9.99,8635512.32,0
+TXN-00489,2025-02-09,Camera DSLR,Surabaya,Online Direct,Occasional,2,11546569.81,2.41,22537484.52,0
+TXN-00490,2025-01-07,Tablet Mini,Jakarta,Marketplace A,Regular,1,4833680.18,2.76,4700222.25,0
+TXN-00491,2025-01-02,Laptop Pro,Makassar,Retail Store,Regular,1,15406195.5,2.49,15023009.13,0
+TXN-00492,2025-02-13,Laptop Pro,Jakarta,Marketplace B,Regular,2,15437199.37,1.26,30485914.02,0
+TXN-00493,2025-04-11,Camera DSLR,Medan,Marketplace A,Premium,1,12269278.99,3.76,11807899.67,0
+TXN-00494,2025-03-13,Smartwatch Z,Makassar,Retail Store,Premium,1,3446682.64,10.99,3068028.84,0
+TXN-00495,2025-04-28,Headphones Ultra,Jakarta,Reseller,Premium,1,1464502.39,5.51,8566253.77,1
+TXN-00496,2025-01-24,Laptop Pro,Makassar,Marketplace B,Occasional,1,15331505.34,3.29,14826876.96,0
+TXN-00497,2025-03-09,Monitor 4K,Makassar,Marketplace A,Regular,1,4563406.77,1.1,4512997.49,0
+TXN-00498,2025-04-17,Headphones Ultra,Surabaya,Online Direct,Regular,1,1439813.04,5.71,1357597.96,0
+TXN-00499,2025-03-09,Smartwatch Z,Jakarta,Marketplace B,Regular,2,3329580.14,9.21,6045828.17,0
+TXN-00500,2025-04-17,Smartphone X,Medan,Online Direct,Regular,2,8312344.49,8.22,15258095.46,0
+TXN-00501,2025-03-20,Smartwatch Z,Makassar,Online Direct,Occasional,3,3352277.38,1.08,9948268.61,0
+TXN-00502,2025-01-30,Gaming Console,Surabaya,Marketplace A,Regular,1,6581461.28,1.79,6463720.33,0
+TXN-00503,2025-01-14,Camera DSLR,Denpasar,Retail Store,Occasional,1,11524922.88,3.96,11068269.94,0
+TXN-00504,2025-03-26,Headphones Ultra,Makassar,Reseller,Regular,1,1472273.25,9.91,1326302.81,0
+TXN-00505,2025-04-08,Gaming Console,Denpasar,Marketplace B,Regular,2,6314053.29,7.66,11661162.08,0
+TXN-00506,2025-02-27,Monitor 4K,Medan,Online Direct,Occasional,5,4543093.27,2.59,22127579.46,0
+TXN-00507,2025-02-08,Tablet Mini,Surabaya,Marketplace B,Premium,3,5094859.59,4.14,14651895.49,0
+TXN-00508,2025-04-29,Headphones Ultra,Jakarta,Online Direct,Regular,1,1464748.23,8.9,1334440.51,0
+TXN-00509,2025-02-08,Smartphone X,Makassar,Retail Store,Regular,1,7661761.25,3.25,7412989.95,0
+TXN-00510,2025-04-26,Smartphone X,Makassar,Marketplace B,Premium,3,7905236.89,11.7,20940538.85,0
+TXN-00511,2025-04-23,Gaming Console,Medan,Online Direct,Occasional,1,6599306.47,3.01,44081306.38,1
+TXN-00512,2025-02-09,Laptop Pro,Bandung,Reseller,Regular,1,15296652.98,1.53,15062312.11,0
+TXN-00513,2025-02-27,Smartphone X,Surabaya,Retail Store,Regular,1,7705751.24,0.83,7642144.03,0
+TXN-00514,2025-02-21,Smartwatch Z,Jakarta,Retail Store,Regular,3,3370631.31,1.35,9975514.05,0
+TXN-00515,2025-03-25,Tablet Mini,Makassar,Reseller,Occasional,2,4871157.55,1.33,9612617.07,0
+TXN-00516,2025-03-15,Smartphone X,Jakarta,Retail Store,Regular,1,7856590.69,5.94,33433082.3,1
+TXN-00517,2025-03-20,Monitor 4K,Makassar,Marketplace A,Regular,4,4380070.32,6.85,16319512.63,0
+TXN-00518,2025-01-11,Smartphone X,Denpasar,Online Direct,Regular,2,7718141.66,8.32,14151298.01,0
+TXN-00519,2025-04-13,Smartphone X,Bandung,Retail Store,Regular,1,8192010.39,2.12,8018441.91,0
+TXN-00520,2025-03-12,Monitor 4K,Makassar,Marketplace A,Regular,2,4444473.0,9.06,8083571.69,0
+TXN-00521,2025-01-08,Smartwatch Z,Surabaya,Reseller,Regular,1,3655811.77,0.67,3631464.87,0
+TXN-00522,2025-04-27,Camera DSLR,Jakarta,Online Direct,Regular,4,11863827.87,9.8,42805673.99,0
+TXN-00523,2025-04-26,Camera DSLR,Medan,Reseller,Regular,1,12000780.99,4.58,11451161.7,0
+TXN-00524,2025-02-01,Smartwatch Z,Bandung,Retail Store,Regular,1,3446372.97,3.52,3325090.59,0
+TXN-00525,2025-03-06,Smartwatch Z,Jakarta,Marketplace B,Occasional,4,3610200.52,0.15,14419526.53,0
+TXN-00526,2025-01-20,Camera DSLR,Medan,Marketplace A,Premium,1,12552726.83,9.19,11399542.23,0
+TXN-00527,2025-01-31,Headphones Ultra,Medan,Marketplace B,Occasional,1,1506335.06,1.03,1490762.78,0
+TXN-00528,2025-04-13,Tablet Mini,Surabaya,Marketplace B,Regular,4,5204781.36,4.3,19923769.17,0
+TXN-00529,2025-03-25,Headphones Ultra,Bandung,Online Direct,Regular,4,1442758.09,3.18,5587745.78,0
+TXN-00530,2025-04-08,Camera DSLR,Medan,Retail Store,Regular,2,12386038.22,6.37,23194473.19,0
+TXN-00531,2025-01-25,Smartphone X,Surabaya,Marketplace A,Premium,5,8093557.2,9.08,36791664.96,0
+TXN-00532,2025-01-30,Laptop Pro,Bandung,Online Direct,Regular,1,15003486.88,6.05,14096208.39,0
+TXN-00533,2025-04-20,Gaming Console,Medan,Retail Store,Premium,1,6195949.21,11.47,23857582.55,1
+TXN-00534,2025-04-06,Tablet Mini,Surabaya,Online Direct,Premium,5,4969642.6,9.26,22548289.64,0
+TXN-00535,2025-04-24,Tablet Mini,Medan,Retail Store,Occasional,2,5162164.26,3.6,9952548.97,0
+TXN-00536,2025-03-15,Laptop Pro,Makassar,Online Direct,Regular,3,14313623.87,9.96,38664663.44,0
+TXN-00537,2025-04-05,Laptop Pro,Makassar,Retail Store,Regular,2,14323943.17,2.91,27813719.02,0
+TXN-00538,2025-04-16,Smartwatch Z,Medan,Marketplace A,Regular,2,3344091.33,5.17,6342423.92,0
+TXN-00539,2025-02-27,Smartphone X,Denpasar,Reseller,Premium,3,8350273.97,10.44,22435087.19,0
+TXN-00540,2025-02-27,Laptop Pro,Surabaya,Retail Store,Regular,2,14552898.01,4.55,27782404.34,0
+TXN-00541,2025-04-27,Headphones Ultra,Denpasar,Online Direct,Premium,2,1520110.86,1.28,3001319.1,0
+TXN-00542,2025-03-07,Headphones Ultra,Medan,Reseller,Regular,3,1561837.92,5.65,4420551.89,0
+TXN-00543,2025-04-22,Headphones Ultra,Surabaya,Online Direct,Regular,1,1540294.56,4.46,1471557.65,0
+TXN-00544,2025-01-17,Tablet Mini,Jakarta,Reseller,Occasional,1,4998813.8,2.49,4874182.82,0
+TXN-00545,2025-03-05,Tablet Mini,Surabaya,Reseller,Regular,1,4970937.68,6.01,34624009.53,1
+TXN-00546,2025-03-22,Tablet Mini,Jakarta,Marketplace A,Premium,2,4768360.53,12.81,8315311.29,0
+TXN-00547,2025-02-08,Camera DSLR,Jakarta,Online Direct,Premium,5,11593602.27,4.27,55495265.17,0
+TXN-00548,2025-03-15,Headphones Ultra,Medan,Reseller,Regular,1,1540276.8,3.23,1490553.3,0
+TXN-00549,2025-04-08,Gaming Console,Makassar,Online Direct,Regular,1,6626502.64,2.74,6444659.12,0
+TXN-00550,2025-03-31,Tablet Mini,Makassar,Online Direct,Premium,2,5064489.3,14.81,8629095.76,0
+TXN-00551,2025-04-30,Smartwatch Z,Medan,Reseller,Occasional,1,3526299.94,3.12,3416412.65,0
+TXN-00552,2025-03-05,Monitor 4K,Medan,Marketplace A,Occasional,1,4405719.63,0.97,4363082.08,0
+TXN-00553,2025-04-12,Smartphone X,Denpasar,Marketplace A,Occasional,5,7931232.91,1.67,38994318.52,0
+TXN-00554,2025-01-02,Tablet Mini,Denpasar,Marketplace B,Regular,1,4900142.0,5.5,4630637.32,0
+TXN-00555,2025-02-12,Camera DSLR,Medan,Reseller,Regular,1,11610754.91,3.31,11227002.24,0
+TXN-00556,2025-04-28,Monitor 4K,Jakarta,Marketplace A,Regular,2,4676426.25,5.37,8850634.67,0
+TXN-00557,2025-02-22,Laptop Pro,Makassar,Marketplace B,Regular,2,15082765.81,0.19,30109066.48,0
+TXN-00558,2025-04-28,Camera DSLR,Jakarta,Marketplace A,Regular,1,12580342.52,6.27,11792170.42,0
+TXN-00559,2025-02-19,Headphones Ultra,Makassar,Online Direct,Occasional,3,1530789.93,1.57,4520154.91,0
+TXN-00560,2025-03-05,Tablet Mini,Bandung,Retail Store,Occasional,1,5012550.21,0.88,4968687.2,0
+TXN-00561,2025-01-26,Smartphone X,Medan,Reseller,Premium,1,8000043.45,2.85,7771788.19,0
+TXN-00562,2025-03-09,Smartwatch Z,Bandung,Marketplace A,Occasional,1,3668795.72,2.58,3574113.89,0
+TXN-00563,2025-01-05,Monitor 4K,Medan,Reseller,Premium,1,4294813.48,12.72,3748433.31,0
+TXN-00564,2025-04-24,Laptop Pro,Jakarta,Reseller,Occasional,2,14283720.39,3.79,27484029.42,0
+TXN-00565,2025-01-26,Tablet Mini,Bandung,Marketplace B,Regular,3,5085562.02,2.73,14840706.1,0
+TXN-00566,2025-03-21,Smartphone X,Surabaya,Reseller,Regular,1,7713245.46,7.04,7169960.17,0
+TXN-00567,2025-01-10,Smartwatch Z,Makassar,Marketplace B,Regular,1,3335147.44,9.03,3033886.1,0
+TXN-00568,2025-01-12,Gaming Console,Medan,Marketplace A,Occasional,4,6584155.95,3.45,25427845.8,0
+TXN-00569,2025-02-12,Tablet Mini,Denpasar,Reseller,Premium,4,5132214.14,8.52,18780446.8,0
+TXN-00570,2025-03-31,Monitor 4K,Jakarta,Retail Store,Regular,2,4619922.07,4.71,8805067.09,0
+TXN-00571,2025-04-25,Smartwatch Z,Bandung,Retail Store,Premium,4,3440614.78,12.91,11985467.77,0
+TXN-00572,2025-01-09,Monitor 4K,Jakarta,Marketplace B,Regular,3,4402015.82,3.49,12745664.24,0
+TXN-00573,2025-02-21,Smartphone X,Bandung,Reseller,Regular,3,8026196.45,4.01,23113479.83,0
+TXN-00574,2025-03-12,Headphones Ultra,Medan,Retail Store,Premium,1,1529108.98,6.47,1430218.02,0
+TXN-00575,2025-02-13,Tablet Mini,Surabaya,Online Direct,Occasional,2,5168374.1,0.57,10277661.86,0
+TXN-00576,2025-01-13,Monitor 4K,Surabaya,Marketplace B,Occasional,1,4323935.09,4.07,4147936.5,0
+TXN-00577,2025-03-05,Laptop Pro,Jakarta,Marketplace A,Occasional,4,15604884.01,3.18,225638673.24,1
+TXN-00578,2025-03-10,Smartwatch Z,Medan,Reseller,Regular,1,3563530.88,3.17,3450710.3,0
+TXN-00579,2025-02-08,Gaming Console,Denpasar,Marketplace B,Occasional,2,6572468.99,2.55,12809463.47,0
+TXN-00580,2025-01-08,Camera DSLR,Makassar,Online Direct,Premium,2,12574435.48,1.65,24735052.63,0
+TXN-00581,2025-02-25,Gaming Console,Denpasar,Marketplace B,Occasional,1,6457873.53,1.06,6389673.2,0
+TXN-00582,2025-03-13,Gaming Console,,Retail Store,Premium,5,6610542.95,2.01,32386979.64,0
+TXN-00583,2025-04-03,Monitor 4K,Denpasar,Retail Store,Occasional,1,4336749.12,4.03,4161990.79,0
+TXN-00584,2025-03-31,Gaming Console,Makassar,Marketplace A,Regular,1,6708046.43,3.85,6449978.01,0
+TXN-00585,2025-01-01,Monitor 4K,Denpasar,Marketplace A,Occasional,1,4691954.0,2.88,4556743.07,0
+TXN-00586,2025-03-03,Camera DSLR,Jakarta,Reseller,Regular,2,11570504.98,7.31,21448723.67,0
+TXN-00587,2025-04-10,Smartwatch Z,Medan,Reseller,Premium,4,3355956.22,7.09,12472508.81,0
+TXN-00588,2025-01-10,Smartwatch Z,Makassar,Online Direct,Occasional,2,3328774.19,2.27,6506410.46,0
+TXN-00589,2025-02-12,Gaming Console,Bandung,Marketplace B,Regular,1,6774861.94,7.49,6267136.66,0
+TXN-00590,2025-01-08,Monitor 4K,Makassar,Marketplace A,Regular,2,4406288.94,7.37,44273163.41,1
+TXN-00591,2025-01-10,Smartwatch Z,Bandung,Marketplace A,Regular,1,3414934.5,7.41,3161741.3,0
+TXN-00592,2025-04-05,Headphones Ultra,Denpasar,Retail Store,Regular,1,1542379.16,2.36,1505948.8,0
+TXN-00593,2025-01-05,Camera DSLR,Jakarta,Marketplace A,Regular,3,12405137.06,7.53,34413979.07,0
+TXN-00594,2025-03-26,Monitor 4K,Denpasar,Marketplace A,Regular,2,4430284.07,6.42,8291488.33,0
+TXN-00595,2025-01-22,Monitor 4K,Medan,Retail Store,Regular,2,4613592.53,5.33,8735818.24,0
+TXN-00596,2025-03-02,Smartwatch Z,Surabaya,Reseller,Occasional,1,3649527.88,2.24,3567628.72,0
+TXN-00597,2025-03-29,Laptop Pro,Jakarta,Reseller,Regular,5,14897678.82,9.18,67650046.54,0
+TXN-00598,2025-02-04,Smartphone X,Bandung,Reseller,Regular,3,8199272.73,7.34,22791567.3,0
+TXN-00599,2025-02-13,Headphones Ultra,Bandung,Reseller,Premium,1,1435192.79,6.17,1346659.6,0
+TXN-00600,2025-02-14,Tablet Mini,Denpasar,Marketplace B,Regular,1,5059698.61,0.57,5030918.08,0
+TXN-00601,2025-01-28,Smartphone X,Denpasar,Online Direct,Premium,2,7900766.75,11.46,13991014.89,0
+TXN-00602,2025-01-24,Smartphone X,Denpasar,Marketplace A,Regular,1,8348945.65,6.39,7815631.27,0
+TXN-00603,2025-02-24,Camera DSLR,Bandung,Marketplace A,Occasional,1,11474864.86,1.94,11251913.72,0
+TXN-00604,2025-04-15,Smartwatch Z,Surabaya,Retail Store,Premium,5,3395234.19,5.89,15976356.53,0
+TXN-00605,2025-03-11,Gaming Console,Surabaya,Reseller,Regular,4,6640010.21,1.03,26285709.82,0
+TXN-00606,2025-02-02,Monitor 4K,Jakarta,Retail Store,Premium,2,4694802.18,9.97,8453546.47,0
+TXN-00607,2025-04-26,Gaming Console,Makassar,Online Direct,Regular,4,6493941.65,4.36,24843073.36,0
+TXN-00608,2025-04-11,Smartphone X,Makassar,Marketplace A,Premium,5,8254381.33,7.23,38287537.08,0
+TXN-00609,2025-02-15,Camera DSLR,Denpasar,Marketplace B,Regular,2,12550588.66,0.91,24873592.55,0
+TXN-00610,2025-01-11,Monitor 4K,Bandung,Marketplace A,Premium,1,4447873.65,2.87,4320439.96,0
+TXN-00611,2025-03-22,Camera DSLR,Medan,Online Direct,Occasional,1,11627357.39,0.18,92642955.51,1
+TXN-00612,2025-02-19,Smartphone X,Makassar,Marketplace B,Regular,5,8249422.47,9.67,174990097.98,1
+TXN-00613,2025-04-03,Laptop Pro,Medan,Online Direct,Regular,2,15034679.46,9.4,27242569.19,0
+TXN-00614,2025-04-05,Tablet Mini,Jakarta,Online Direct,Occasional,1,4759531.5,4.54,4543644.18,0
+TXN-00615,2025-03-25,Headphones Ultra,Jakarta,Marketplace A,Regular,4,1548110.88,0.97,6132195.86,0
+TXN-00616,2025-01-09,Smartphone X,Jakarta,Retail Store,Regular,2,7650488.09,2.03,14990915.45,0
+TXN-00617,2025-04-05,Gaming Console,Bandung,Online Direct,Occasional,2,6264264.11,4.18,12004568.2,0
+TXN-00618,2025-03-17,Headphones Ultra,Bandung,Online Direct,Premium,1,1487273.15,10.44,1331935.84,0
+TXN-00619,2025-04-29,Laptop Pro,Surabaya,Online Direct,Occasional,2,14814196.58,0.79,29394693.79,0
+TXN-00620,2025-01-01,Headphones Ultra,Jakarta,Reseller,Occasional,1,1546111.77,3.86,1486388.36,0
+TXN-00621,2025-03-23,Smartwatch Z,Makassar,Retail Store,Regular,4,3538688.3,0.38,14101501.29,0
+TXN-00622,2025-01-12,Smartwatch Z,Bandung,Retail Store,Premium,1,3366127.74,7.95,3098420.09,0
+TXN-00623,2025-04-08,Tablet Mini,Medan,Marketplace A,Regular,1,5148306.49,6.85,4795522.0,0
+TXN-00624,2025-01-23,Headphones Ultra,Denpasar,Online Direct,Premium,1,1456438.46,3.77,1401520.15,0
+TXN-00625,2025-02-28,Laptop Pro,Jakarta,Online Direct,Occasional,1,15428238.03,2.43,15054055.89,0
+TXN-00626,2025-04-03,Monitor 4K,Makassar,Reseller,Regular,1,4579583.65,3.26,4430433.49,0
+TXN-00627,2025-01-13,Tablet Mini,Denpasar,Retail Store,Occasional,1,4860331.38,2.35,4745872.94,0
+TXN-00628,2025-01-19,Tablet Mini,Makassar,Retail Store,Premium,1,4978870.1,2.91,4833869.28,0
+TXN-00629,2025-02-12,Headphones Ultra,Jakarta,Reseller,Premium,1,1552747.7,6.88,1445939.1,0
+TXN-00630,2025-04-24,Smartwatch Z,Makassar,Marketplace A,Occasional,2,3539034.83,0.85,7017928.9,0
+TXN-00631,2025-01-12,Gaming Console,Makassar,Retail Store,Occasional,1,6482767.85,2.31,32553925.32,1
+TXN-00632,2025-02-01,Camera DSLR,Medan,Reseller,Regular,4,12535502.83,9.14,45560261.35,0
+TXN-00633,2025-01-06,Laptop Pro,Medan,Reseller,Premium,2,14968904.01,11.97,26354173.75,0
+TXN-00634,2025-01-31,Smartphone X,Makassar,Online Direct,Regular,1,7774405.19,3.58,7495766.09,0
+TXN-00635,2025-01-03,Monitor 4K,Denpasar,Marketplace B,Premium,1,4531671.36,8.75,4134927.99,0
+TXN-00636,2025-01-18,Gaming Console,Surabaya,Marketplace B,Regular,2,6175886.37,6.27,11576939.83,0
+TXN-00637,2025-03-09,Laptop Pro,Bandung,Retail Store,Occasional,2,15168751.86,2.88,29464952.56,0
+TXN-00638,2025-03-21,Camera DSLR,Denpasar,Online Direct,Regular,4,11836788.63,0.52,47103020.37,0
+TXN-00639,2025-01-06,Camera DSLR,Bandung,Marketplace A,Regular,2,12072909.85,7.74,22277958.22,0
+TXN-00640,2025-03-11,Smartphone X,Denpasar,Retail Store,Occasional,3,8296905.11,3.51,24016001.3,0
+TXN-00641,2025-02-11,Camera DSLR,Bandung,Reseller,Regular,1,11476043.02,3.45,11079859.51,0
+TXN-00642,2025-01-16,Monitor 4K,Denpasar,Reseller,Regular,2,4406518.96,6.21,8265791.21,0
+TXN-00643,2025-04-14,Smartphone X,Surabaya,Retail Store,Premium,1,7743049.46,14.37,6630075.33,0
+TXN-00644,2025-01-15,Headphones Ultra,Medan,Marketplace A,Occasional,2,1519091.43,1.47,2993647.74,0
+TXN-00645,2025-01-17,Monitor 4K,Bandung,Retail Store,Regular,2,4406182.56,0.63,8756891.71,0
+TXN-00646,2025-03-08,Camera DSLR,Medan,Reseller,Regular,2,11791567.7,5.93,22183812.94,0
+TXN-00647,2025-02-26,Monitor 4K,Bandung,Reseller,Premium,3,4352281.71,3.9,12547613.55,0
+TXN-00648,2025-04-09,Laptop Pro,Surabaya,Marketplace B,Regular,5,15177945.34,1.61,74669496.7,0
+TXN-00649,2025-01-23,Headphones Ultra,Surabaya,Marketplace A,Premium,5,1511178.78,6.61,7056197.71,0
+TXN-00650,2025-04-01,Laptop Pro,Denpasar,Marketplace B,Occasional,1,14922643.65,4.88,14194817.31,0
+TXN-00651,2025-01-04,Gaming Console,Medan,Marketplace A,Occasional,4,6276434.62,4.85,23887921.68,0
+TXN-00652,2025-03-24,Smartwatch Z,Medan,Marketplace B,Occasional,3,3672923.01,3.33,10651354.93,0
+TXN-00653,2025-04-29,Monitor 4K,Bandung,Online Direct,Occasional,4,4337740.48,2.75,16872977.64,0
+TXN-00654,2025-04-18,Tablet Mini,Medan,Marketplace B,Premium,1,5070656.33,8.75,4626899.28,0
+TXN-00655,2025-02-05,Tablet Mini,Jakarta,Online Direct,Regular,1,5085778.89,0.87,5041340.91,0
+TXN-00656,2025-02-10,Laptop Pro,Denpasar,Marketplace B,Regular,2,14891460.72,3.86,135279338.17,1
+TXN-00657,2025-02-27,Smartphone X,Surabaya,Retail Store,Occasional,1,7954003.49,0.82,7888864.04,0
+TXN-00658,2025-04-04,Gaming Console,Surabaya,Reseller,Regular,1,6372100.24,9.88,5742293.05,0
+TXN-00659,2025-04-30,Gaming Console,Jakarta,Online Direct,Regular,4,6444434.11,5.56,24344974.16,0
+TXN-00660,2025-01-18,Tablet Mini,Surabaya,Retail Store,Regular,1,5161399.61,3.02,5005529.01,0
+TXN-00661,2025-04-05,Monitor 4K,Surabaya,Online Direct,Occasional,1,4410076.23,3.2,4268831.37,0
+TXN-00662,2025-03-27,Smartwatch Z,Medan,Marketplace A,Regular,2,3410662.59,1.19,6739909.49,0
+TXN-00663,2025-01-09,Camera DSLR,Makassar,Retail Store,Regular,3,12153595.26,4.76,34725103.92,0
+TXN-00664,2025-03-07,Laptop Pro,Bandung,Marketplace A,Regular,1,14941565.95,6.93,13905692.52,0
+TXN-00665,2025-02-16,Gaming Console,Denpasar,Marketplace B,Premium,1,6590315.24,1.15,6514368.43,0
+TXN-00666,2025-04-08,Smartphone X,Makassar,Marketplace A,Regular,4,8261457.6,6.85,30782299.56,0
+TXN-00667,2025-03-30,Camera DSLR,Jakarta,Reseller,Regular,3,11415477.2,5.18,32471881.69,0
+TXN-00668,2025-02-13,Headphones Ultra,Jakarta,Marketplace A,Premium,1,1453262.52,13.46,1257713.68,0
+TXN-00669,2025-03-09,Smartphone X,Medan,Retail Store,Occasional,1,7704985.73,0.09,7698290.32,0
+TXN-00670,2025-01-18,Monitor 4K,Makassar,Reseller,Occasional,1,4594452.7,0.14,4587845.98,0
+TXN-00671,2025-04-20,Headphones Ultra,Denpasar,Marketplace A,Regular,1,1572166.44,4.25,1505380.01,0
+TXN-00672,2025-01-03,Monitor 4K,Medan,Online Direct,Premium,1,4571904.98,8.9,4165113.22,0
+TXN-00673,2025-01-06,Smartphone X,Bandung,Online Direct,Occasional,3,8336078.46,1.03,24751399.31,0
+TXN-00674,2025-02-14,Laptop Pro,Jakarta,Marketplace A,Occasional,4,15673187.41,1.74,61602408.17,0
+TXN-00675,2025-04-04,Tablet Mini,Makassar,Reseller,Premium,3,5131622.02,7.93,14173655.81,0
+TXN-00676,2025-01-22,Laptop Pro,Denpasar,Online Direct,Occasional,4,15526945.22,2.37,60633604.54,0
+TXN-00677,2025-03-28,Smartphone X,Surabaya,Marketplace B,Occasional,1,8011400.8,2.04,7848137.28,0
+TXN-00678,2025-03-01,Smartphone X,Makassar,Marketplace A,Regular,1,7830617.01,7.22,7265139.52,0
+TXN-00679,2025-02-19,Smartwatch Z,Medan,Reseller,Occasional,2,3619381.56,1.13,7157010.91,0
+TXN-00680,2025-02-24,Tablet Mini,Jakarta,Retail Store,Occasional,1,4756392.92,3.37,4596064.69,0
+TXN-00681,2025-03-08,Smartphone X,Jakarta,Marketplace A,Regular,2,8382056.68,7.41,15521168.09,0
+TXN-00682,2025-02-16,Tablet Mini,Bandung,Marketplace A,Regular,5,4811381.08,8.38,22040674.21,0
+TXN-00683,2025-04-02,Smartwatch Z,Denpasar,Retail Store,Regular,2,3657548.59,9.88,6592714.35,0
+TXN-00684,2025-02-28,Smartphone X,Jakarta,Marketplace B,Regular,1,8353922.4,0.3,8329091.61,0
+TXN-00685,2025-03-05,Laptop Pro,Surabaya,Retail Store,Regular,1,14704128.92,6.23,13787719.64,0
+TXN-00686,2025-03-08,Monitor 4K,Medan,Marketplace A,Regular,1,4502157.64,5.42,4257943.45,0
+TXN-00687,2025-01-03,Laptop Pro,Medan,Online Direct,Regular,1,14814504.84,4.6,14133546.89,0
+TXN-00688,2025-04-21,Smartwatch Z,Denpasar,Marketplace A,Regular,1,3575503.12,4.87,3401213.46,0
+TXN-00689,2025-03-26,Monitor 4K,Medan,Reseller,Occasional,2,4451123.17,2.47,8682053.22,0
+TXN-00690,2025-02-15,Smartwatch Z,Bandung,Online Direct,Premium,1,3617926.95,5.23,3428595.34,0
+TXN-00691,2025-04-25,Camera DSLR,Medan,Online Direct,Regular,5,11894315.52,0.56,59135865.04,0
+TXN-00692,2025-02-09,Smartphone X,Denpasar,Online Direct,Occasional,1,7735823.39,2.69,7527568.52,0
+TXN-00693,2025-02-24,Gaming Console,Bandung,Online Direct,Regular,2,6815747.11,3.78,13116581.43,0
+TXN-00694,2025-04-14,Monitor 4K,Jakarta,Marketplace A,Regular,2,4619206.76,3.4,8924732.95,0
+TXN-00695,2025-02-25,Tablet Mini,Medan,Online Direct,Occasional,2,4893677.78,0.24,9764095.24,0
+TXN-00696,2025-01-29,Smartphone X,Denpasar,Reseller,Premium,1,7653815.82,12.02,6733996.69,0
+TXN-00697,2025-04-12,Smartphone X,Denpasar,Marketplace B,Regular,1,8130765.36,3.13,7875985.41,0
+TXN-00698,2025-03-07,Monitor 4K,Denpasar,Reseller,Premium,1,4591499.24,12.94,3997329.53,0
+TXN-00699,2025-04-16,Monitor 4K,Bandung,Reseller,Occasional,3,4683076.12,4.67,13392682.68,0
+TXN-00700,2025-01-26,Camera DSLR,Medan,Marketplace A,Regular,2,12318636.1,8.44,22557585.86,0
+TXN-00701,2025-04-27,Smartphone X,Denpasar,Marketplace A,Occasional,1,7829635.68,0.8,7766769.85,0
+TXN-00702,2025-01-31,Smartphone X,Surabaya,Marketplace A,Premium,3,7848432.45,7.28,21831026.59,0
+TXN-00703,2025-04-26,Laptop Pro,Surabaya,Marketplace A,Regular,1,15434504.76,2.78,15005777.45,0
+TXN-00704,2025-01-06,Monitor 4K,Jakarta,Online Direct,Occasional,1,4545719.88,4.34,4348623.88,0
+TXN-00705,2025-02-16,Smartphone X,Medan,Marketplace A,Regular,2,8000198.82,1.21,15807364.67,0
+TXN-00706,2025-04-10,Smartwatch Z,Medan,Online Direct,Regular,1,3607340.54,3.29,3488555.89,0
+TXN-00707,2025-04-06,Tablet Mini,Medan,Marketplace A,Premium,1,5234961.74,6.59,4889866.19,0
+TXN-00708,2025-03-04,Camera DSLR,Denpasar,Online Direct,Regular,1,12219286.14,9.63,11042183.56,0
+TXN-00709,2025-02-16,Monitor 4K,Denpasar,Marketplace B,Occasional,1,4710062.32,3.03,4567391.06,0
+TXN-00710,2025-05-01,Laptop Pro,Denpasar,Marketplace A,Regular,1,15208423.59,7.01,14142895.88,0
+TXN-00711,2025-03-10,Tablet Mini,Medan,Retail Store,Premium,5,5213753.7,13.77,22479385.73,0
+TXN-00712,2025-04-07,Tablet Mini,Bandung,Marketplace A,Occasional,1,4969422.92,1.59,4890611.76,0
+TXN-00713,2025-04-12,Laptop Pro,Bandung,Online Direct,Occasional,4,14956636.93,2.06,58591245.2,0
+TXN-00714,2025-04-23,Smartphone X,Surabaya,Marketplace B,Regular,1,8081692.75,8.13,7424305.2,0
+TXN-00715,2025-01-04,Laptop Pro,Denpasar,Marketplace A,Regular,3,14454138.33,4.01,41625048.46,0
+TXN-00716,2025-01-11,Smartphone X,Surabaya,Marketplace A,Regular,5,8264497.11,7.63,38168907.55,0
+TXN-00717,2025-04-12,Camera DSLR,Medan,Retail Store,Occasional,1,11608174.83,2.97,11263980.6,0
+TXN-00718,2025-01-11,Gaming Console,Bandung,Marketplace A,Regular,1,6717541.38,5.7,19730643.94,1
+TXN-00719,2025-03-20,Tablet Mini,Jakarta,Retail Store,Premium,2,4834377.98,6.02,9087129.65,0
+TXN-00720,2025-01-12,Camera DSLR,Surabaya,Reseller,Premium,2,11922190.48,13.8,20553895.56,0
+TXN-00721,2025-01-16,Tablet Mini,Denpasar,Marketplace A,Premium,3,5141060.97,4.32,14756989.39,0
+TXN-00722,2025-04-20,Tablet Mini,Makassar,Marketplace A,Occasional,1,5088594.33,2.09,4982158.49,0
+TXN-00723,2025-02-07,Smartwatch Z,Surabaya,Reseller,Regular,1,3529016.08,6.47,3300605.6,0
+TXN-00724,2025-04-22,Camera DSLR,Denpasar,Retail Store,Regular,2,12250143.8,7.36,22696811.37,0
+TXN-00725,2025-01-08,Laptop Pro,Bandung,Marketplace A,Regular,1,15159561.7,6.71,14142671.12,0
+TXN-00726,2025-04-14,Laptop Pro,Jakarta,Marketplace B,Regular,1,15716285.81,6.71,14661311.23,0
+TXN-00727,2025-01-06,Headphones Ultra,Bandung,Marketplace A,Regular,4,1556684.51,1.32,6144595.21,0
+TXN-00728,2025-01-19,Smartwatch Z,Jakarta,Marketplace B,Premium,1,3630087.85,12.52,3175526.05,0
+TXN-00729,2025-02-06,Smartwatch Z,Makassar,Marketplace B,Regular,1,3382744.34,7.37,3133480.31,0
+TXN-00730,2025-03-13,Monitor 4K,Jakarta,Marketplace A,Premium,1,4291138.01,3.9,4123639.47,0
+TXN-00731,2025-04-25,Monitor 4K,Jakarta,Retail Store,Regular,2,4493339.78,4.93,8543646.55,0
+TXN-00732,2025-01-16,Camera DSLR,Jakarta,Marketplace A,Occasional,1,11601954.0,2.54,11306836.4,0
+TXN-00733,2025-03-16,Tablet Mini,Makassar,Online Direct,Regular,2,4958209.5,0.77,9840225.73,0
+TXN-00734,2025-04-24,Camera DSLR,Jakarta,Marketplace B,Regular,2,11873003.76,5.9,22344189.29,0
+TXN-00735,2025-01-20,Laptop Pro,,Retail Store,Occasional,2,14931083.27,4.78,28435947.19,0
+TXN-00736,2025-01-06,Monitor 4K,Bandung,Reseller,Premium,3,4635701.08,4.24,13316842.66,0
+TXN-00737,2025-03-12,Gaming Console,Jakarta,Retail Store,Regular,1,6676070.37,3.99,25902530.17,1
+TXN-00738,2025-02-21,Smartwatch Z,Denpasar,Marketplace A,Premium,1,3476325.45,12.1,3055853.53,0
+TXN-00739,2025-01-17,Camera DSLR,Denpasar,Online Direct,Occasional,2,11987547.64,4.43,22913702.19,0
+TXN-00740,2025-02-24,Smartphone X,Medan,Marketplace B,Regular,1,7940813.68,0.4,7908702.55,0
+TXN-00741,2025-01-29,Headphones Ultra,Medan,Reseller,Regular,2,1468605.45,4.37,2808750.37,0
+TXN-00742,2025-01-20,Headphones Ultra,Denpasar,Marketplace B,Occasional,2,1469322.25,0.24,2931631.67,0
+TXN-00743,2025-01-14,Gaming Console,Medan,Online Direct,Regular,2,6703336.09,3.55,12930121.79,0
+TXN-00744,2025-01-03,Smartphone X,Denpasar,Retail Store,Premium,1,7914365.87,1.25,7815487.07,0
+TXN-00745,2025-03-17,Monitor 4K,Denpasar,Retail Store,Regular,1,4710023.83,8.71,4299618.35,0
+TXN-00746,2025-04-06,Smartwatch Z,Denpasar,Online Direct,Regular,1,3463226.85,0.13,3458619.16,0
+TXN-00747,2025-02-21,Monitor 4K,Bandung,Reseller,Occasional,2,4585798.03,4.82,8729918.77,0
+TXN-00748,2025-01-12,Headphones Ultra,Surabaya,Online Direct,Premium,3,1529404.87,2.82,24101749.81,1
+TXN-00749,2025-01-31,Gaming Console,Denpasar,Reseller,Premium,1,6476226.61,7.11,23043600.94,1
+TXN-00750,2025-03-31,Monitor 4K,Medan,Retail Store,Premium,1,4384183.34,4.42,4190294.1,0
+TXN-00751,2025-02-12,Laptop Pro,Jakarta,Retail Store,Occasional,3,15355617.47,2.98,44694429.78,0
+TXN-00752,2025-03-04,Gaming Console,Medan,Reseller,Regular,2,6616134.15,8.17,12151603.18,0
+TXN-00753,2025-03-09,Laptop Pro,Medan,Reseller,Regular,1,15589315.79,4.17,14939027.04,0
+TXN-00754,2025-05-01,Camera DSLR,Medan,Retail Store,Premium,1,11630641.56,5.16,11030766.7,0
+TXN-00755,2025-04-27,Camera DSLR,Makassar,Retail Store,Premium,1,12253662.22,14.4,10489496.28,0
+TXN-00756,2025-04-05,Camera DSLR,Medan,Marketplace A,Regular,1,12299105.16,6.67,11478685.42,0
+TXN-00757,2025-03-19,Monitor 4K,Jakarta,Retail Store,Occasional,1,4380623.51,2.78,4258660.27,0
+TXN-00758,2025-02-03,Camera DSLR,Denpasar,Marketplace A,Premium,3,12004174.68,12.1,31654204.42,0
+TXN-00759,2025-01-30,Smartphone X,Makassar,Marketplace A,Regular,5,8227908.64,7.69,37974374.13,0
+TXN-00760,2025-04-25,Headphones Ultra,Denpasar,Reseller,Regular,1,1432563.31,9.46,1297004.46,0
+TXN-00761,2025-04-07,Smartphone X,Jakarta,Reseller,Regular,3,7681494.43,5.62,21748293.64,0
+TXN-00762,2025-01-16,Tablet Mini,Bandung,Marketplace A,Occasional,2,5130982.34,2.49,10006241.15,0
+TXN-00763,2025-02-16,Camera DSLR,Surabaya,Online Direct,Occasional,1,11898899.81,3.85,11441367.38,0
+TXN-00764,2025-02-13,Smartwatch Z,Makassar,Marketplace A,Premium,1,3589195.82,5.41,3395032.85,0
+TXN-00765,2025-04-07,Gaming Console,Surabaya,Marketplace A,Occasional,1,6441051.06,2.29,6293308.46,0
+TXN-00766,2025-02-16,Laptop Pro,Medan,Marketplace A,Occasional,2,15026023.05,0.35,29947493.24,0
+TXN-00767,2025-04-09,Headphones Ultra,Medan,Online Direct,Regular,1,1563377.83,1.51,1539778.31,0
+TXN-00768,2025-04-02,Smartwatch Z,Medan,Retail Store,Occasional,2,3630741.23,3.61,6999505.94,0
+TXN-00769,2025-04-16,Smartwatch Z,Makassar,Reseller,Occasional,2,3481166.17,1.03,6890921.93,0
+TXN-00770,2025-03-25,Monitor 4K,Denpasar,Marketplace B,Occasional,3,4457027.57,0.99,13239179.81,0
+TXN-00771,2025-02-12,Gaming Console,Denpasar,Marketplace A,Regular,2,6313927.44,5.12,11981723.39,0
+TXN-00772,2025-03-23,Headphones Ultra,Jakarta,Online Direct,Occasional,2,1463803.53,4.16,2805785.08,0
+TXN-00773,2025-03-06,Smartphone X,Denpasar,Online Direct,Occasional,1,8005999.5,0.62,7956437.15,0
+TXN-00774,2025-02-27,Smartwatch Z,Makassar,Online Direct,Regular,5,3606885.65,9.89,16250823.14,0
+TXN-00775,2025-03-22,Tablet Mini,Bandung,Marketplace B,Regular,3,5107427.23,6.72,14291959.69,0
+TXN-00776,2025-02-01,Smartphone X,Bandung,Reseller,Regular,3,7889014.03,0.98,23435133.87,0
+TXN-00777,2025-01-11,Smartphone X,Jakarta,Retail Store,Occasional,1,7956931.27,1.85,7810008.83,0
+TXN-00778,2025-03-08,Gaming Console,Bandung,Reseller,Regular,1,6461051.97,9.31,5859505.03,0
+TXN-00779,2025-04-16,Headphones Ultra,Surabaya,Reseller,Premium,2,1444407.78,10.57,2583529.28,0
+TXN-00780,2025-01-28,Monitor 4K,Medan,Online Direct,Occasional,4,4441199.43,4.76,16919351.66,0
+TXN-00781,2025-01-16,Camera DSLR,Makassar,Marketplace B,Premium,1,11845760.83,14.87,10084852.76,0
+TXN-00782,2025-04-12,Headphones Ultra,Surabaya,Reseller,Regular,4,1470774.59,2.83,5716322.95,0
+TXN-00783,2025-01-01,Smartphone X,Makassar,Marketplace B,Premium,1,7984941.15,4.65,7613998.45,0
+TXN-00784,2025-02-18,Monitor 4K,Denpasar,Reseller,Premium,1,4561407.12,11.43,4040258.07,0
+TXN-00785,2025-04-04,Camera DSLR,Jakarta,Reseller,Regular,1,11679386.74,3.95,11217587.14,0
+TXN-00786,2025-04-24,Monitor 4K,Denpasar,Marketplace B,Regular,3,4593243.88,5.72,12991538.17,0
+TXN-00787,2025-03-13,Smartphone X,Denpasar,Reseller,Premium,5,8033467.46,11.36,35602629.74,0
+TXN-00788,2025-04-07,Monitor 4K,Makassar,Online Direct,Premium,4,4355884.53,0.28,17373950.08,0
+TXN-00789,2025-04-01,Monitor 4K,Jakarta,Reseller,Regular,1,4295242.64,8.62,20351486.3,1
+TXN-00790,2025-04-21,Camera DSLR,Medan,Marketplace B,Premium,5,12050135.13,4.28,57671780.51,0
+TXN-00791,2025-01-20,Smartwatch Z,Medan,Marketplace A,Premium,5,3388510.24,10.7,15129781.37,0
+TXN-00792,2025-01-19,Gaming Console,Bandung,Marketplace B,Regular,3,6253628.07,2.03,18380864.76,0
+TXN-00793,2025-03-05,Gaming Console,Jakarta,Marketplace B,Premium,1,6439599.7,7.26,5971919.09,0
+TXN-00794,2025-04-24,Laptop Pro,Bandung,Reseller,Occasional,2,14619474.14,2.77,28427995.17,0
+TXN-00795,2025-02-22,Monitor 4K,Jakarta,Reseller,Regular,5,4442987.35,9.85,20026079.67,0
+TXN-00796,2025-02-24,Monitor 4K,Jakarta,Online Direct,Occasional,5,4554328.46,3.27,22028081.19,0
+TXN-00797,2025-04-28,Monitor 4K,Bandung,Reseller,Regular,2,4724658.84,8.42,8653270.62,0
+TXN-00798,2025-02-06,Laptop Pro,Surabaya,Reseller,Regular,1,14842957.35,1.23,14660423.17,0
+TXN-00799,2025-02-05,Gaming Console,Surabaya,Reseller,Regular,3,6749555.55,9.45,18334340.56,0
+TXN-00800,2025-04-01,Monitor 4K,Bandung,Marketplace A,Regular,1,4369780.75,9.59,3950721.98,0
+TXN-00801,2025-01-18,Laptop Pro,Makassar,Retail Store,Premium,1,14510304.03,8.34,13300600.32,0
+TXN-00802,2025-02-20,Smartphone X,Denpasar,Online Direct,Regular,4,8252845.28,4.45,31541791.11,0
+TXN-00803,2025-02-18,Camera DSLR,Medan,Marketplace A,Occasional,3,12580554.6,0.62,37506224.01,0
+TXN-00804,2025-01-02,Tablet Mini,Denpasar,Online Direct,Occasional,2,5104598.89,0.96,10111438.75,0
+TXN-00805,2025-04-14,Tablet Mini,,Retail Store,Occasional,1,4996418.94,3.52,4820533.07,0
+TXN-00806,2025-04-16,Gaming Console,Jakarta,Marketplace B,Regular,1,6533660.37,6.6,6102544.36,0
+TXN-00807,2025-03-14,Headphones Ultra,Jakarta,Reseller,Premium,1,1463943.67,8.55,1338797.72,0
+TXN-00808,2025-04-11,Smartwatch Z,Surabaya,Online Direct,Occasional,2,3511529.53,1.26,6934245.08,0
+TXN-00809,2025-05-01,Gaming Console,Denpasar,Online Direct,Occasional,1,6723822.01,2.03,6587033.95,0
+TXN-00810,2025-03-05,Camera DSLR,,Online Direct,Occasional,1,11733519.64,2.1,11487079.31,0
+TXN-00811,2025-01-25,Camera DSLR,Jakarta,Reseller,Occasional,5,11670753.6,3.45,56341879.0,0
+TXN-00812,2025-01-26,Headphones Ultra,Bandung,Marketplace B,Premium,2,1429180.91,6.48,18674988.24,1
+TXN-00813,2025-04-18,Smartwatch Z,Surabaya,Online Direct,Regular,5,3616381.13,8.22,16596235.17,0
+TXN-00814,2025-01-10,Monitor 4K,Jakarta,Retail Store,Regular,1,4302309.13,0.33,4287963.65,0
+TXN-00815,2025-01-09,Headphones Ultra,Jakarta,Retail Store,Premium,2,1489775.85,1.53,2934041.62,0
+TXN-00816,2025-04-19,Gaming Console,Medan,Online Direct,Regular,1,6736978.78,7.87,6206458.68,0
+TXN-00817,2025-03-01,Gaming Console,Makassar,Reseller,Premium,2,6614254.47,0.39,13176973.15,0
+TXN-00818,2025-01-14,Smartphone X,Jakarta,Reseller,Occasional,2,8272623.57,4.52,15797095.89,0
+TXN-00819,2025-02-15,Gaming Console,Medan,Reseller,Regular,1,6693066.63,0.6,6652579.48,0
+TXN-00820,2025-03-25,Camera DSLR,Bandung,Reseller,Occasional,3,11576890.88,1.54,34194649.12,0
+TXN-00821,2025-01-02,Headphones Ultra,Jakarta,Marketplace A,Regular,3,1553805.33,4.22,4464675.74,0
+TXN-00822,2025-04-27,Tablet Mini,Jakarta,Marketplace B,Premium,1,5095920.5,7.01,4738643.69,0
+TXN-00823,2025-03-14,Camera DSLR,Makassar,Marketplace B,Regular,1,11945162.51,7.89,11002460.58,0
+TXN-00824,2025-01-01,Tablet Mini,Denpasar,Marketplace A,Regular,1,4990373.1,7.68,4606938.58,0
+TXN-00825,2025-02-18,Tablet Mini,Medan,Marketplace A,Occasional,1,4754946.05,1.79,4669859.46,0
+TXN-00826,2025-02-26,Tablet Mini,Denpasar,Reseller,Occasional,1,5237654.64,1.0,5185507.8,0
+TXN-00827,2025-02-03,Headphones Ultra,Bandung,Reseller,Regular,1,1451411.61,2.62,1413415.31,0
+TXN-00828,2025-01-18,Gaming Console,Denpasar,Online Direct,Regular,1,6471532.39,3.7,6232318.24,0
+TXN-00829,2025-03-09,Gaming Console,Denpasar,Online Direct,Premium,4,6260016.54,2.84,24327772.21,0
+TXN-00830,2025-02-10,Gaming Console,Denpasar,Marketplace A,Occasional,3,6556761.82,4.27,18829936.01,0
+TXN-00831,2025-02-01,Laptop Pro,Denpasar,Marketplace B,Occasional,3,15702576.46,4.43,45021247.29,0
+TXN-00832,2025-03-02,Smartphone X,Surabaya,Reseller,Regular,4,8200909.02,3.74,31575907.2,0
+TXN-00833,2025-04-02,Camera DSLR,Makassar,Retail Store,Occasional,1,11722002.55,2.0,11487008.01,0
+TXN-00834,2025-01-05,Tablet Mini,Surabaya,Marketplace A,Regular,1,4859296.86,4.25,4652765.64,0
+TXN-00835,2025-04-18,Camera DSLR,Bandung,Reseller,Premium,3,11754057.62,7.78,32517960.97,0
+TXN-00836,2025-03-07,Camera DSLR,Medan,Retail Store,Regular,1,12365405.36,3.17,11973396.75,0
+TXN-00837,2025-01-30,Smartwatch Z,Denpasar,Online Direct,Regular,1,3619911.19,5.13,3434285.4,0
+TXN-00838,2025-04-29,Tablet Mini,Jakarta,Online Direct,Premium,1,4850153.3,2.95,4707088.58,0
+TXN-00839,2025-04-15,Smartwatch Z,,Reseller,Occasional,5,3588334.17,3.7,17277989.62,0
+TXN-00840,2025-02-08,Smartwatch Z,Bandung,Retail Store,Occasional,3,3590232.13,0.06,10764292.81,0
+TXN-00841,2025-01-20,Gaming Console,Surabaya,Marketplace A,Occasional,1,6326920.07,2.94,6141223.82,0
+TXN-00842,2025-04-15,Monitor 4K,Bandung,Online Direct,Regular,1,4621558.98,6.98,4299001.31,0
+TXN-00843,2025-03-13,Laptop Pro,Bandung,Marketplace A,Regular,1,15665031.0,0.1,15649865.44,0
+TXN-00844,2025-02-13,Tablet Mini,Medan,Retail Store,Regular,1,5139321.7,5.38,4863029.71,0
+TXN-00845,2025-04-11,Laptop Pro,Surabaya,Marketplace A,Occasional,5,15102286.33,4.0,72494199.55,0
+TXN-00846,2025-02-20,Gaming Console,Surabaya,Retail Store,Premium,1,6483605.48,4.93,6163793.83,0
+TXN-00847,2025-02-08,Smartphone X,Surabaya,Online Direct,Regular,1,8261179.86,6.03,31012057.57,1
+TXN-00848,2025-02-19,Smartwatch Z,Surabaya,Marketplace A,Regular,2,3484132.29,3.69,31099588.09,1
+TXN-00849,2025-02-20,Headphones Ultra,Jakarta,Marketplace A,Regular,1,1435314.45,9.55,1298228.03,0
+TXN-00850,2025-01-27,Smartwatch Z,Medan,Retail Store,Premium,2,3433609.81,3.04,6658140.75,0
+TXN-00851,2025-01-26,Laptop Pro,Surabaya,Retail Store,Premium,1,15461348.75,7.89,14241781.13,0
+TXN-00852,2025-02-28,Monitor 4K,Makassar,Online Direct,Occasional,1,4671447.33,2.28,4564866.71,0
+TXN-00853,2025-02-08,Gaming Console,Makassar,Marketplace A,Regular,1,6576528.74,4.32,6292372.31,0
+TXN-00854,2025-03-31,Smartphone X,Medan,Online Direct,Regular,4,7819021.02,6.28,29311685.78,0
+TXN-00855,2025-03-31,Tablet Mini,Medan,Retail Store,Occasional,2,5247658.19,0.38,10455154.15,0
+TXN-00856,2025-02-11,Gaming Console,Medan,Marketplace A,Regular,2,6475408.87,0.73,12856023.59,0
+TXN-00857,2025-02-18,Camera DSLR,Denpasar,Retail Store,Occasional,1,11412884.83,0.57,11347441.8,0
+TXN-00858,2025-04-06,Monitor 4K,Medan,Retail Store,Premium,2,4384032.12,14.25,7518590.86,0
+TXN-00859,2025-04-18,Headphones Ultra,Surabaya,Online Direct,Regular,1,1443622.71,7.41,1336585.81,0
+TXN-00860,2025-01-02,Smartwatch Z,Surabaya,Retail Store,Regular,1,3337055.7,6.75,3111789.71,0
+TXN-00861,2025-04-18,Smartphone X,Medan,Marketplace B,Regular,2,7638931.76,3.77,14701283.77,0
+TXN-00862,2025-04-27,Tablet Mini,Surabaya,Online Direct,Premium,1,4757279.98,12.31,4171758.8,0
+TXN-00863,2025-04-23,Smartphone X,Denpasar,Marketplace A,Occasional,1,8010000.08,4.08,7683342.53,0
+TXN-00864,2025-03-21,Tablet Mini,Makassar,Retail Store,Occasional,1,4856889.99,1.78,4770297.39,0
+TXN-00865,2025-02-10,Laptop Pro,Medan,Marketplace A,Regular,1,15472627.34,6.5,14466991.67,0
+TXN-00866,2025-01-28,Gaming Console,Bandung,Reseller,Regular,5,6638145.22,7.91,30564477.46,0
+TXN-00867,2025-02-02,Smartphone X,Makassar,Marketplace B,Occasional,2,8142320.42,4.86,15492908.59,0
+TXN-00868,2025-03-23,Camera DSLR,Denpasar,Retail Store,Premium,1,12494523.91,6.73,11653183.46,0
+TXN-00869,2025-03-06,Laptop Pro,Surabaya,Online Direct,Regular,4,14713272.94,7.38,54510243.95,0
+TXN-00870,2025-01-08,Headphones Ultra,Bandung,Retail Store,Regular,1,1455657.8,0.38,1450139.88,0
+TXN-00871,2025-02-26,Camera DSLR,Surabaya,Marketplace B,Regular,3,11447528.97,7.92,31623410.35,0
+TXN-00872,2025-04-07,Laptop Pro,Surabaya,Marketplace B,Regular,1,14331110.97,9.18,13015976.2,0
+TXN-00873,2025-03-31,Tablet Mini,Makassar,Retail Store,Regular,1,5064891.26,0.65,5032163.51,0
+TXN-00874,2025-01-07,Headphones Ultra,Surabaya,Marketplace A,Premium,2,1549683.13,13.98,2666161.94,0
+TXN-00875,2025-04-03,Monitor 4K,Bandung,Marketplace A,Occasional,1,4354395.98,1.24,4300190.4,0
+TXN-00876,2025-03-23,Tablet Mini,Bandung,Retail Store,Premium,5,4949122.24,2.52,24122890.21,0
+TXN-00877,2025-04-05,Gaming Console,Surabaya,Retail Store,Premium,1,6730127.44,11.38,5964045.45,0
+TXN-00878,2025-01-20,Headphones Ultra,Bandung,Retail Store,Regular,1,1481272.03,6.06,1391503.19,0
+TXN-00879,2025-03-02,Tablet Mini,Surabaya,Marketplace A,Premium,3,5115184.32,5.61,14484074.0,0
+TXN-00880,2025-02-20,Camera DSLR,Medan,Retail Store,Regular,5,11485481.23,8.85,52345083.1,0
+TXN-00881,2025-04-30,Headphones Ultra,Surabaya,Retail Store,Occasional,3,1537736.61,1.74,4532806.5,0
+TXN-00882,2025-02-17,Laptop Pro,Denpasar,Retail Store,Occasional,2,14613529.3,0.17,29176630.87,0
+TXN-00883,2025-03-28,Laptop Pro,Denpasar,Marketplace A,Regular,1,15271599.73,2.54,14883261.22,0
+TXN-00884,2025-04-18,Headphones Ultra,Jakarta,Online Direct,Occasional,2,1562532.43,1.99,3062928.11,0
+TXN-00885,2025-03-08,Tablet Mini,Medan,Marketplace A,Occasional,1,4901109.78,4.84,4663973.65,0
+TXN-00886,2025-02-09,Gaming Console,Denpasar,Online Direct,Premium,2,6693397.07,12.21,11751808.7,0
+TXN-00887,2025-04-06,Gaming Console,Denpasar,Marketplace B,Premium,1,6494620.12,1.45,6400249.4,0
+TXN-00888,2025-02-23,Smartwatch Z,Denpasar,Retail Store,Premium,1,3571416.52,2.97,3465334.45,0
+TXN-00889,2025-02-27,Tablet Mini,Surabaya,Marketplace A,Premium,1,5129582.34,3.89,4930027.29,0
+TXN-00890,2025-03-22,Smartphone X,Denpasar,Marketplace A,Premium,1,7699745.26,0.96,31828182.06,1
+TXN-00891,2025-04-08,Smartphone X,Jakarta,Online Direct,Regular,5,8132257.82,7.89,37452271.03,0
+TXN-00892,2025-04-12,Laptop Pro,Medan,Reseller,Regular,5,14648753.7,4.86,69684662.21,0
+TXN-00893,2025-02-13,Camera DSLR,Denpasar,Marketplace B,Occasional,3,12529189.26,3.33,36337634.01,0
+TXN-00894,2025-02-15,Camera DSLR,Jakarta,Online Direct,Regular,2,12270264.22,8.88,22361401.79,0
+TXN-00895,2025-04-22,Smartwatch Z,Denpasar,Marketplace A,Regular,2,3555606.64,4.75,6773288.83,0
+TXN-00896,2025-03-23,Camera DSLR,Jakarta,Marketplace B,Occasional,5,12282975.64,3.39,59333130.55,0
+TXN-00897,2025-04-05,Smartphone X,Bandung,Retail Store,Occasional,4,7980897.53,3.29,30872762.9,0
+TXN-00898,2025-02-19,Smartwatch Z,Makassar,Marketplace A,Occasional,3,3631681.9,3.92,10467490.37,0
+TXN-00899,2025-03-05,Smartphone X,Bandung,Reseller,Occasional,1,8317126.86,4.78,7919962.75,0
+TXN-00900,2025-02-01,Tablet Mini,Surabaya,Online Direct,Premium,5,4764610.89,13.94,20503299.39,0
+TXN-00901,2025-02-05,Tablet Mini,Denpasar,Marketplace B,Regular,5,5085300.64,6.65,23734429.48,0
+TXN-00902,2025-03-04,Smartphone X,Denpasar,Marketplace B,Occasional,4,8213069.91,3.0,31865595.22,0
+TXN-00903,2025-04-02,Gaming Console,Denpasar,Reseller,Occasional,1,6326688.84,1.3,6244728.5,0
+TXN-00904,2025-02-13,Tablet Mini,Denpasar,Online Direct,Regular,1,4906686.15,3.8,4720136.34,0
+TXN-00905,2025-03-17,Tablet Mini,Medan,Retail Store,Regular,1,5089651.09,7.97,4684227.14,0
+TXN-00906,2025-01-29,Smartphone X,Medan,Online Direct,Regular,1,7715760.63,9.43,6988249.35,0
+TXN-00907,2025-02-28,Headphones Ultra,Makassar,Marketplace B,Premium,2,1545193.76,10.54,2764521.55,0
+TXN-00908,2025-03-30,Smartphone X,Bandung,Reseller,Regular,3,7996020.42,7.04,22298964.77,0
+TXN-00909,2025-02-12,Headphones Ultra,Denpasar,Marketplace A,Occasional,4,1458760.76,3.68,5620393.52,0
+TXN-00910,2025-04-20,Monitor 4K,Denpasar,Retail Store,Regular,3,4685569.37,1.59,68631108.34,1
+TXN-00911,2025-03-02,Camera DSLR,Medan,Retail Store,Premium,2,11738836.9,13.85,20226965.23,0
+TXN-00912,2025-01-13,Headphones Ultra,Bandung,Reseller,Occasional,1,1565186.31,1.52,1541389.69,0
+TXN-00913,2025-02-26,Monitor 4K,Bandung,Marketplace A,Regular,3,4363044.78,6.51,12236720.18,0
+TXN-00914,2025-01-14,Headphones Ultra,Medan,Retail Store,Regular,1,1433449.73,3.56,1382478.57,0
+TXN-00915,2025-01-16,Camera DSLR,Makassar,Retail Store,Occasional,2,11884792.79,0.17,23729185.82,0
+TXN-00916,2025-03-30,Headphones Ultra,Denpasar,Retail Store,Occasional,5,1525610.38,0.45,7593874.0,0
+TXN-00917,2025-02-18,Smartwatch Z,Denpasar,Retail Store,Regular,1,3353922.95,4.89,3189842.85,0
+TXN-00918,2025-01-03,Monitor 4K,Bandung,Online Direct,Occasional,1,4492886.16,3.22,4348081.2,0
+TXN-00919,2025-01-13,Camera DSLR,Jakarta,Reseller,Premium,3,11423695.67,8.34,31412569.06,0
+TXN-00920,2025-03-04,Smartphone X,Makassar,Reseller,Regular,3,8121360.53,7.54,22528228.02,0
+TXN-00921,2025-01-16,Headphones Ultra,Makassar,Marketplace A,Premium,1,1472144.41,0.59,1463500.75,0
+TXN-00922,2025-01-12,Smartwatch Z,Jakarta,Online Direct,Occasional,2,3452245.87,2.72,6716542.11,0
+TXN-00923,2025-01-01,Tablet Mini,Bandung,Online Direct,Occasional,2,5141400.91,3.3,9943902.49,0
+TXN-00924,2025-03-30,Camera DSLR,Makassar,Marketplace B,Regular,2,12225516.37,6.63,22830865.75,0
+TXN-00925,2025-01-19,Smartwatch Z,Surabaya,Marketplace A,Regular,1,3450672.81,1.28,3406334.38,0
+TXN-00926,2025-02-02,Smartwatch Z,Medan,Marketplace A,Regular,1,3413962.79,4.25,3268752.15,0
+TXN-00927,2025-01-10,Smartwatch Z,Denpasar,Marketplace A,Occasional,2,3551719.89,2.56,6921795.08,0
+TXN-00928,2025-02-10,Gaming Console,Medan,Online Direct,Occasional,1,6350581.4,2.66,6181824.17,0
+TXN-00929,2025-02-12,Smartphone X,Bandung,Marketplace B,Occasional,1,8238477.89,1.37,8125756.24,0
+TXN-00930,2025-01-29,Gaming Console,Jakarta,Online Direct,Premium,2,6374257.21,12.32,11177878.48,0
+TXN-00931,2025-03-31,Smartwatch Z,Makassar,Marketplace B,Regular,4,3384761.6,9.47,12257561.69,0
+TXN-00932,2025-04-05,Gaming Console,Medan,Reseller,Premium,1,6508817.52,2.33,6357007.86,0
+TXN-00933,2025-04-05,Smartwatch Z,Jakarta,Marketplace B,Occasional,1,3538046.05,3.53,3413013.84,0
+TXN-00934,2025-04-13,Monitor 4K,Makassar,Marketplace B,Regular,1,4698754.65,8.81,4284612.19,0
+TXN-00935,2025-04-20,Smartphone X,Bandung,Retail Store,Occasional,3,8107741.34,0.38,24229952.72,0
+TXN-00936,2025-03-15,Laptop Pro,Jakarta,Marketplace B,Regular,1,15561529.44,9.62,14064251.47,0
+TXN-00937,2025-04-04,Headphones Ultra,Medan,Retail Store,Regular,5,1558212.08,6.98,7247336.36,0
+TXN-00938,2025-04-27,Laptop Pro,Denpasar,Retail Store,Occasional,2,14616339.37,3.69,28152555.89,0
+TXN-00939,2025-04-23,Laptop Pro,Makassar,Retail Store,Occasional,2,15572895.85,2.62,30330525.03,0
+TXN-00940,2025-04-18,Headphones Ultra,Makassar,Marketplace B,Occasional,1,1481864.21,1.87,1454206.43,0
+TXN-00941,2025-02-01,Smartphone X,Bandung,Marketplace B,Regular,1,7601787.45,6.31,7121980.52,0
+TXN-00942,2025-04-29,Laptop Pro,Medan,Reseller,Occasional,1,14258836.66,2.3,13930631.12,0
+TXN-00943,2025-02-14,Headphones Ultra,Medan,Marketplace B,Premium,1,1454631.67,7.94,1339185.57,0
+TXN-00944,2025-04-27,Monitor 4K,Jakarta,Marketplace A,Occasional,1,4486814.41,1.87,4402841.55,0
+TXN-00945,2025-03-10,Smartwatch Z,Jakarta,Retail Store,Regular,1,3373956.04,7.47,23157815.41,1
+TXN-00946,2025-01-15,Tablet Mini,Bandung,Online Direct,Premium,1,4915606.76,0.47,4892301.96,0
+TXN-00947,2025-03-27,Smartwatch Z,Jakarta,Retail Store,Regular,1,3563607.77,1.27,3518195.29,0
+TXN-00948,2025-02-21,Gaming Console,Surabaya,Online Direct,Occasional,3,6256980.33,1.72,118476322.38,1
+TXN-00949,2025-04-17,Camera DSLR,Medan,Reseller,Occasional,1,11747359.95,2.43,11461940.67,0
+TXN-00950,2025-01-20,Headphones Ultra,Surabaya,Marketplace B,Occasional,3,1574138.56,1.24,4664010.17,0
+TXN-00951,2025-04-01,Smartphone X,Denpasar,Reseller,Regular,1,8283897.53,6.29,7762916.67,0
+TXN-00952,2025-02-21,Laptop Pro,Bandung,Marketplace A,Occasional,1,15174701.04,0.45,15105705.14,0
+TXN-00953,2025-02-09,Tablet Mini,Surabaya,Marketplace B,Regular,1,4963536.41,0.52,4937897.02,0
+TXN-00954,2025-05-01,Camera DSLR,Denpasar,Retail Store,Regular,4,11618101.95,0.01,46469917.21,0
+TXN-00955,2025-02-06,Monitor 4K,Bandung,Reseller,Premium,1,4701747.68,5.45,4445327.59,0
+TXN-00956,2025-01-02,Headphones Ultra,Bandung,Marketplace B,Occasional,1,1541821.25,2.64,1501050.71,0
+TXN-00957,2025-01-27,Gaming Console,Jakarta,Online Direct,Premium,2,6253230.33,8.8,11406089.49,0
+TXN-00958,2025-01-25,Tablet Mini,Denpasar,Retail Store,Occasional,1,5023289.51,1.71,4937165.72,0
+TXN-00959,2025-01-26,Headphones Ultra,Jakarta,Marketplace A,Premium,2,1462878.83,13.16,2540841.17,0
+TXN-00960,2025-02-14,Camera DSLR,Medan,Online Direct,Occasional,1,11902804.99,4.66,11348531.64,0
+TXN-00961,2025-03-18,Smartwatch Z,Denpasar,Marketplace A,Regular,5,3346277.69,9.72,15104304.41,0
+TXN-00962,2025-03-05,Smartphone X,Surabaya,Retail Store,Occasional,1,8223497.74,2.0,8058678.71,0
+TXN-00963,2025-01-21,Tablet Mini,Makassar,Online Direct,Occasional,3,4977720.49,3.54,14404711.23,0
+TXN-00964,2025-01-29,Smartwatch Z,Denpasar,Marketplace B,Regular,1,3340964.36,2.38,3261376.99,0
+TXN-00965,2025-04-24,Smartwatch Z,Surabaya,Marketplace B,Occasional,1,3668008.28,4.95,3486526.92,0
+TXN-00966,2025-03-25,Camera DSLR,Denpasar,Reseller,Occasional,1,12535713.39,4.42,11981643.39,0
+TXN-00967,2025-04-25,Smartwatch Z,Bandung,Online Direct,Regular,1,3449419.1,7.3,3197447.08,0
+TXN-00968,2025-01-03,Smartphone X,Denpasar,Retail Store,Occasional,1,8100983.71,3.02,7856195.6,0
+TXN-00969,2025-02-11,Smartwatch Z,Surabaya,Reseller,Regular,3,3463412.19,4.46,9926773.94,0
+TXN-00970,2025-01-19,Monitor 4K,Jakarta,Retail Store,Premium,1,4663058.48,2.83,4530958.75,0
+TXN-00971,2025-03-24,Smartwatch Z,Jakarta,Marketplace B,Premium,1,3462969.07,9.12,3147238.71,0
+TXN-00972,2025-02-01,Monitor 4K,Denpasar,Retail Store,Premium,2,4602044.08,12.12,8088562.72,0
+TXN-00973,2025-01-03,Smartphone X,Jakarta,Online Direct,Premium,3,7814125.18,14.08,20141929.15,0
+TXN-00974,2025-01-02,Smartphone X,Makassar,Marketplace B,Occasional,1,7711384.08,3.8,7418478.05,0
+TXN-00975,2025-02-09,Camera DSLR,Medan,Marketplace A,Regular,2,11720947.97,5.44,71437840.59,1
+TXN-00976,2025-01-14,Gaming Console,Surabaya,Online Direct,Occasional,1,6452638.03,0.74,6405089.67,0
+TXN-00977,2025-04-23,Gaming Console,Denpasar,Online Direct,Regular,5,6320939.6,9.56,28581814.54,0
+TXN-00978,2025-02-12,Smartphone X,Bandung,Online Direct,Occasional,2,7742454.22,2.65,15074186.24,0
+TXN-00979,2025-01-20,Smartwatch Z,Makassar,Marketplace B,Regular,1,3645682.02,6.62,3404435.68,0
+TXN-00980,2025-04-02,Smartphone X,Jakarta,Marketplace A,Occasional,1,7718224.15,2.23,7545839.39,0
+TXN-00981,2025-04-15,Smartphone X,Jakarta,Reseller,Regular,2,7715734.26,3.23,14932949.66,0
+TXN-00982,2025-02-15,Camera DSLR,Medan,Retail Store,Regular,5,12122091.74,6.37,56751971.53,0
+TXN-00983,2025-04-28,Tablet Mini,Medan,Retail Store,Regular,2,4996300.7,5.36,9456785.57,0
+TXN-00984,2025-04-02,Gaming Console,Makassar,Reseller,Occasional,3,6317567.09,0.44,18870019.91,0
+TXN-00985,2025-04-19,Laptop Pro,Bandung,Reseller,Regular,1,14415234.47,9.11,13101484.88,0
+TXN-00986,2025-04-10,Headphones Ultra,Bandung,Retail Store,Premium,3,1570772.94,13.69,4066999.34,0
+TXN-00987,2025-01-08,Headphones Ultra,Jakarta,Marketplace A,Regular,1,1569736.98,3.72,1511392.33,0
+TXN-00988,2025-01-10,Monitor 4K,Makassar,Marketplace A,Premium,1,4310546.98,1.16,4260717.94,0
+TXN-00989,2025-01-20,Headphones Ultra,Medan,Marketplace A,Occasional,2,1469926.15,2.06,2879361.54,0
+TXN-00990,2025-03-30,Laptop Pro,,Online Direct,Premium,4,14298178.66,11.27,50748814.95,0
+TXN-00991,2025-04-17,Gaming Console,Denpasar,Retail Store,Regular,3,6772447.65,5.02,19297671.51,0
+TXN-00992,2025-01-21,Smartwatch Z,Jakarta,Reseller,Regular,5,3585097.16,4.0,17207745.0,0
+TXN-00993,2025-04-16,Smartphone X,Denpasar,Retail Store,Regular,2,7924079.9,3.8,15245184.77,0
+TXN-00994,2025-02-24,Tablet Mini,Bandung,Online Direct,Premium,1,5139398.63,5.03,4880780.24,0
+TXN-00995,2025-01-14,Smartphone X,Surabaya,Reseller,Premium,4,7750195.05,3.03,30062731.06,0
+TXN-00996,2025-01-11,Laptop Pro,Makassar,Retail Store,Premium,1,15665263.71,0.13,15645340.48,0
+TXN-00997,2025-02-20,Tablet Mini,Bandung,Retail Store,Occasional,5,5101328.41,0.49,25382450.4,0
+TXN-00998,2025-01-13,Headphones Ultra,Jakarta,Reseller,Occasional,1,1555321.85,0.19,1552412.76,0
+TXN-00999,2025-01-11,Smartphone X,Denpasar,Marketplace A,Occasional,3,8123376.12,3.84,23433309.29,0
+TXN-01000,2025-03-08,Camera DSLR,Medan,Marketplace A,Regular,1,12427143.06,4.31,11891655.67,0
+TXN-01001,2025-02-19,Tablet Mini,,Reseller,Regular,5,5033450.43,9.94,22664609.2,0
+TXN-01002,2025-04-09,Smartwatch Z,Makassar,Online Direct,Regular,1,3384401.17,2.96,3284355.51,0
+TXN-01003,2025-02-15,Smartphone X,Jakarta,Marketplace A,Occasional,1,8388914.65,4.89,7978493.81,0
+TXN-01004,2025-04-29,Headphones Ultra,Jakarta,Reseller,Regular,1,1467993.76,4.09,1407947.94,0
+TXN-01005,2025-02-26,Camera DSLR,Makassar,Reseller,Occasional,1,12218641.08,2.53,11909544.63,0
+TXN-01006,2025-03-29,Laptop Pro,Makassar,Online Direct,Occasional,1,15481852.55,0.04,15475703.98,0
+TXN-01007,2025-01-21,Gaming Console,Jakarta,Marketplace A,Regular,1,6235777.03,4.66,5945266.15,0
+TXN-01008,2025-03-01,Smartphone X,Jakarta,Marketplace A,Occasional,4,8337992.6,3.84,32070893.45,0
+TXN-01009,2025-02-10,Camera DSLR,Makassar,Retail Store,Regular,2,11537191.72,4.55,22025471.24,0
+TXN-01010,2025-01-19,Tablet Mini,Bandung,Reseller,Premium,2,4940142.41,14.05,8492411.59,0
+TXN-01011,2025-03-02,Tablet Mini,Jakarta,Marketplace A,Occasional,5,5091835.72,1.35,25115673.04,0
+TXN-01012,2025-01-09,Smartwatch Z,Medan,Online Direct,Regular,2,3629951.2,5.25,6878918.73,0
+TXN-01013,2025-04-17,Laptop Pro,Jakarta,Retail Store,Regular,3,14496799.92,3.49,41971383.35,0
+TXN-01014,2025-03-30,Headphones Ultra,Denpasar,Retail Store,Regular,2,1483370.7,0.1,2963794.97,0
+TXN-01015,2025-01-10,Headphones Ultra,Bandung,Marketplace B,Premium,4,1565072.91,7.49,5791290.31,0
+TXN-01016,2025-03-28,Gaming Console,Bandung,Reseller,Occasional,5,6788160.43,4.29,32485985.57,0
+TXN-01017,2025-03-16,Smartphone X,Jakarta,Marketplace A,Occasional,1,8157156.87,3.87,7841318.12,0
+TXN-01018,2025-01-27,Tablet Mini,Denpasar,Reseller,Occasional,1,4931897.23,1.51,4857439.27,0
+TXN-01019,2025-01-16,Monitor 4K,Denpasar,Retail Store,Regular,1,4647683.64,4.26,4449762.4,0
+TXN-01020,2025-04-29,Headphones Ultra,Medan,Retail Store,Regular,2,1449398.57,4.36,2772445.48,0
+TXN-01021,2025-03-29,Gaming Console,Denpasar,Marketplace B,Occasional,4,6763823.8,0.5,26921067.02,0
+TXN-01022,2025-01-12,Laptop Pro,Makassar,Retail Store,Premium,2,15185738.54,8.17,27889821.82,0
+TXN-01023,2025-04-14,Laptop Pro,Denpasar,Marketplace B,Occasional,1,15415320.38,2.76,14990175.16,0
+TXN-01024,2025-01-16,Camera DSLR,Medan,Retail Store,Occasional,2,12341562.2,1.98,24194634.82,0
+TXN-01025,2025-03-06,Smartwatch Z,Bandung,Marketplace B,Regular,4,3643268.2,6.73,102554646.7,1
+TXN-01026,2025-01-04,Headphones Ultra,Bandung,Reseller,Occasional,2,1475263.49,4.8,2809025.52,0
+TXN-01027,2025-02-20,Tablet Mini,Makassar,Retail Store,Occasional,3,5038926.81,0.64,15019375.1,0
+TXN-01028,2025-01-23,Gaming Console,Bandung,Reseller,Premium,1,6636516.16,1.89,6510757.22,0
+TXN-01029,2025-02-20,Smartwatch Z,Makassar,Marketplace A,Occasional,1,3357642.89,2.19,3284207.71,0
+TXN-01030,2025-01-04,Smartphone X,Makassar,Retail Store,Premium,2,8386731.35,9.52,15177141.11,0
+TXN-01031,2025-03-25,Tablet Mini,Bandung,Marketplace A,Regular,1,5140014.48,7.86,4735984.56,0
+TXN-01032,2025-02-05,Smartphone X,Surabaya,Online Direct,Regular,2,7682735.38,4.59,14659999.41,0
+TXN-01033,2025-02-06,Smartwatch Z,Surabaya,Online Direct,Premium,3,3644451.7,3.12,10592279.58,0
+TXN-01034,2025-02-22,Smartphone X,Medan,Online Direct,Regular,1,8311770.82,6.34,7785177.08,0
+TXN-01035,2025-02-08,Laptop Pro,Surabaya,Reseller,Regular,3,14425810.71,3.43,41793836.52,0
+TXN-01036,2025-03-18,Laptop Pro,Surabaya,Reseller,Occasional,4,14539267.89,0.15,322801356.86,1
+TXN-01037,2025-04-21,Camera DSLR,Jakarta,Marketplace A,Premium,1,11500131.31,10.37,10307104.72,0
+TXN-01038,2025-01-26,Smartphone X,Bandung,Reseller,Regular,1,8247209.39,4.36,7887579.93,0
+TXN-01039,2025-02-02,Headphones Ultra,Surabaya,Marketplace B,Occasional,1,1543972.98,2.94,1498612.69,0
+TXN-01040,2025-04-03,Monitor 4K,Medan,Retail Store,Regular,2,4642151.49,6.23,8705973.57,0
+TXN-01041,2025-03-14,Camera DSLR,Bandung,Online Direct,Regular,4,12549716.93,2.53,48928516.79,0
+TXN-01042,2025-04-23,Camera DSLR,Medan,Online Direct,Premium,3,11915264.16,2.79,34748941.21,0
+TXN-01043,2025-02-17,Camera DSLR,Surabaya,Marketplace B,Premium,1,11413081.23,4.93,10850069.27,0
+TXN-01044,2025-04-26,Tablet Mini,Makassar,Online Direct,Regular,2,5013631.18,1.03,9924061.58,0
+TXN-01045,2025-04-24,Smartphone X,Makassar,Retail Store,Regular,1,8250715.58,1.98,8087227.31,0
+TXN-01046,2025-01-06,Smartwatch Z,Medan,Online Direct,Premium,1,3439406.17,5.74,3241885.79,0
+TXN-01047,2025-03-24,Laptop Pro,Medan,Marketplace B,Premium,5,14305512.29,8.0,65803922.32,0
+TXN-01048,2025-01-03,Smartphone X,Medan,Online Direct,Occasional,1,7840798.62,1.59,7716447.6,0
+TXN-01049,2025-04-10,Camera DSLR,Medan,Reseller,Premium,1,12580760.21,7.4,11649777.74,0
+TXN-01050,2025-04-18,Camera DSLR,Makassar,Online Direct,Premium,1,11412475.23,1.58,11232496.46,0
+TXN-01051,2025-02-25,Tablet Mini,Surabaya,Online Direct,Premium,4,4934439.77,13.54,17064633.15,0
+TXN-01052,2025-04-22,Laptop Pro,Bandung,Online Direct,Premium,4,14362563.26,4.94,54612248.12,0
+TXN-01053,2025-02-04,Headphones Ultra,Surabaya,Reseller,Regular,1,1554284.23,7.53,1437241.22,0
+TXN-01054,2025-02-22,Monitor 4K,Denpasar,Online Direct,Regular,1,4490067.07,4.9,4270007.16,0
+TXN-01055,2025-03-03,Tablet Mini,Jakarta,Marketplace B,Occasional,2,4926504.85,4.18,9441379.48,0
+TXN-01056,2025-04-20,Tablet Mini,Denpasar,Online Direct,Premium,1,4856237.74,10.06,4367822.39,0
+TXN-01057,2025-03-04,Smartphone X,Bandung,Marketplace A,Occasional,3,8011141.85,1.57,23656871.02,0
+TXN-01058,2025-03-25,Headphones Ultra,Makassar,Online Direct,Occasional,1,1479546.57,4.88,1407413.89,0
+TXN-01059,2025-04-10,Gaming Console,Surabaya,Online Direct,Regular,1,6374645.41,8.7,5820158.75,0
+TXN-01060,2025-04-23,Smartphone X,Denpasar,Online Direct,Regular,4,7749623.81,0.29,30909882.18,0
+TXN-01061,2025-02-03,Smartphone X,Makassar,Online Direct,Regular,1,7917542.4,4.31,7576416.33,0
+TXN-01062,2025-02-17,Smartphone X,Jakarta,Retail Store,Occasional,1,7835204.72,2.01,7677445.96,0
+TXN-01063,2025-03-05,Gaming Console,Jakarta,Online Direct,Regular,5,6317726.85,0.53,31420779.27,0
+TXN-01064,2025-01-09,Smartphone X,Bandung,Marketplace A,Occasional,2,7923647.52,1.96,15535986.48,0
+TXN-01065,2025-03-30,Smartwatch Z,,Marketplace A,Premium,1,3547914.72,10.59,3172268.6,0
+TXN-01066,2025-01-24,Monitor 4K,Denpasar,Marketplace B,Occasional,2,4351604.66,3.41,8406672.49,0
+TXN-01067,2025-02-28,Headphones Ultra,Jakarta,Retail Store,Regular,1,1571155.63,8.81,1432696.36,0
+TXN-01068,2025-01-02,Camera DSLR,Medan,Reseller,Premium,4,11967081.89,0.68,304292269.99,1
+TXN-01069,2025-01-30,Headphones Ultra,Surabaya,Online Direct,Premium,3,1475351.6,7.36,4100300.37,0
+TXN-01070,2025-03-26,Monitor 4K,Bandung,Marketplace B,Regular,3,4410510.31,3.34,12789943.33,0
+TXN-01071,2025-04-21,Monitor 4K,Jakarta,Marketplace B,Regular,2,4284327.28,9.79,7730093.94,0
+TXN-01072,2025-01-19,Camera DSLR,Medan,Online Direct,Regular,2,12567948.71,3.59,24232463.17,0
+TXN-01073,2025-02-18,Smartphone X,Bandung,Reseller,Occasional,1,8366644.9,2.63,8146222.76,0
+TXN-01074,2025-04-24,Camera DSLR,Medan,Reseller,Regular,5,11771187.96,0.41,58614042.01,0
+TXN-01075,2025-03-20,Smartphone X,Medan,Retail Store,Regular,3,7877598.25,1.1,178475381.37,1
+TXN-01076,2025-03-29,Headphones Ultra,,Marketplace B,Regular,2,1470546.84,2.88,2856313.73,0
+TXN-01077,2025-01-06,Tablet Mini,Bandung,Reseller,Premium,1,4752545.12,5.28,4501428.59,0
+TXN-01078,2025-01-18,Camera DSLR,Bandung,Reseller,Regular,3,11586044.42,0.86,34459201.26,0
+TXN-01079,2025-01-26,Gaming Console,Makassar,Online Direct,Regular,1,6781407.6,2.49,6612734.66,0
+TXN-01080,2025-02-21,Smartphone X,Bandung,Marketplace B,Regular,1,7948653.02,8.76,7252404.74,0
+TXN-01081,2025-04-09,Tablet Mini,Bandung,Marketplace A,Regular,1,4902498.05,2.97,4756730.04,0
+TXN-01082,2025-01-24,Gaming Console,Medan,Online Direct,Premium,1,6378619.3,14.02,5484132.94,0
+TXN-01083,2025-02-24,Monitor 4K,Medan,Retail Store,Regular,4,4286889.95,7.67,15832736.88,0
+TXN-01084,2025-04-27,Smartwatch Z,Surabaya,Reseller,Regular,1,3515144.34,5.66,3316336.71,0
+TXN-01085,2025-02-20,Headphones Ultra,Medan,Online Direct,Regular,3,1502701.24,8.39,4129784.55,0
+TXN-01086,2025-03-25,Smartphone X,Bandung,Reseller,Premium,1,7985174.32,4.97,7588341.98,0
+TXN-01087,2025-03-28,Laptop Pro,Denpasar,Marketplace A,Regular,2,15700917.69,1.36,30973505.71,0
+TXN-01088,2025-01-20,Smartwatch Z,Denpasar,Marketplace B,Occasional,4,3606965.9,3.12,13977956.68,0
+TXN-01089,2025-01-20,Smartphone X,Makassar,Online Direct,Regular,1,7619725.11,5.06,7234315.98,0
+TXN-01090,2025-02-08,Gaming Console,Medan,Marketplace A,Occasional,3,6530367.51,4.11,18786215.35,0
+TXN-01091,2025-03-20,Smartphone X,Medan,Marketplace A,Regular,1,8254840.08,6.57,7712112.94,0
+TXN-01092,2025-03-11,Tablet Mini,Medan,Retail Store,Regular,2,5229545.71,4.93,9943495.72,0
+TXN-01093,2025-03-31,Smartphone X,Medan,Retail Store,Occasional,1,7826737.78,0.6,7779727.85,0
+TXN-01094,2025-01-05,Monitor 4K,Jakarta,Marketplace B,Occasional,1,4600379.37,1.38,4536686.19,0
+TXN-01095,2025-04-20,Tablet Mini,Bandung,Reseller,Regular,1,5077959.62,3.52,4899282.98,0
+TXN-01096,2025-04-02,Headphones Ultra,Bandung,Marketplace B,Occasional,1,1550898.82,2.42,1513386.87,0
+TXN-01097,2025-01-24,Smartwatch Z,Surabaya,Marketplace B,Regular,2,3529572.63,8.3,6473316.49,0
+TXN-01098,2025-04-04,Headphones Ultra,Surabaya,Online Direct,Regular,1,1526898.34,3.24,1477478.84,0
+TXN-01099,2025-04-28,Tablet Mini,Jakarta,Marketplace A,Occasional,1,5236659.86,4.61,4995151.45,0
+TXN-01100,2025-01-05,Smartphone X,Medan,Marketplace B,Regular,3,8338840.68,3.21,24213093.37,0
+TXN-01101,2025-03-23,Tablet Mini,Surabaya,Marketplace B,Regular,2,4862748.27,7.42,9003715.01,0
+TXN-01102,2025-04-12,Tablet Mini,,Reseller,Premium,5,4798103.06,0.5,23870901.49,0
+TXN-01103,2025-04-10,Gaming Console,Makassar,Reseller,Occasional,1,6618534.78,4.79,6301591.81,0
+TXN-01104,2025-01-25,Tablet Mini,Makassar,Retail Store,Regular,1,5199877.88,8.53,4756109.07,0
+TXN-01105,2025-03-22,Gaming Console,Jakarta,Reseller,Premium,3,6368847.54,1.77,18768564.61,0
+TXN-01106,2025-02-12,Laptop Pro,Surabaya,Marketplace B,Occasional,1,15304909.97,0.34,15252909.38,0
+TXN-01107,2025-01-10,Tablet Mini,Makassar,Reseller,Regular,1,4778324.1,6.98,4445027.44,0
+TXN-01108,2025-04-28,Smartwatch Z,Denpasar,Online Direct,Premium,1,3395178.94,13.32,2942926.83,0
+TXN-01109,2025-04-15,Camera DSLR,Denpasar,Online Direct,Regular,1,12537597.12,9.04,11403792.29,0
+TXN-01110,2025-01-05,Camera DSLR,Jakarta,Retail Store,Regular,2,11496712.19,5.51,21725508.89,0
+TXN-01111,2025-01-06,Smartphone X,Jakarta,Retail Store,Regular,2,7945212.45,3.03,15408280.25,0
+TXN-01112,2025-01-03,Laptop Pro,Jakarta,Marketplace A,Regular,3,15272911.82,7.38,42437662.99,0
+TXN-01113,2025-04-09,Gaming Console,Denpasar,Marketplace A,Regular,1,6264550.78,4.38,5990192.99,0
+TXN-01114,2025-02-17,Camera DSLR,Surabaya,Marketplace B,Regular,1,11678440.11,5.89,10991026.72,0
+TXN-01115,2025-04-24,Laptop Pro,Jakarta,Marketplace A,Occasional,1,14440073.84,0.9,14309684.68,0
+TXN-01116,2025-03-25,Tablet Mini,Bandung,Marketplace A,Regular,1,4811188.18,0.77,4774236.41,0
+TXN-01117,2025-03-05,Camera DSLR,Surabaya,Retail Store,Occasional,4,12336250.09,1.46,48622877.19,0
+TXN-01118,2025-02-04,Camera DSLR,Denpasar,Reseller,Regular,1,12480510.45,7.06,11600008.35,0
+TXN-01119,2025-01-27,Headphones Ultra,Makassar,Marketplace A,Regular,2,1443412.21,7.25,2677555.41,0
+TXN-01120,2025-01-31,Monitor 4K,Denpasar,Retail Store,Occasional,1,4651346.34,1.35,4588483.73,0
+TXN-01121,2025-01-11,Laptop Pro,Bandung,Reseller,Regular,1,14823882.27,4.44,14165672.64,0
+TXN-01122,2025-03-26,Gaming Console,Makassar,Online Direct,Regular,1,6670947.6,9.37,6045730.46,0
+TXN-01123,2025-02-13,Smartwatch Z,Makassar,Marketplace A,Occasional,1,3615233.81,2.17,3536769.5,0
+TXN-01124,2025-04-05,Laptop Pro,Jakarta,Reseller,Regular,2,15266954.29,8.59,27912529.49,0
+TXN-01125,2025-03-15,Smartwatch Z,Surabaya,Retail Store,Regular,5,3408379.42,9.08,15494982.63,0
+TXN-01126,2025-02-05,Smartphone X,Surabaya,Reseller,Regular,2,7630884.97,2.74,14843185.55,0
+TXN-01127,2025-03-25,Laptop Pro,Jakarta,Marketplace B,Regular,1,14646776.32,1.79,14384914.81,0
+TXN-01128,2025-03-01,Laptop Pro,Bandung,Retail Store,Regular,2,14862916.33,5.8,28003011.62,0
+TXN-01129,2025-03-12,Camera DSLR,Jakarta,Retail Store,Premium,3,11731373.21,13.04,30606273.83,0
+TXN-01130,2025-01-19,Laptop Pro,Surabaya,Online Direct,Regular,1,15010078.78,4.4,14349171.68,0
+TXN-01131,2025-01-30,Laptop Pro,Denpasar,Marketplace B,Occasional,1,15517396.35,4.25,14858366.85,0
+TXN-01132,2025-01-31,Camera DSLR,Jakarta,Online Direct,Regular,1,11492940.27,2.04,11258436.12,0
+TXN-01133,2025-03-29,Gaming Console,Jakarta,Retail Store,Occasional,1,6387251.35,3.94,6135541.13,0
+TXN-01134,2025-03-25,Camera DSLR,Medan,Marketplace B,Regular,1,11453532.69,9.3,10388000.79,0
+TXN-01135,2025-03-19,Tablet Mini,Bandung,Reseller,Occasional,2,5141733.57,3.56,9916943.69,0
+TXN-01136,2025-03-16,Laptop Pro,Denpasar,Marketplace A,Regular,5,14367667.46,0.77,71282944.75,0
+TXN-01137,2025-03-06,Gaming Console,Makassar,Online Direct,Occasional,2,6208430.48,2.36,12123618.68,0
+TXN-01138,2025-02-04,Tablet Mini,Makassar,Marketplace B,Occasional,1,5149502.98,4.89,4897827.52,0
+TXN-01139,2025-01-15,Tablet Mini,Medan,Retail Store,Regular,1,5002821.72,9.15,4545245.88,0
+TXN-01140,2025-02-27,Gaming Console,Surabaya,Reseller,Occasional,5,6776716.02,1.22,33468601.22,0
+TXN-01141,2025-03-27,Headphones Ultra,Makassar,Marketplace B,Occasional,1,1442694.6,2.04,1413227.36,0
+TXN-01142,2025-03-05,Tablet Mini,Surabaya,Retail Store,Premium,1,4881688.06,8.32,4475595.97,0
+TXN-01143,2025-01-17,Laptop Pro,Medan,Online Direct,Regular,5,14448566.63,8.67,65980246.52,0
+TXN-01144,2025-02-15,Headphones Ultra,Medan,Reseller,Regular,1,1475521.24,8.25,1353832.71,0
+TXN-01145,2025-01-14,Laptop Pro,Jakarta,Marketplace B,Occasional,4,15196248.0,3.7,58533827.47,0
+TXN-01146,2025-03-31,Headphones Ultra,,Marketplace A,Occasional,2,1548015.91,2.55,3017179.92,0
+TXN-01147,2025-03-17,Camera DSLR,Denpasar,Retail Store,Regular,1,12010400.63,5.88,11304091.94,0
+TXN-01148,2025-02-08,Monitor 4K,Bandung,Online Direct,Regular,4,4535922.69,8.44,16612244.56,0
+TXN-01149,2025-02-10,Headphones Ultra,Surabaya,Online Direct,Occasional,2,1573380.81,1.05,3113613.52,0
+TXN-01150,2025-03-20,Camera DSLR,Jakarta,Marketplace B,Regular,1,11728618.2,4.39,11213829.51,0
+TXN-01151,2025-04-28,Smartwatch Z,Makassar,Online Direct,Occasional,2,3374351.09,1.03,6678906.06,0
+TXN-01152,2025-01-04,Laptop Pro,Makassar,Reseller,Occasional,1,15498756.74,0.13,15478780.93,0
+TXN-01153,2025-03-15,Gaming Console,Denpasar,Retail Store,Regular,3,6366712.03,1.1,18890770.18,0
+TXN-01154,2025-02-26,Gaming Console,Medan,Marketplace B,Premium,1,6355994.58,10.03,5718441.69,0
+TXN-01155,2025-04-06,Tablet Mini,Denpasar,Online Direct,Regular,2,4888054.01,6.31,9159603.25,0
+TXN-01156,2025-04-01,Camera DSLR,Jakarta,Retail Store,Premium,2,12025556.16,2.86,23364217.33,0
+TXN-01157,2025-03-22,Laptop Pro,Denpasar,Online Direct,Regular,2,15558172.23,2.2,30431132.84,0
+TXN-01158,2025-03-04,Headphones Ultra,Denpasar,Retail Store,Regular,1,1556379.59,9.51,1408393.92,0
+TXN-01159,2025-01-01,Gaming Console,Jakarta,Retail Store,Regular,1,6290774.77,4.18,6027720.14,0
+TXN-01160,2025-03-16,Tablet Mini,Denpasar,Marketplace B,Regular,2,4840032.17,3.0,9389565.05,0
+TXN-01161,2025-03-04,Monitor 4K,Denpasar,Retail Store,Regular,2,4407937.75,2.19,8622869.07,0
+TXN-01162,2025-04-08,Smartwatch Z,Medan,Retail Store,Regular,2,3365536.71,4.65,6418256.26,0
+TXN-01163,2025-03-31,Gaming Console,Denpasar,Marketplace A,Occasional,1,6698068.85,2.45,6534242.67,0
+TXN-01164,2025-02-07,Smartwatch Z,Makassar,Marketplace A,Occasional,3,3346281.14,3.86,9651445.13,0
+TXN-01165,2025-02-20,Monitor 4K,Medan,Retail Store,Regular,1,4493477.43,2.19,4395093.55,0
+TXN-01166,2025-02-27,Gaming Console,Surabaya,Reseller,Occasional,2,6681708.8,0.55,13289707.92,0
+TXN-01167,2025-01-17,Laptop Pro,Denpasar,Online Direct,Occasional,1,15307095.78,4.56,14608917.28,0
+TXN-01168,2025-03-25,Laptop Pro,Makassar,Marketplace A,Regular,1,14485489.37,5.36,13709503.42,0
+TXN-01169,2025-04-13,Headphones Ultra,Bandung,Marketplace B,Regular,2,1462305.56,0.14,2920621.69,0
+TXN-01170,2025-03-09,Smartphone X,Makassar,Retail Store,Occasional,1,7826471.78,0.12,7816984.39,0
+TXN-01171,2025-01-05,Smartwatch Z,Denpasar,Online Direct,Occasional,1,3465262.83,4.09,3323482.31,0
+TXN-01172,2025-01-10,Smartphone X,Makassar,Retail Store,Premium,2,8033358.36,13.78,13851981.12,0
+TXN-01173,2025-02-20,Tablet Mini,Makassar,Marketplace B,Occasional,1,5121741.68,1.51,5044363.95,0
+TXN-01174,2025-03-25,Monitor 4K,Medan,Marketplace B,Regular,1,4457848.82,2.79,4333671.92,0
+TXN-01175,2025-03-06,Tablet Mini,Medan,Online Direct,Occasional,2,5225728.69,3.81,10052890.86,0
+TXN-01176,2025-03-15,Laptop Pro,Medan,Marketplace A,Regular,1,14413422.68,3.11,13965727.62,0
+TXN-01177,2025-01-11,Smartphone X,Makassar,Marketplace A,Regular,4,8074727.63,0.84,32027958.89,0
+TXN-01178,2025-03-08,Tablet Mini,Jakarta,Retail Store,Regular,1,4918934.24,1.51,4844849.2,0
+TXN-01179,2025-02-22,Laptop Pro,Bandung,Marketplace A,Occasional,3,15068383.1,1.57,44497652.16,0
+TXN-01180,2025-04-01,Monitor 4K,Makassar,Reseller,Occasional,5,4311645.44,0.53,21444999.21,0
+TXN-01181,2025-04-07,Laptop Pro,Surabaya,Reseller,Occasional,1,14906401.89,4.86,14182013.16,0
+TXN-01182,2025-01-22,Monitor 4K,Surabaya,Reseller,Regular,1,4327912.48,9.96,3896963.05,0
+TXN-01183,2025-02-04,Camera DSLR,Makassar,Marketplace B,Regular,1,11748236.14,6.85,10943453.91,0
+TXN-01184,2025-02-17,Smartwatch Z,Medan,Retail Store,Regular,1,3586367.48,9.96,3229098.38,0
+TXN-01185,2025-04-02,Monitor 4K,Jakarta,Marketplace B,Regular,1,4305171.61,9.77,3884566.61,0
+TXN-01186,2025-03-30,Smartphone X,Makassar,Retail Store,Regular,1,7974955.28,1.56,7850184.7,0
+TXN-01187,2025-01-29,Camera DSLR,Denpasar,Online Direct,Occasional,1,12384905.32,4.34,11847342.74,0
+TXN-01188,2025-03-21,Gaming Console,Bandung,Reseller,Regular,2,6225359.48,1.52,12260942.86,0
+TXN-01189,2025-02-03,Smartphone X,Surabaya,Reseller,Regular,3,7864128.15,7.72,21771102.67,0
+TXN-01190,2025-04-14,Monitor 4K,Surabaya,Marketplace A,Premium,1,4372399.56,13.94,3762746.85,0
+TXN-01191,2025-03-02,Laptop Pro,Bandung,Online Direct,Occasional,1,15017557.89,2.2,14687405.13,0
+TXN-01192,2025-03-06,Smartphone X,Surabaya,Reseller,Regular,3,8164995.67,3.55,23625435.48,0
+TXN-01193,2025-01-11,Tablet Mini,Surabaya,Marketplace B,Occasional,3,5030242.93,2.45,14720935.39,0
+TXN-01194,2025-03-13,Gaming Console,Denpasar,Marketplace B,Premium,3,6730992.0,11.56,17858431.37,0
+TXN-01195,2025-03-20,Tablet Mini,,Marketplace B,Premium,2,4755336.21,6.63,8879999.9,0
+TXN-01196,2025-02-09,Camera DSLR,Jakarta,Marketplace B,Occasional,2,11415593.4,1.37,22519509.34,0
+TXN-01197,2025-02-20,Laptop Pro,Denpasar,Marketplace B,Regular,1,15108271.38,0.3,15062302.2,0
+TXN-01198,2025-03-19,Monitor 4K,Medan,Marketplace A,Regular,4,4612763.86,8.07,16961260.6,0
+TXN-01199,2025-04-25,Headphones Ultra,Denpasar,Marketplace A,Occasional,1,1487935.89,4.23,1425010.85,0
+TXN-01200,2025-01-08,Camera DSLR,Jakarta,Reseller,Regular,3,12186126.27,7.37,33862367.88,0
+TXN-01201,2025-04-26,Camera DSLR,Denpasar,Marketplace A,Occasional,2,12533161.17,2.58,24419184.53,0
+TXN-01202,2025-04-18,Laptop Pro,Jakarta,Marketplace A,Occasional,2,15343435.6,0.42,30558034.36,0
+TXN-01203,2025-01-26,Gaming Console,Surabaya,Online Direct,Regular,2,6251514.47,4.66,11920072.37,0
+TXN-01204,2025-04-30,Monitor 4K,Jakarta,Online Direct,Occasional,1,4313887.94,1.59,4245404.7,0
+TXN-01205,2025-01-22,Laptop Pro,Surabaya,Marketplace B,Regular,4,15664855.99,3.08,60730877.68,0
+TXN-01206,2025-04-21,Tablet Mini,Denpasar,Marketplace A,Regular,1,4893538.28,2.79,4757026.47,0
+TXN-01207,2025-04-17,Tablet Mini,Bandung,Marketplace A,Premium,1,5098779.08,3.97,4896450.49,0
+TXN-01208,2025-02-14,Monitor 4K,Denpasar,Marketplace A,Premium,3,4448556.31,8.07,12268775.98,0
+TXN-01209,2025-02-14,Smartwatch Z,Surabaya,Marketplace B,Regular,2,3615450.19,7.94,6656553.55,0
+TXN-01210,2025-02-03,Tablet Mini,Medan,Marketplace B,Premium,1,5079166.09,2.8,4937133.17,0
+TXN-01211,2025-02-17,Gaming Console,Denpasar,Reseller,Occasional,1,6242998.43,1.79,6130972.77,0
+TXN-01212,2025-03-02,Camera DSLR,Bandung,Online Direct,Premium,1,11595294.77,8.2,10644286.77,0
+TXN-01213,2025-03-20,Monitor 4K,Makassar,Reseller,Regular,2,4488107.43,2.44,8757564.39,0
+TXN-01214,2025-03-03,Gaming Console,Bandung,Online Direct,Occasional,4,6671062.44,4.5,25482303.74,0
+TXN-01215,2025-04-10,Smartwatch Z,Makassar,Retail Store,Regular,1,3383234.66,3.01,3281540.45,0
+TXN-01216,2025-03-09,Tablet Mini,Makassar,Marketplace A,Premium,1,5229956.65,14.55,4468742.9,0
+TXN-01217,2025-04-13,Camera DSLR,Medan,Retail Store,Premium,1,11576989.21,13.24,10043695.59,0
+TXN-01218,2025-01-31,Tablet Mini,Medan,Online Direct,Occasional,1,5027674.12,3.88,18348061.06,1
+TXN-01219,2025-03-12,Gaming Console,Denpasar,Marketplace A,Occasional,2,6715375.54,3.53,12956495.08,0
+TXN-01220,2025-01-17,Camera DSLR,Surabaya,Retail Store,Occasional,4,12383749.29,3.65,47726048.15,0
+TXN-01221,2025-01-10,Camera DSLR,Medan,Reseller,Premium,4,11613792.04,3.53,44816525.4,0
+TXN-01222,2025-01-01,Gaming Console,Jakarta,Marketplace A,Premium,1,6312301.02,6.53,5900044.05,0
+TXN-01223,2025-02-24,Headphones Ultra,Bandung,Marketplace B,Regular,3,1430224.0,9.59,3879405.62,0
+TXN-01224,2025-03-29,Smartphone X,Medan,Online Direct,Regular,2,8124694.88,4.04,15592144.93,0
+TXN-01225,2025-01-17,Gaming Console,Denpasar,Retail Store,Premium,2,6610626.7,6.34,12383441.61,0
+TXN-01226,2025-04-05,Smartphone X,Makassar,Retail Store,Regular,3,8169618.78,8.44,22439896.12,0
+TXN-01227,2025-01-23,Gaming Console,Makassar,Retail Store,Occasional,1,6179521.87,4.74,5886550.37,0
+TXN-01228,2025-03-07,Monitor 4K,Medan,Online Direct,Regular,1,4665553.52,4.6,4450821.09,0
+TXN-01229,2025-02-17,Smartwatch Z,Medan,Marketplace B,Regular,3,3333235.62,2.67,9732479.18,0
+TXN-01230,2025-02-27,Camera DSLR,Bandung,Online Direct,Regular,1,11443934.82,7.39,10598593.89,0
+TXN-01231,2025-01-13,Headphones Ultra,Denpasar,Marketplace A,Regular,1,1466204.44,9.72,1323710.95,0
+TXN-01232,2025-04-16,Monitor 4K,Jakarta,Online Direct,Regular,1,4549209.07,7.24,4219932.68,0
+TXN-01233,2025-03-07,Smartphone X,Bandung,Marketplace B,Regular,1,8360287.1,2.57,8145546.44,0
+TXN-01234,2025-04-18,Gaming Console,Jakarta,Marketplace A,Regular,5,6575127.96,5.39,31103124.59,0
+TXN-01235,2025-01-07,Camera DSLR,Makassar,Retail Store,Regular,4,11729744.1,6.89,43686900.4,0
+TXN-01236,2025-01-06,Gaming Console,Surabaya,Marketplace B,Regular,1,6187167.32,4.14,5930817.61,0
+TXN-01237,2025-03-18,Camera DSLR,Jakarta,Marketplace A,Regular,2,11665269.26,6.11,21904141.4,0
+TXN-01238,2025-02-28,Gaming Console,Denpasar,Reseller,Regular,1,6779417.25,0.13,6770897.41,0
+TXN-01239,2025-02-26,Headphones Ultra,Medan,Retail Store,Regular,2,1525947.89,2.56,2973861.07,0
+TXN-01240,2025-01-11,Monitor 4K,Makassar,Marketplace B,Premium,2,4513316.29,4.56,8614973.81,0
+TXN-01241,2025-03-01,Laptop Pro,Surabaya,Reseller,Regular,2,15097338.66,4.15,28940411.57,0
+TXN-01242,2025-02-06,Monitor 4K,Surabaya,Retail Store,Occasional,1,4548204.78,4.25,4354981.54,0
+TXN-01243,2025-01-15,Smartwatch Z,Surabaya,Marketplace A,Occasional,5,3667613.78,2.75,17833707.47,0
+TXN-01244,2025-04-26,Smartwatch Z,Bandung,Marketplace B,Regular,2,3565395.36,6.33,6679324.25,0
+TXN-01245,2025-03-10,Gaming Console,Surabaya,Retail Store,Regular,1,6711989.98,4.49,6410315.62,0
+TXN-01246,2025-02-06,Laptop Pro,Makassar,Marketplace B,Occasional,2,15275027.67,0.49,30399866.54,0
+TXN-01247,2025-02-23,Gaming Console,Surabaya,Online Direct,Regular,1,6577948.19,9.99,5920870.45,0
+TXN-01248,2025-01-03,Camera DSLR,Makassar,Marketplace A,Premium,2,12221235.67,14.28,125856558.44,1
+TXN-01249,2025-02-19,Tablet Mini,Surabaya,Retail Store,Regular,4,4837605.5,9.37,17537014.82,0
+TXN-01250,2025-02-07,Smartphone X,Jakarta,Marketplace A,Regular,1,8146936.87,4.44,7785495.42,0
+TXN-01251,2025-03-01,Smartphone X,Makassar,Marketplace B,Occasional,4,7795890.76,3.61,30057764.29,0
+TXN-01252,2025-03-29,Gaming Console,Makassar,Retail Store,Occasional,1,6446108.25,1.3,6362299.41,0
+TXN-01253,2025-04-10,Laptop Pro,Medan,Retail Store,Occasional,1,15467493.59,4.14,14826901.36,0
+TXN-01254,2025-02-21,Monitor 4K,Medan,Online Direct,Premium,3,4616073.19,8.7,12643815.03,0
+TXN-01255,2025-02-16,Gaming Console,Denpasar,Marketplace B,Premium,1,6488684.15,3.97,6231238.11,0
+TXN-01256,2025-02-28,Monitor 4K,Surabaya,Marketplace B,Regular,2,4423797.55,4.5,8449120.5,0
+TXN-01257,2025-01-05,Headphones Ultra,Surabaya,Reseller,Regular,1,1480627.67,3.63,1426921.71,0
+TXN-01258,2025-01-21,Smartwatch Z,Medan,Retail Store,Regular,1,3606819.53,1.29,3560452.75,0
+TXN-01259,2025-02-02,Tablet Mini,Jakarta,Marketplace A,Regular,1,4756033.36,3.64,4582836.79,0
+TXN-01260,2025-03-08,Gaming Console,Medan,Reseller,Occasional,5,6593503.49,2.94,31999697.57,0
+TXN-01261,2025-02-18,Monitor 4K,Denpasar,Marketplace A,Occasional,1,4492799.29,1.9,4407464.78,0
+TXN-01262,2025-01-29,Smartwatch Z,Surabaya,Marketplace A,Premium,2,3580066.64,1.79,7031689.7,0
+TXN-01263,2025-03-14,Laptop Pro,Denpasar,Reseller,Occasional,2,14795340.5,0.16,29542092.31,0
+TXN-01264,2025-03-06,Smartphone X,Bandung,Reseller,Occasional,3,8030183.27,0.4,23994853.37,0
+TXN-01265,2025-03-08,Tablet Mini,Surabaya,Marketplace B,Occasional,1,5218166.72,4.29,4994431.92,0
+TXN-01266,2025-01-23,Laptop Pro,Makassar,Marketplace B,Regular,1,14535021.25,8.31,13327608.11,0
+TXN-01267,2025-03-08,Smartwatch Z,Jakarta,Marketplace A,Regular,2,3528444.65,4.64,6729258.19,0
+TXN-01268,2025-02-10,Smartphone X,Surabaya,Retail Store,Premium,1,7757916.99,8.14,7126769.13,0
+TXN-01269,2025-03-14,Laptop Pro,Makassar,Retail Store,Occasional,1,15579776.22,3.89,14974193.54,0
+TXN-01270,2025-03-20,Monitor 4K,Jakarta,Marketplace B,Occasional,2,4496672.31,0.88,8913964.03,0
+TXN-01271,2025-03-24,Smartwatch Z,Bandung,Reseller,Regular,1,3521442.51,3.09,3412698.95,0
+TXN-01272,2025-01-24,Monitor 4K,Jakarta,Marketplace B,Occasional,2,4498104.57,0.89,8915785.2,0
+TXN-01273,2025-01-13,Monitor 4K,Bandung,Reseller,Occasional,1,4323920.27,1.16,4273805.42,0
+TXN-01274,2025-04-09,Monitor 4K,Jakarta,Marketplace B,Occasional,1,4577349.26,1.62,4503249.88,0
+TXN-01275,2025-01-22,Headphones Ultra,Makassar,Marketplace A,Regular,2,1496066.28,5.95,2814031.96,0
+TXN-01276,2025-01-30,Smartwatch Z,Medan,Marketplace B,Regular,1,3579348.37,8.29,3282537.61,0
+TXN-01277,2025-03-14,Gaming Console,Medan,Online Direct,Occasional,1,6804641.97,1.77,6684331.83,0
+TXN-01278,2025-04-09,Smartwatch Z,Jakarta,Marketplace A,Regular,2,3428178.91,3.73,6600289.87,0
+TXN-01279,2025-02-11,Tablet Mini,Surabaya,Reseller,Regular,3,4803417.29,2.43,14059884.15,0
+TXN-01280,2025-04-03,Monitor 4K,Jakarta,Retail Store,Regular,4,4494168.61,2.8,17473071.17,0
+TXN-01281,2025-01-13,Laptop Pro,Denpasar,Marketplace B,Regular,1,15635409.14,1.11,15461807.95,0
+TXN-01282,2025-02-11,Gaming Console,Surabaya,Marketplace A,Regular,2,6540193.65,4.38,12507124.68,0
+TXN-01283,2025-03-26,Smartwatch Z,Makassar,Reseller,Occasional,2,3374163.65,3.85,6488548.45,0
+TXN-01284,2025-04-05,Camera DSLR,Bandung,Retail Store,Occasional,1,11785520.56,1.14,11651352.85,0
+TXN-01285,2025-04-01,Smartwatch Z,Bandung,Reseller,Occasional,1,3366716.65,2.05,3297567.84,0
+TXN-01286,2025-01-07,Laptop Pro,Makassar,Marketplace B,Premium,1,14298126.03,7.56,13216733.96,0
+TXN-01287,2025-03-04,Smartwatch Z,Makassar,Marketplace B,Regular,2,3522857.38,9.74,6359301.83,0
+TXN-01288,2025-04-13,Smartphone X,Makassar,Retail Store,Regular,5,8201525.88,7.67,37861871.47,0
+TXN-01289,2025-02-27,Headphones Ultra,Denpasar,Marketplace B,Premium,2,1475971.46,7.92,2718275.69,0
+TXN-01290,2025-02-25,Laptop Pro,Medan,Reseller,Regular,2,14834921.24,0.09,29644510.66,0
+TXN-01291,2025-04-20,Tablet Mini,Makassar,Marketplace B,Regular,2,4850165.78,8.22,8903425.31,0
+TXN-01292,2025-04-02,Headphones Ultra,Surabaya,Marketplace A,Regular,1,1428933.67,6.02,1342923.09,0
+TXN-01293,2025-03-11,Camera DSLR,Jakarta,Marketplace B,Occasional,4,12189800.45,1.01,48267461.78,0
+TXN-01294,2025-01-30,Tablet Mini,Bandung,Online Direct,Premium,4,4969820.47,12.51,17391914.84,0
+TXN-01295,2025-04-06,Tablet Mini,Medan,Online Direct,Regular,1,4852816.13,3.81,4668164.11,0
+TXN-01296,2025-01-23,Smartphone X,Surabaya,Marketplace A,Premium,1,8083878.73,11.25,7174827.26,0
+TXN-01297,2025-01-12,Camera DSLR,Medan,Marketplace B,Regular,4,11419374.55,3.8,43941620.21,0
+TXN-01298,2025-01-13,Camera DSLR,Bandung,Marketplace B,Occasional,1,12417369.79,1.5,12230678.09,0
+TXN-01299,2025-03-24,Gaming Console,Medan,Online Direct,Occasional,1,6595783.75,1.62,6489172.49,0
+TXN-01300,2025-03-14,Laptop Pro,Surabaya,Reseller,Premium,2,15393431.76,0.92,30504325.73,0
+TXN-01301,2025-03-26,Smartwatch Z,Bandung,Reseller,Regular,1,3385347.0,9.36,3068379.81,0
+TXN-01302,2025-04-14,Headphones Ultra,Bandung,Online Direct,Occasional,1,1455611.53,2.02,1426233.34,0
+TXN-01303,2025-03-21,Camera DSLR,Jakarta,Online Direct,Regular,4,11441067.33,8.72,41773495.99,0
+TXN-01304,2025-02-18,Headphones Ultra,Surabaya,Online Direct,Premium,4,1438818.58,14.82,4902177.35,0
+TXN-01305,2025-02-23,Monitor 4K,Surabaya,Reseller,Occasional,1,4489309.56,4.5,4287391.87,0
+TXN-01306,2025-03-11,Camera DSLR,Makassar,Online Direct,Regular,2,12422362.17,1.96,24357054.45,0
+TXN-01307,2025-05-01,Headphones Ultra,Surabaya,Online Direct,Occasional,2,1467344.97,3.08,2844446.08,0
+TXN-01308,2025-04-04,Smartwatch Z,Bandung,Retail Store,Regular,2,3527008.49,8.84,6430736.14,0
+TXN-01309,2025-02-24,Camera DSLR,Denpasar,Marketplace A,Regular,4,11441070.38,9.06,41617971.1,0
+TXN-01310,2025-01-26,Headphones Ultra,Jakarta,Marketplace A,Regular,3,1460674.4,3.97,22740402.05,1
+TXN-01311,2025-01-25,Gaming Console,Medan,Marketplace A,Regular,1,6460910.95,7.45,5979598.65,0
+TXN-01312,2025-02-13,Camera DSLR,Surabaya,Marketplace B,Regular,4,12326409.35,4.56,47055742.24,0
+TXN-01313,2025-04-08,Smartwatch Z,Jakarta,Marketplace B,Regular,1,3515161.58,0.95,3481913.94,0
+TXN-01314,2025-01-16,Smartwatch Z,Surabaya,Marketplace B,Regular,1,3669509.09,0.83,3639064.19,0
+TXN-01315,2025-02-20,Tablet Mini,Surabaya,Marketplace A,Occasional,1,5122297.9,2.63,4987690.39,0
+TXN-01316,2025-03-09,Laptop Pro,Makassar,Marketplace B,Regular,2,15745762.27,1.67,30966392.46,0
+TXN-01317,2025-03-23,Tablet Mini,Denpasar,Marketplace A,Regular,5,4962007.87,2.02,24308389.98,0
+TXN-01318,2025-02-21,Smartwatch Z,,Reseller,Occasional,4,3488801.45,0.68,13860226.76,0
+TXN-01319,2025-02-02,Smartwatch Z,Surabaya,Reseller,Regular,1,3589309.35,1.4,3538950.16,0
+TXN-01320,2025-04-14,Tablet Mini,Medan,Marketplace A,Regular,1,4846685.65,8.34,4442312.6,0
+TXN-01321,2025-02-05,Headphones Ultra,Medan,Online Direct,Occasional,2,1525847.6,1.03,3020288.51,0
+TXN-01322,2025-02-11,Laptop Pro,Denpasar,Online Direct,Regular,2,15407487.05,5.98,28970862.75,0
+TXN-01323,2025-04-16,Smartphone X,Makassar,Reseller,Regular,1,8383194.37,9.11,7619899.35,0
+TXN-01324,2025-01-06,Gaming Console,Bandung,Online Direct,Regular,1,6284496.41,7.1,5838447.57,0
+TXN-01325,2025-02-07,Tablet Mini,Makassar,Online Direct,Premium,2,5229867.22,12.98,9102450.43,0
+TXN-01326,2025-03-05,Gaming Console,Medan,Online Direct,Regular,3,6357132.32,7.24,17690527.94,0
+TXN-01327,2025-03-07,Camera DSLR,Medan,Marketplace B,Occasional,1,11521357.18,4.03,11057051.39,0
+TXN-01328,2025-03-17,Gaming Console,Denpasar,Marketplace B,Premium,3,6635543.91,8.41,18232471.77,0
+TXN-01329,2025-03-08,Gaming Console,Jakarta,Reseller,Premium,3,6592740.55,1.48,19485770.8,0
+TXN-01330,2025-01-31,Camera DSLR,Makassar,Reseller,Regular,1,12293171.73,3.47,11866224.4,0
+TXN-01331,2025-03-15,Laptop Pro,Medan,Retail Store,Regular,1,15100395.0,0.24,15063935.96,0
+TXN-01332,2025-04-28,Gaming Console,Jakarta,Retail Store,Occasional,1,6706939.48,1.72,6591563.45,0
+TXN-01333,2025-02-27,Laptop Pro,Bandung,Retail Store,Regular,2,15402916.71,1.61,30311116.04,0
+TXN-01334,2025-03-24,Camera DSLR,Denpasar,Retail Store,Occasional,3,11606469.62,2.5,33949208.44,0
+TXN-01335,2025-03-10,Tablet Mini,Bandung,Marketplace B,Premium,2,5069725.87,4.69,9663519.54,0
+TXN-01336,2025-02-18,Tablet Mini,Bandung,Retail Store,Regular,3,5197890.12,7.55,14416705.57,0
+TXN-01337,2025-01-15,Tablet Mini,Makassar,Marketplace B,Occasional,2,5030242.65,3.78,9679811.33,0
+TXN-01338,2025-03-31,Smartphone X,Surabaya,Online Direct,Premium,2,8301546.44,6.07,15595358.8,0
+TXN-01339,2025-03-10,Camera DSLR,Medan,Marketplace A,Occasional,1,12547289.95,4.07,12036255.72,0
+TXN-01340,2025-03-14,Smartphone X,Bandung,Marketplace A,Regular,1,8038389.77,6.68,7501810.11,0
+TXN-01341,2025-04-17,Tablet Mini,Surabaya,Marketplace A,Regular,3,4822688.35,2.97,14038662.81,0
+TXN-01342,2025-03-03,Monitor 4K,Medan,Reseller,Regular,2,4460545.6,8.48,8164667.63,0
+TXN-01343,2025-04-24,Gaming Console,Denpasar,Marketplace B,Occasional,5,6697226.96,1.32,33044858.95,0
+TXN-01344,2025-04-30,Tablet Mini,Bandung,Reseller,Regular,5,4817246.4,8.6,22014949.25,0
+TXN-01345,2025-03-10,Headphones Ultra,Jakarta,Reseller,Occasional,2,1440721.14,4.13,2762396.4,0
+TXN-01346,2025-03-31,Tablet Mini,Medan,Marketplace B,Regular,1,5059402.97,4.97,4807883.38,0
+TXN-01347,2025-01-22,Laptop Pro,Makassar,Retail Store,Regular,1,14771404.65,8.68,13489871.34,0
+TXN-01348,2025-01-09,Smartwatch Z,Makassar,Marketplace B,Occasional,2,3574764.27,2.45,6974075.59,0
+TXN-01349,2025-02-20,Tablet Mini,Denpasar,Retail Store,Regular,2,4902330.53,2.33,9576639.61,0
+TXN-01350,2025-02-22,Headphones Ultra,Makassar,Reseller,Regular,1,1516439.17,7.12,1408451.45,0
+TXN-01351,2025-01-10,Smartphone X,Makassar,Retail Store,Occasional,2,7799039.63,3.01,15128947.16,0
+TXN-01352,2025-01-24,Laptop Pro,Denpasar,Retail Store,Occasional,1,14391242.14,2.02,14100859.05,0
+TXN-01353,2025-04-14,Gaming Console,Medan,Retail Store,Premium,1,6237311.14,5.33,5905027.48,0
+TXN-01354,2025-03-05,Smartphone X,Surabaya,Marketplace B,Regular,1,8388508.82,6.33,7857510.06,0
+TXN-01355,2025-03-09,Smartwatch Z,,Reseller,Premium,2,3563948.53,1.43,55683989.01,1
+TXN-01356,2025-02-11,Gaming Console,Bandung,Online Direct,Occasional,2,6418643.41,0.35,12792748.35,0
+TXN-01357,2025-03-05,Headphones Ultra,Makassar,Marketplace A,Occasional,1,1527477.16,0.77,1515664.33,0
+TXN-01358,2025-02-26,Headphones Ultra,Makassar,Marketplace A,Occasional,1,1518312.39,4.68,1447309.04,0
+TXN-01359,2025-01-16,Smartwatch Z,Bandung,Online Direct,Regular,1,3506471.1,9.0,3190807.84,0
+TXN-01360,2025-03-20,Camera DSLR,Medan,Reseller,Occasional,3,12532813.32,3.34,36341326.57,0
+TXN-01361,2025-01-19,Tablet Mini,Medan,Marketplace A,Occasional,1,4779312.09,4.91,4544565.27,0
+TXN-01362,2025-03-26,Smartphone X,Makassar,Online Direct,Regular,1,8021869.99,5.75,7560542.84,0
+TXN-01363,2025-03-11,Tablet Mini,Bandung,Marketplace B,Premium,3,4896479.58,9.4,13309352.87,0
+TXN-01364,2025-03-04,Laptop Pro,Medan,Online Direct,Regular,1,14833212.98,4.98,14095090.64,0
+TXN-01365,2025-03-29,Laptop Pro,Makassar,Online Direct,Premium,1,15588138.81,11.22,13839497.13,0
+TXN-01366,2025-02-10,Laptop Pro,Makassar,Online Direct,Premium,1,14532358.52,14.46,12430571.6,0
+TXN-01367,2025-04-22,Gaming Console,Denpasar,Reseller,Regular,1,6416035.55,6.99,5967437.18,0
+TXN-01368,2025-01-24,Tablet Mini,Denpasar,Marketplace B,Premium,1,4853368.47,9.61,33388017.91,1
+TXN-01369,2025-03-30,Smartphone X,Bandung,Online Direct,Occasional,2,8332195.99,1.65,16388804.02,0
+TXN-01370,2025-01-30,Camera DSLR,Medan,Online Direct,Premium,2,12146116.5,3.87,23351448.39,0
+TXN-01371,2025-04-01,Smartwatch Z,Surabaya,Marketplace B,Regular,1,3613244.22,3.77,3476977.31,0
+TXN-01372,2025-04-10,Monitor 4K,Bandung,Reseller,Premium,2,4293809.71,11.51,7599450.71,0
+TXN-01373,2025-01-10,Smartphone X,Jakarta,Marketplace A,Occasional,1,7746686.85,1.64,7619881.89,0
+TXN-01374,2025-03-29,Gaming Console,Bandung,Reseller,Regular,3,6344974.47,7.61,17586386.14,0
+TXN-01375,2025-01-26,Smartphone X,Makassar,Retail Store,Regular,2,7628556.15,4.79,14526571.57,0
+TXN-01376,2025-02-19,Headphones Ultra,Jakarta,Online Direct,Regular,2,1490716.28,1.43,2938870.02,0
+TXN-01377,2025-04-30,Tablet Mini,Surabaya,Marketplace B,Premium,1,4826355.26,12.89,4204126.42,0
+TXN-01378,2025-03-01,Tablet Mini,Denpasar,Online Direct,Regular,1,4895902.8,0.64,4864740.68,0
+TXN-01379,2025-03-26,Monitor 4K,Jakarta,Retail Store,Premium,1,4512850.47,8.35,4135901.23,0
+TXN-01380,2025-01-08,Smartphone X,Denpasar,Online Direct,Regular,2,8094868.98,1.7,15914649.64,0
+TXN-01381,2025-01-19,Smartphone X,Denpasar,Marketplace A,Premium,1,7646734.03,5.81,7202236.34,0
+TXN-01382,2025-04-08,Laptop Pro,Makassar,Reseller,Premium,2,15616217.19,14.06,26841727.51,0
+TXN-01383,2025-03-20,Gaming Console,Medan,Marketplace A,Regular,2,6399345.06,9.88,11534208.37,0
+TXN-01384,2025-01-20,Monitor 4K,Makassar,Marketplace B,Regular,1,4603940.34,9.63,4160562.61,0
+TXN-01385,2025-01-21,Camera DSLR,Denpasar,Online Direct,Regular,1,11451065.87,4.1,10981146.82,0
+TXN-01386,2025-02-21,Headphones Ultra,Denpasar,Marketplace B,Regular,1,1557543.27,4.61,1485805.7,0
+TXN-01387,2025-03-01,Camera DSLR,Bandung,Marketplace B,Regular,1,12035924.12,2.46,11739831.83,0
+TXN-01388,2025-04-22,Camera DSLR,Medan,Reseller,Occasional,3,11849779.97,1.53,35003837.09,0
+TXN-01389,2025-03-11,Monitor 4K,Bandung,Reseller,Regular,1,4426957.42,8.9,4032991.56,0
+TXN-01390,2025-02-25,Headphones Ultra,Medan,Online Direct,Regular,1,1525049.03,2.73,1483366.39,0
+TXN-01391,2025-01-20,Gaming Console,Makassar,Marketplace A,Premium,1,6334704.01,11.08,5633009.78,0
+TXN-01392,2025-03-20,Laptop Pro,Denpasar,Online Direct,Occasional,1,14263003.02,4.31,13648089.83,0
+TXN-01393,2025-02-10,Camera DSLR,Surabaya,Marketplace A,Occasional,1,11479227.7,3.12,11121516.78,0
+TXN-01394,2025-02-27,Monitor 4K,Bandung,Marketplace A,Regular,1,4527849.4,9.01,4119973.0,0
+TXN-01395,2025-03-10,Gaming Console,Surabaya,Reseller,Regular,1,6814146.96,6.9,6343995.55,0
+TXN-01396,2025-03-26,Headphones Ultra,,Online Direct,Occasional,1,1482142.37,1.9,1454028.37,0
+TXN-01397,2025-03-30,Camera DSLR,Medan,Reseller,Regular,1,11423828.0,4.92,10862041.8,0
+TXN-01398,2025-02-13,Smartphone X,Bandung,Online Direct,Premium,2,8141898.53,13.75,14044537.2,0
+TXN-01399,2025-03-27,Tablet Mini,Denpasar,Marketplace B,Regular,3,5143288.63,3.55,14882550.26,0
+TXN-01400,2025-03-21,Gaming Console,Surabaya,Marketplace B,Occasional,1,6357159.8,2.6,6191736.45,0
+TXN-01401,2025-04-26,Headphones Ultra,Jakarta,Marketplace A,Occasional,1,1574423.09,1.69,1547853.3,0
+TXN-01402,2025-03-26,Monitor 4K,Denpasar,Online Direct,Regular,1,4667418.01,9.27,24851862.99,1
+TXN-01403,2025-01-26,Monitor 4K,Medan,Retail Store,Premium,2,4588585.24,5.03,8715143.66,0
+TXN-01404,2025-04-11,Gaming Console,Medan,Marketplace B,Premium,1,6345032.16,2.89,6161435.39,0
+TXN-01405,2025-02-27,Smartphone X,Denpasar,Marketplace B,Occasional,4,7618405.97,0.64,30277791.48,0
+TXN-01406,2025-01-23,Camera DSLR,Jakarta,Marketplace A,Regular,1,11504864.49,0.75,11418104.53,0
+TXN-01407,2025-02-13,Smartphone X,Surabaya,Reseller,Regular,4,7968610.4,8.73,29090523.29,0
+TXN-01408,2025-01-16,Laptop Pro,,Marketplace A,Premium,2,14371733.4,1.38,28348083.67,0
+TXN-01409,2025-04-12,Tablet Mini,Surabaya,Online Direct,Occasional,1,5062725.87,0.96,5013962.05,0
+TXN-01410,2025-03-05,Headphones Ultra,Medan,Marketplace B,Occasional,2,1554134.84,2.21,3039496.67,0
+TXN-01411,2025-01-26,Smartwatch Z,Surabaya,Reseller,Regular,1,3368403.61,7.62,3111843.58,0
+TXN-01412,2025-04-07,Tablet Mini,Surabaya,Retail Store,Regular,2,5050776.98,5.07,9589754.23,0
+TXN-01413,2025-04-16,Camera DSLR,Denpasar,Marketplace A,Regular,2,12561766.85,2.52,24491254.32,0
+TXN-01414,2025-01-09,Monitor 4K,,Online Direct,Regular,3,4310978.23,7.64,11944297.43,0
+TXN-01415,2025-04-06,Smartphone X,Bandung,Reseller,Occasional,4,8158460.78,3.03,31645842.34,0
+TXN-01416,2025-04-04,Camera DSLR,Medan,Marketplace B,Occasional,1,11999633.92,3.82,11541600.4,0
+TXN-01417,2025-01-25,Tablet Mini,Makassar,Marketplace A,Premium,1,4982472.41,6.92,4637455.96,0
+TXN-01418,2025-02-21,Monitor 4K,Medan,Retail Store,Premium,2,4448503.87,14.24,7629672.45,0
+TXN-01419,2025-02-18,Headphones Ultra,Medan,Marketplace B,Premium,3,1524265.81,2.59,4454284.28,0
+TXN-01420,2025-01-13,Laptop Pro,Medan,Retail Store,Premium,1,14282521.01,5.88,13442211.96,0
+TXN-01421,2025-03-12,Smartwatch Z,Surabaya,Marketplace A,Regular,2,3476499.68,9.47,6294320.26,0
+TXN-01422,2025-01-08,Camera DSLR,Jakarta,Online Direct,Occasional,2,12129381.18,0.71,24087158.55,0
+TXN-01423,2025-01-28,Gaming Console,Medan,Online Direct,Occasional,2,6395077.33,1.55,12591515.93,0
+TXN-01424,2025-03-18,Headphones Ultra,Makassar,Marketplace B,Regular,1,1528277.17,1.28,1508694.82,0
+TXN-01425,2025-01-03,Monitor 4K,Bandung,Retail Store,Regular,4,4584726.8,9.1,16669798.67,0
+TXN-01426,2025-04-26,Monitor 4K,Bandung,Reseller,Regular,3,4589248.3,9.02,12526092.81,0
+TXN-01427,2025-03-15,Tablet Mini,Denpasar,Reseller,Regular,3,4874549.53,5.63,13799901.37,0
+TXN-01428,2025-04-23,Smartphone X,Medan,Marketplace A,Regular,1,7992752.38,6.03,7511109.3,0
+TXN-01429,2025-02-04,Smartphone X,Medan,Retail Store,Occasional,3,7820968.29,0.72,23295047.32,0
+TXN-01430,2025-02-01,Tablet Mini,Denpasar,Online Direct,Regular,3,4991276.56,1.46,14755031.79,0
+TXN-01431,2025-02-10,Tablet Mini,Denpasar,Marketplace A,Occasional,2,4810181.21,3.67,9267574.15,0
+TXN-01432,2025-04-13,Smartwatch Z,Surabaya,Retail Store,Regular,3,3328819.91,2.61,9725825.22,0
+TXN-01433,2025-03-25,Gaming Console,Jakarta,Marketplace B,Regular,4,6270949.58,6.26,23513828.8,0
+TXN-01434,2025-04-08,Camera DSLR,Jakarta,Marketplace B,Regular,1,12127850.97,2.85,11782494.91,0
+TXN-01435,2025-01-03,Smartphone X,Jakarta,Marketplace B,Regular,1,7852214.99,7.21,7286461.92,0
+TXN-01436,2025-03-24,Camera DSLR,Medan,Marketplace A,Regular,3,11441440.79,2.83,33353256.67,0
+TXN-01437,2025-04-24,Laptop Pro,Denpasar,Marketplace A,Regular,4,14459867.16,1.02,57248041.44,0
+TXN-01438,2025-01-12,Camera DSLR,Bandung,Marketplace B,Premium,1,11483491.83,6.01,10793517.92,0
+TXN-01439,2025-04-12,Gaming Console,Denpasar,Marketplace A,Regular,1,6309715.47,1.59,6209352.85,0
+TXN-01440,2025-01-30,Tablet Mini,Jakarta,Reseller,Premium,2,5098643.88,7.18,9465081.87,0
+TXN-01441,2025-01-20,Headphones Ultra,Makassar,Marketplace B,Regular,3,1525539.45,0.19,4567805.74,0
+TXN-01442,2025-03-27,Gaming Console,Makassar,Online Direct,Premium,2,6310743.8,8.74,74973568.28,1
+TXN-01443,2025-02-17,Headphones Ultra,Medan,Marketplace A,Premium,1,1519151.97,9.34,1377234.65,0
+TXN-01444,2025-02-19,Headphones Ultra,Surabaya,Reseller,Regular,1,1559689.22,3.93,1498450.76,0
+TXN-01445,2025-02-27,Gaming Console,Surabaya,Marketplace A,Premium,1,6244374.26,14.0,5370395.83,0
+TXN-01446,2025-04-05,Smartwatch Z,Denpasar,Marketplace A,Occasional,3,3451328.41,0.27,10325839.19,0
+TXN-01447,2025-04-24,Smartwatch Z,Surabaya,Reseller,Premium,1,3615355.52,12.91,3148780.51,0
+TXN-01448,2025-02-19,Camera DSLR,Medan,Retail Store,Regular,1,11990018.71,5.61,11317582.65,0
+TXN-01449,2025-04-20,Tablet Mini,,Reseller,Premium,1,4765599.97,0.75,20674862.3,1
+TXN-01450,2025-02-26,Gaming Console,Denpasar,Reseller,Occasional,1,6414232.35,3.23,6207125.73,0
+TXN-01451,2025-02-17,Smartphone X,Bandung,Retail Store,Regular,1,7627994.2,1.2,7536399.91,0
+TXN-01452,2025-04-30,Tablet Mini,Jakarta,Online Direct,Occasional,4,4837290.64,0.56,19240239.6,0
+TXN-01453,2025-04-24,Smartwatch Z,Bandung,Online Direct,Occasional,1,3581001.91,0.77,3553554.45,0
+TXN-01454,2025-01-04,Laptop Pro,Medan,Retail Store,Occasional,1,15709360.68,2.88,15256333.6,0
+TXN-01455,2025-04-09,Smartwatch Z,Denpasar,Marketplace B,Occasional,1,3418549.55,3.36,3303815.76,0
+TXN-01456,2025-03-30,Monitor 4K,Jakarta,Online Direct,Occasional,3,4470905.02,4.76,12774171.63,0
+TXN-01457,2025-04-19,Laptop Pro,Bandung,Marketplace B,Premium,1,15481071.3,8.17,14216444.08,0
+TXN-01458,2025-04-03,Headphones Ultra,Bandung,Marketplace B,Regular,2,1480816.49,9.84,2670352.58,0
+TXN-01459,2025-03-28,Monitor 4K,Denpasar,Reseller,Regular,5,4313900.5,2.53,21023362.04,0
+TXN-01460,2025-03-24,Monitor 4K,Medan,Reseller,Occasional,1,4294240.08,2.53,4185520.04,0
+TXN-01461,2025-03-18,Camera DSLR,Makassar,Marketplace A,Occasional,2,12572678.37,3.96,24149251.35,0
+TXN-01462,2025-04-16,Gaming Console,Jakarta,Reseller,Regular,2,6549051.98,2.55,12764472.78,0
+TXN-01463,2025-04-05,Tablet Mini,Denpasar,Marketplace B,Regular,1,5168234.39,3.73,4975292.77,0
+TXN-01464,2025-04-15,Gaming Console,Surabaya,Reseller,Regular,1,6663517.59,1.06,6592600.01,0
+TXN-01465,2025-04-17,Tablet Mini,Denpasar,Online Direct,Occasional,5,5149967.6,2.48,25112268.28,0
+TXN-01466,2025-02-09,Tablet Mini,Medan,Marketplace B,Occasional,2,4798293.61,4.07,29048686.19,1
+TXN-01467,2025-01-24,Smartphone X,Jakarta,Marketplace B,Regular,1,8355899.69,6.62,46723351.14,1
+TXN-01468,2025-02-17,Tablet Mini,Bandung,Retail Store,Regular,4,5067609.8,5.93,19067720.69,0
+TXN-01469,2025-03-05,Camera DSLR,Bandung,Online Direct,Regular,1,12357398.09,7.53,11426987.4,0
+TXN-01470,2025-03-17,Camera DSLR,Denpasar,Retail Store,Occasional,1,12555321.91,3.8,12078816.39,0
+TXN-01471,2025-01-12,Smartphone X,Surabaya,Online Direct,Regular,2,7793102.91,9.84,14052522.79,0
+TXN-01472,2025-04-10,Monitor 4K,Surabaya,Reseller,Regular,1,4332772.87,8.63,3958977.32,0
+TXN-01473,2025-02-26,Smartphone X,Makassar,Marketplace A,Regular,2,7910542.49,9.25,14357665.51,0
+TXN-01474,2025-03-16,Smartphone X,Denpasar,Reseller,Regular,4,7834711.58,1.63,30828818.56,0
+TXN-01475,2025-01-15,Headphones Ultra,Jakarta,Marketplace A,Regular,1,1483095.55,7.45,1372674.52,0
+TXN-01476,2025-02-18,Laptop Pro,Bandung,Marketplace A,Regular,3,15125354.72,4.93,43137431.31,0
+TXN-01477,2025-04-27,Smartphone X,Jakarta,Marketplace A,Premium,2,8357337.94,8.44,15303696.27,0
+TXN-01478,2025-03-31,Gaming Console,Jakarta,Reseller,Occasional,1,6528265.01,2.09,6391620.4,0
+TXN-01479,2025-03-31,Gaming Console,Jakarta,Online Direct,Premium,4,6607056.5,7.12,24546699.45,0
+TXN-01480,2025-04-29,Headphones Ultra,Jakarta,Online Direct,Premium,2,1524696.14,6.69,2845341.23,0
+TXN-01481,2025-02-03,Monitor 4K,Jakarta,Marketplace A,Regular,1,4292890.09,2.02,4205981.71,0
+TXN-01482,2025-02-20,Laptop Pro,Bandung,Online Direct,Regular,1,15036844.69,2.66,14637033.75,0
+TXN-01483,2025-04-14,Headphones Ultra,Bandung,Marketplace A,Occasional,3,1453300.05,2.37,4256404.94,0
+TXN-01484,2025-02-19,Smartphone X,Surabaya,Marketplace A,Occasional,1,8208414.42,2.39,8012361.2,0
+TXN-01485,2025-01-22,Tablet Mini,Denpasar,Retail Store,Occasional,1,4862671.02,1.31,4798856.14,0
+TXN-01486,2025-04-22,Camera DSLR,Medan,Online Direct,Premium,2,11848418.68,6.75,22097911.01,0
+TXN-01487,2025-04-27,Headphones Ultra,Medan,Reseller,Occasional,2,1485979.77,4.36,2842401.25,0
+TXN-01488,2025-03-08,Smartwatch Z,Medan,Online Direct,Regular,1,3348216.89,0.85,3319809.73,0
+TXN-01489,2025-03-24,Laptop Pro,Bandung,Marketplace B,Regular,1,15460217.08,9.17,14042343.92,0
+TXN-01490,2025-02-11,Smartwatch Z,Medan,Reseller,Regular,3,3618827.7,5.9,10216427.08,0
+TXN-01491,2025-03-18,Headphones Ultra,Medan,Marketplace B,Premium,1,1476361.5,7.75,1361870.2,0
+TXN-01492,2025-02-04,Smartwatch Z,Bandung,Reseller,Regular,1,3642033.79,9.07,3311622.06,0
+TXN-01493,2025-02-09,Tablet Mini,Bandung,Reseller,Regular,1,5048880.25,6.7,4710764.51,0
+TXN-01494,2025-04-11,Headphones Ultra,Denpasar,Marketplace B,Premium,2,1531893.16,8.29,2809689.73,0
+TXN-01495,2025-03-08,Headphones Ultra,Jakarta,Marketplace B,Regular,1,1543491.75,8.3,1415321.86,0
+TXN-01496,2025-03-05,Camera DSLR,Surabaya,Retail Store,Regular,1,12081827.26,5.37,11432539.46,0
+TXN-01497,2025-02-02,Smartphone X,Medan,Reseller,Occasional,1,7751142.47,4.67,7389116.84,0
+TXN-01498,2025-03-12,Smartwatch Z,Makassar,Reseller,Regular,1,3668552.17,6.28,3438125.74,0
+TXN-01499,2025-02-25,Gaming Console,Bandung,Online Direct,Premium,1,6669080.87,14.91,5674530.87,0
+TXN-01500,2025-01-14,Smartwatch Z,,Online Direct,Occasional,2,3396712.46,4.46,6490672.02,0

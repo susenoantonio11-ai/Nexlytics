@@ -1,0 +1,144 @@
+{
+  "_description": "Example output from NexlyticsPipeline.run() following Nexlytics XAI specification.",
+  "_pipeline_stages_traced": [
+    "profiling",
+    "target_detection",
+    "feature_selection",
+    "model_selection",
+    "anomaly_detection (optional)",
+    "decision",
+    "explanation"
+  ],
+
+  "status": "success",
+  "goal": "Auto-analyze e-commerce transaction patterns",
+
+  "profile": {
+    "nRows": 1500,
+    "nColumns": 11,
+    "summary": {
+      "typeDistribution": {
+        "categorical": 4,
+        "numerical": 4,
+        "datetime": 1,
+        "boolean": 1,
+        "text": 1
+      },
+      "totalMissing": 30,
+      "nNumerical": 4,
+      "nCategorical": 4
+    }
+  },
+
+  "targetDetection": {
+    "suggestedTarget": "total_amount",
+    "confidence": 0.84,
+    "reasoning": "Suggested target variable: 'total_amount' (score: 0.84). The column name strongly suggests a target variable based on common naming conventions in machine learning datasets. Its data type (numerical) is suitable for prediction tasks. Alternative candidate considered: 'quantity' (score: 0.40)."
+  },
+
+  "featureSelection": {
+    "totalAvailable": 11,
+    "selected": [
+      { "name": "unit_price", "type": "numerical", "qualityScore": 0.95, "reasonIncluded": "Quality 0.95: 100.0% complete, 1431 unique values, type: numerical" },
+      { "name": "quantity", "type": "numerical", "qualityScore": 0.85, "reasonIncluded": "Quality 0.85: 100.0% complete, 5 unique values, type: numerical" },
+      { "name": "product", "type": "categorical", "qualityScore": 0.85, "reasonIncluded": "Quality 0.85: 100.0% complete, 8 unique values, type: categorical" },
+      { "name": "channel", "type": "categorical", "qualityScore": 0.80, "reasonIncluded": "Quality 0.80: 100.0% complete, 5 unique values, type: categorical" }
+    ],
+    "rejected": [
+      { "name": "transaction_id", "reason": "Excluded: column name contains 'id' and high cardinality suggests identifier" },
+      { "name": "transaction_date", "reason": "Kept (datetime can be useful)" }
+    ]
+  },
+
+  "modelSelection": {
+    "selectedModel": "random_forest_regressor",
+    "task": "regression",
+    "library": "scikit-learn",
+    "reasoning": "Target 'total_amount' is continuous numerical. Regression is appropriate for predicting continuous outcomes. Among algorithms suitable, 'random_forest_regressor' was chosen because: Random Forest performs well on >200 rows due to ensemble robustness.",
+    "alternativesConsidered": [
+      {
+        "algorithm": "linear_regression",
+        "task": "regression",
+        "library": "scikit-learn",
+        "score": 0.55,
+        "reasonRejected": "Lower overall score; relationships likely non-linear given mixed categorical features",
+        "strengths": ["Highly interpretable", "Fast", "Good baseline"],
+        "weaknesses": ["Assumes linearity", "Sensitive to outliers"]
+      }
+    ],
+    "hyperparameters": {
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_split": 2,
+      "random_state": 42
+    },
+    "benefits": ["Handles non-linear relationships", "Robust to outliers", "Provides feature importance"],
+    "limitations": ["Can overfit on tiny datasets", "Less interpretable than linear"]
+  },
+
+  "decision": {
+    "insight": "Model explains 84% of variance in 'total_amount'. Strong predictive performance.",
+    "possibleCauses": [],
+    "recommendation": "Model is reliable for production use. Monitor drift over time.",
+    "riskLevel": "low",
+    "confidence": 0.84,
+    "affectedKpi": "total_amount"
+  },
+
+  "nexaInsight": {
+    "DATA_SUMMARY": "Profiled 1500 rows × 11 columns. Type distribution: 4 categorical, 4 numerical, 1 datetime, 1 boolean, 1 text. Total missing: 30.",
+    "DETECTED_TARGET_VARIABLE": "total_amount",
+    "SELECTED_METHOD": "random_forest_regressor",
+    "WHY_THIS_METHOD": "Target 'total_amount' is continuous numerical. Regression is appropriate for predicting continuous outcomes. Random Forest chosen because it handles non-linear relationships with categorical features and provides feature importance.",
+    "WHY_NOT_OTHER_METHODS": "linear_regression: scored 0.55, lower; relationships are likely non-linear given mixed feature types. arima: forecasting only; current task is regression with multiple features. isolation_forest: anomaly detection inappropriate when target is specified.",
+    "MODEL_RESULT": "rmse_test=2845126.34, mae_test=1832415.21, r2_test=0.823, n_train=1200, n_test=300",
+    "INSIGHT": "The Random Forest model explains 82% of the variance in 'total_amount' on unseen data. Unit price and quantity are the dominant drivers (73% combined importance). Channel and customer segment contribute moderately.",
+    "RECOMMENDATION": "Use the model for revenue forecasting and what-if pricing analysis. Monitor anomalies where actual revenue deviates >2 standard deviations from prediction. Re-train monthly.",
+    "CONFIDENCE_SCORE": "0.82"
+  },
+
+  "methodMonitor": [
+    {
+      "step": "profiling",
+      "stepOrder": 1,
+      "selectedMethod": "DataProfiler with heuristic type inference",
+      "whyChosen": "Profiling is the foundational step before any modeling.",
+      "durationMs": 124
+    },
+    {
+      "step": "target_detection",
+      "stepOrder": 2,
+      "selectedMethod": "total_amount",
+      "whyChosen": "High keyword match for revenue-related target. Numerical type.",
+      "durationMs": 8
+    },
+    {
+      "step": "feature_selection",
+      "stepOrder": 3,
+      "selectedMethod": "Selected 6 features",
+      "whyChosen": "Filtered out low-completeness, no-variance, ID-like, and free-text columns.",
+      "durationMs": 12
+    },
+    {
+      "step": "model_selection",
+      "stepOrder": 4,
+      "selectedMethod": "random_forest_regressor",
+      "whyChosen": "Best fit for continuous numerical target with mixed feature types.",
+      "durationMs": 6
+    },
+    {
+      "step": "decision",
+      "stepOrder": 5,
+      "selectedMethod": "Rule-based DecisionEngine",
+      "whyChosen": "Combines model quality, anomaly signals, and trends into actionable output.",
+      "durationMs": 3
+    },
+    {
+      "step": "explanation",
+      "stepOrder": 6,
+      "selectedMethod": "Rule-based Nexa Agent (MVP)",
+      "whyChosen": "Translates technical output into structured natural-language Nexa Insight.",
+      "durationMs": 5
+    }
+  ]
+}

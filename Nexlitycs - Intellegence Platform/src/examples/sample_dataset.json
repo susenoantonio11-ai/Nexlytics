@@ -1,0 +1,76 @@
+{
+  "_description": "Sample input dataset format for the Nexlytics AI Engine pipeline. Each row is an object with column names as keys.",
+  "_format": "Dataset object as defined in src/types/index.ts",
+  "rows": [
+    {
+      "transaction_id": "TXN-00001",
+      "transaction_date": "2025-01-04",
+      "product": "Laptop Pro",
+      "region": "Jakarta",
+      "channel": "Online Direct",
+      "customer_segment": "Premium",
+      "quantity": 1,
+      "unit_price": 15234500.00,
+      "discount_pct": 8.5,
+      "total_amount": 13939568.75,
+      "is_fraud_suspect": 0
+    },
+    {
+      "transaction_id": "TXN-00002",
+      "transaction_date": "2025-01-05",
+      "product": "Smartphone X",
+      "region": "Surabaya",
+      "channel": "Marketplace A",
+      "customer_segment": "Regular",
+      "quantity": 2,
+      "unit_price": 7980000.00,
+      "discount_pct": 3.2,
+      "total_amount": 15448320.00,
+      "is_fraud_suspect": 0
+    },
+    {
+      "transaction_id": "TXN-00003",
+      "transaction_date": "2025-01-06",
+      "product": "Headphones Ultra",
+      "region": "Bandung",
+      "channel": "Retail Store",
+      "customer_segment": "Occasional",
+      "quantity": 1,
+      "unit_price": 1495000.00,
+      "discount_pct": 0,
+      "total_amount": 1495000.00,
+      "is_fraud_suspect": 0
+    },
+    {
+      "transaction_id": "TXN-00042",
+      "transaction_date": "2025-01-23",
+      "product": "Camera DSLR",
+      "region": "",
+      "channel": "Reseller",
+      "customer_segment": "Premium",
+      "quantity": 5,
+      "unit_price": 12150000.00,
+      "discount_pct": 12.0,
+      "total_amount": 53460000.00,
+      "is_fraud_suspect": 0
+    },
+    {
+      "transaction_id": "TXN-00099",
+      "transaction_date": "2025-02-15",
+      "product": "Gaming Console",
+      "region": "Jakarta",
+      "channel": "Marketplace B",
+      "customer_segment": "Regular",
+      "quantity": 1,
+      "unit_price": 6485000.00,
+      "discount_pct": 0,
+      "total_amount": 38910000.00,
+      "is_fraud_suspect": 1
+    }
+  ],
+  "meta": {
+    "name": "ecommerce_transactions",
+    "source": "csv",
+    "uploadedAt": "2026-05-07T13:45:00.000Z"
+  }
+}

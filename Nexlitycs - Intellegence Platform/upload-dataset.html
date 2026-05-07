@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Upload Dataset — Nexlytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#060816;
+    --bg-2:#0B1023;
+    --card:#11182D;
+    --card-2:#161E36;
+    --border:#1E293B;
+    --border-soft:rgba(255,255,255,.06);
+    --text:#FFFFFF;
+    --text-2:#A1A1AA;
+    --primary:#7B4DFF;
+    --violet:#A855F7;
+    --blue:#3B82F6;
+    --green:#10B981;
+    --orange:#F59E0B;
+    --red:#EF4444;
+    --grad-primary:linear-gradient(135deg,#7B4DFF 0%,#3B82F6 100%);
+    --grad-button:linear-gradient(90deg,#A855F7 0%,#3B82F6 100%);
+  }
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Ambient glow */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(800px 600px at 80% 0%,rgba(123,77,255,.08),transparent 60%),
+      radial-gradient(900px 700px at 0% 100%,rgba(59,130,246,.06),transparent 60%);
+  }
+
+  /* App grid — full dashboard-consistent layout (match dashboard exact dimensions) */
+  .app{
+    display:grid;
+    grid-template-columns:260px 1fr 300px;
+    grid-template-rows:120px 1fr 44px;
+    grid-template-areas:
+      "brand topbar topbar"
+      "journey center dock"
+      "activity activity activity";
+    height:100vh;width:100vw;
+  }
+
+  /* ===== BRAND BLOCK ===== */
+  .brand{
+    grid-area:brand;
+    display:grid;place-items:center;
+    background:var(--bg-2);
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:6px 14px;overflow:hidden;
+  }
+  .brand img{max-width:100%;max-height:104px;width:auto;height:auto;object-fit:contain;display:block;mix-blend-mode:lighten;image-rendering:-webkit-optimize-contrast}
+
+  /* ===== TOPBAR (consistent with dashboard) ===== */
+  .topbar{
+    grid-area:topbar;
+    display:grid;grid-template-columns:1fr auto;align-items:center;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    padding:0 22px;
+  }
+  .top-center{display:flex;align-items:center;gap:10px;height:100%}
+  .pill{
+    height:36px;padding:0 13px;display:inline-flex;align-items:center;gap:7px;
+    background:var(--card);border:1px solid var(--border);border-radius:9px;
+    color:#fff;font-size:12.5px;font-family:inherit;cursor:pointer;transition:.15s;
+  }
+  .pill:hover{background:var(--card-2);border-color:rgba(168,85,247,.3)}
+  .pill svg{width:13px;height:13px;color:var(--text-2)}
+  .pill .chev{margin-left:3px;color:var(--text-2)}
+  .search-bar{
+    flex:1;height:36px;display:flex;align-items:center;gap:9px;
+    background:var(--card);border:1px solid var(--border);border-radius:9px;
+    padding:0 13px;color:var(--text-2);max-width:480px;
+  }
+  .search-bar svg{width:13px;height:13px}
+  .search-bar input{
+    flex:1;background:transparent;border:0;outline:0;color:#fff;
+    font-family:inherit;font-size:12.5px;
+  }
+  .kbd{
+    font-family:'JetBrains Mono','Inter',monospace;font-size:10px;
+    padding:2px 6px;border:1px solid var(--border);border-radius:4px;
+    color:var(--text-2);background:rgba(255,255,255,.03);
+  }
+  .top-right{display:flex;align-items:center;gap:10px;padding-left:14px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 12px;border-radius:8px;
+    background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.30);
+    color:#34d399;font-weight:600;font-size:11.5px;letter-spacing:.4px;
+  }
+  .dot-live{
+    width:7px;height:7px;border-radius:50%;background:#10B981;
+    box-shadow:0 0 0 0 rgba(16,185,129,.7);
+    animation:dotPulse 1.6s infinite;
+  }
+  @keyframes dotPulse{
+    0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}
+    70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}
+    100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+  }
+  .tier-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px;border-radius:8px;
+    background:linear-gradient(90deg,rgba(123,77,255,.14),rgba(59,130,246,.10));
+    border:1px solid rgba(123,77,255,.32);
+    color:#C4B5FD;font-size:12px;font-weight:600;
+  }
+  .tier-badge .free{color:#10B981;font-weight:700}
+  .icon-btn{
+    width:38px;height:38px;border-radius:9px;
+    background:var(--card);border:1px solid var(--border);
+    display:grid;place-items:center;cursor:pointer;color:var(--text-2);
+    transition:.15s;position:relative;
+  }
+  .icon-btn:hover{color:#fff;background:var(--card-2)}
+  .icon-btn svg{width:16px;height:16px}
+  .icon-btn .badge{
+    position:absolute;top:-4px;right:-4px;
+    background:#EF4444;color:#fff;font-size:10px;font-weight:700;
+    width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--bg);
+  }
+  .avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,#A855F7,#3B82F6);
+    display:grid;place-items:center;color:#0a0e17;font-weight:700;font-size:13px;
+  }
+
+  /* ===== DATASET JOURNEY (left panel) — compact ===== */
+  .journey{
+    grid-area:journey;
+    background:var(--bg-2);
+    border-right:1px solid var(--border);
+    overflow-y:auto;padding:18px 16px;
+    display:flex;flex-direction:column;
+  }
+  .journey h2{
+    font-size:13px;font-weight:800;letter-spacing:1.2px;
+    text-transform:uppercase;margin-bottom:5px;text-align:center;
+    background:linear-gradient(135deg,#A855F7 0%,#3B82F6 50%,#00E5FF 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .journey p.intro{
+    font-size:11px;color:var(--text-2);margin-bottom:16px;line-height:1.5;
+    text-align:justify;text-justify:inter-word;hyphens:auto;
+  }
+  .journey-list{gap:10px}
+  .journey-list::before{left:14px;top:14px;bottom:14px}
+  .j-item{padding:10px 11px;gap:10px;grid-template-columns:28px 1fr;border-radius:11px}
+  .j-num{width:28px;height:28px;font-size:12px}
+  .j-info .ttl{font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+  .j-info .desc{font-size:10.5px;line-height:1.5;margin-top:2px;text-align:justify;text-justify:inter-word;hyphens:auto}
+  .j-info .stat{font-size:9.5px;margin-top:4px}
+  /* Justify all card text content uniformly */
+  .stat-card .sub,.insight-card .text-body,.recent-empty,.us-row span{text-align:justify}
+  .ins-body,.tagline-body,.tagline-cta{text-align:justify;text-justify:inter-word;hyphens:auto}
+  .journey-tagline{
+    margin-top:auto;padding-top:24px;
+    border-top:1px solid var(--border);
+    margin-left:-22px;margin-right:-22px;
+    padding-left:22px;padding-right:22px;
+  }
+  .journey-tagline-card{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:16px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(123,77,255,.14),rgba(59,130,246,.08));
+    border:1px solid rgba(123,77,255,.30);
+    box-shadow:0 0 24px rgba(123,77,255,.10);
+    position:relative;overflow:hidden;
+  }
+  .journey-tagline-card::before{
+    content:'';position:absolute;top:-30px;right:-30px;
+    width:80px;height:80px;border-radius:50%;
+    background:radial-gradient(circle,rgba(168,85,247,.25),transparent 70%);
+    pointer-events:none;
+  }
+  .tagline-icon{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    background:linear-gradient(135deg,#7B4DFF,#3B82F6);
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 0 16px rgba(123,77,255,.4);
+    position:relative;z-index:1;
+  }
+  .tagline-icon svg{width:18px;height:18px}
+  .tagline-content{flex:1;position:relative;z-index:1}
+  .tagline-title{
+    font-size:13px;font-weight:700;color:#fff;
+    letter-spacing:.2px;margin-bottom:6px;line-height:1.3;
+  }
+  .tagline-body{
+    font-size:11.5px;color:#C4B5FD;line-height:1.5;
+    margin-bottom:6px;
+    text-align:justify;text-justify:inter-word;hyphens:auto;
+  }
+  .tagline-cta{
+    font-size:11px;color:#A1A1AA;line-height:1.5;font-style:italic;
+    text-align:justify;text-justify:inter-word;hyphens:auto;
+  }
+  .journey h2{
+    font-size:13px;font-weight:700;letter-spacing:1.2px;
+    color:var(--text-2);text-transform:uppercase;margin-bottom:6px;
+  }
+  .journey p.intro{font-size:12px;color:var(--text-2);margin-bottom:22px;line-height:1.5}
+  .journey-list{display:flex;flex-direction:column;gap:14px;position:relative}
+  .journey-list::before{
+    content:'';position:absolute;left:18px;top:18px;bottom:18px;
+    width:2px;background:linear-gradient(180deg,var(--primary),rgba(123,77,255,.15));
+    z-index:0;
+  }
+  .j-item{
+    display:grid;grid-template-columns:36px 1fr;gap:14px;
+    padding:14px;border-radius:14px;
+    background:var(--card);border:1px solid var(--border);
+    position:relative;z-index:1;transition:.2s;cursor:pointer;
+  }
+  .j-item.active{
+    background:linear-gradient(135deg,rgba(123,77,255,.18),rgba(59,130,246,.08));
+    border-color:rgba(123,77,255,.4);
+    box-shadow:0 0 24px rgba(123,77,255,.18);
+  }
+  .j-item.locked{opacity:.55;cursor:not-allowed}
+  .j-num{
+    width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    color:var(--text-2);font-weight:700;font-size:14px;
+    transition:.2s;
+  }
+  .j-item.active .j-num{
+    background:var(--grad-primary);border-color:transparent;color:#fff;
+    box-shadow:0 0 16px rgba(123,77,255,.5);
+  }
+  .j-item.done .j-num{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.4);color:#10B981}
+  .j-item.done .j-num::before{content:'✓';font-size:14px}
+  .j-info .ttl{font-size:14px;font-weight:700;color:#fff}
+  .j-info .desc{font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.5}
+  .j-info .stat{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.4px}
+  .j-stat-active{color:#A855F7}
+  .j-stat-done{color:#10B981}
+  .j-stat-pending{color:#A1A1AA}
+
+  /* ===== CENTER WORKSPACE ===== */
+  .center{
+    grid-area:center;
+    overflow-y:auto;padding:24px 28px;
+    background:var(--bg);
+  }
+  .center::-webkit-scrollbar{width:8px}
+  .center::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+
+  .stage-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .stage-head h2{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px}
+  .stage-head p{font-size:13px;color:var(--text-2);margin-top:3px}
+
+  /* Dataset name selector + stats */
+  .ds-selector{
+    display:flex;align-items:center;gap:14px;
+    padding:10px 14px;border-radius:12px;
+    background:var(--card);border:1px solid var(--border);
+  }
+  .ds-name-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 12px;border-radius:8px;
+    background:linear-gradient(90deg,rgba(123,77,255,.18),rgba(59,130,246,.10));
+    border:1px solid rgba(123,77,255,.4);
+    color:#fff;font-size:12.5px;font-weight:600;
+  }
+  .ds-name-pill svg{width:13px;height:13px;color:#A855F7}
+  .ds-stat{display:flex;flex-direction:column;font-size:10.5px;color:var(--text-2)}
+  .ds-stat b{color:#fff;font-size:13px;font-weight:700;letter-spacing:-.2px}
+
+  /* Card base */
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:22px;
+    box-shadow:0 0 24px rgba(123,77,255,.04);
+  }
+  .card-title{
+    font-size:15px;font-weight:600;color:#fff;
+    display:flex;align-items:center;gap:8px;margin-bottom:14px;
+  }
+  .card-title svg{width:16px;height:16px;color:#A855F7}
+
+  /* Upload row — 70/30 split (Upload Dataset 70%, Upload Status 30%) */
+  .upload-row{display:grid;grid-template-columns:7fr 3fr;gap:12px;margin-top:16px}
+  .upload-status-side{padding:18px}
+  .upload-status-side .card-title{font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+
+  /* Card title uppercase enforcement */
+  .card-title{text-transform:uppercase;letter-spacing:.6px;font-size:14px}
+
+  /* Stage head titles uppercase */
+  .stage-head h2{text-transform:uppercase;letter-spacing:.4px}
+
+  /* Drop zone */
+  .drop-zone{
+    margin-top:16px;
+    border:2px dashed rgba(123,77,255,.4);
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(123,77,255,.08),rgba(59,130,246,.04));
+    padding:30px 20px;text-align:center;cursor:pointer;
+    transition:.2s;position:relative;
+  }
+  .drop-zone:hover,.drop-zone.dragover{
+    border-color:#A855F7;background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(59,130,246,.08));
+    box-shadow:0 0 32px rgba(168,85,247,.15);
+  }
+  .drop-icon{
+    width:56px;height:56px;border-radius:14px;margin:0 auto 12px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#7B4DFF,#3B82F6);
+    box-shadow:0 0 24px rgba(123,77,255,.4);
+  }
+  .drop-icon svg{width:26px;height:26px;color:#fff}
+  .drop-zone h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:4px}
+  .drop-zone p{font-size:12px;color:var(--text-2);margin-bottom:14px}
+  .btn-pick{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:10px 22px;border-radius:9px;
+    background:var(--grad-button);color:#fff;
+    font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;
+    border:0;box-shadow:0 6px 18px rgba(123,77,255,.32);transition:.18s;
+  }
+  .btn-pick:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(123,77,255,.4)}
+  .btn-pick svg{width:13px;height:13px}
+
+  .drop-cloud{
+    display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;
+  }
+  .cloud-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border-radius:8px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    color:var(--text-2);font-size:11.5px;font-weight:500;cursor:pointer;
+    transition:.15s;
+  }
+  .cloud-btn:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(168,85,247,.3)}
+  .cloud-btn svg{width:13px;height:13px}
+
+  /* Preview Data Table */
+  .preview-table-wrap{
+    margin-top:8px;border-radius:12px;overflow:hidden;
+    border:1px solid var(--border);max-height:280px;overflow-y:auto;
+  }
+  .preview-table{
+    width:100%;border-collapse:collapse;font-size:12px;
+  }
+  .preview-table thead{
+    position:sticky;top:0;background:var(--card-2);z-index:1;
+  }
+  .preview-table th{
+    text-align:left;padding:10px 12px;font-weight:600;color:#fff;
+    border-bottom:1px solid var(--border);font-size:11.5px;
+  }
+  .col-type-badge{
+    display:inline-block;padding:1px 6px;margin-left:6px;
+    border-radius:4px;font-size:9.5px;font-weight:700;letter-spacing:.4px;
+  }
+  .col-type-badge.numeric{background:rgba(59,130,246,.18);color:#60a5fa}
+  .col-type-badge.text{background:rgba(168,85,247,.18);color:#c4b5fd}
+  .col-type-badge.date{background:rgba(16,185,129,.18);color:#34d399}
+  .col-type-badge.id{background:rgba(245,158,11,.18);color:#fbbf24}
+  .preview-table td{
+    padding:8px 12px;border-bottom:1px solid var(--border);
+    color:var(--text-2);font-variant-numeric:tabular-nums;
+  }
+  .preview-table tr:hover td{background:rgba(255,255,255,.02)}
+
+  /* Summary stat cards — 5 columns layout */
+  .summary-grid-5{
+    display:grid;grid-template-columns:repeat(4,1fr) 240px;gap:10px;margin-top:14px;
+  }
+  .summary-grid{
+    display:grid;grid-template-columns:1fr 1fr 280px;gap:12px;margin-top:16px;
+  }
+  .stat-card{
+    background:var(--card-2);border:1px solid var(--border);
+    border-radius:14px;padding:16px;
+  }
+  .stat-card .lbl{font-size:10px;font-weight:600;color:var(--text-2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+  .stat-card .val{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .stat-card .sub{font-size:10.5px;color:var(--text-2);margin-top:2px}
+  .stat-card.donut{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}
+  .stat-card.donut .donut-wrap{position:relative;width:90px;height:90px}
+  .stat-card.donut canvas{display:block;width:100%!important;height:100%!important}
+  .donut-legend{display:flex;flex-direction:column;gap:5px;font-size:11px}
+  .donut-legend .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .donut-legend .row .lbl-row{display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+  .donut-legend .row .sw{width:8px;height:8px;border-radius:2px}
+  .donut-legend .row .v{color:#fff;font-weight:700}
+
+  .insight-card{
+    margin-top:14px;
+    background:linear-gradient(135deg,rgba(123,77,255,.14),rgba(59,130,246,.06));
+    border:1px solid rgba(123,77,255,.32);border-radius:14px;padding:14px 16px;
+    display:flex;align-items:flex-start;gap:12px;
+  }
+  .insight-card .ic{
+    width:36px;height:36px;border-radius:10px;flex-shrink:0;
+    background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.35);
+    display:grid;place-items:center;color:#A855F7;
+  }
+  .insight-card .ic svg{width:16px;height:16px}
+  .insight-card .text{flex:1}
+  .insight-card .text-title{font-size:12.5px;font-weight:700;color:#C4B5FD;margin-bottom:3px;letter-spacing:.3px}
+  .insight-card .text-body{font-size:13px;color:#fff;line-height:1.55}
+
+  /* Three-pillar dropdown layout (Target / Feature / Nexa Insights) */
+  .three-pillar{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;
+  }
+  .pillar{position:relative}
+  .pillar-label{
+    font-size:10.5px;font-weight:600;letter-spacing:.5px;color:var(--text-2);
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  .pillar-trigger{
+    width:100%;display:flex;align-items:center;gap:9px;
+    padding:11px 14px;border-radius:11px;
+    background:var(--card-2);border:1px solid var(--border);
+    color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:.15s;text-align:left;
+  }
+  .pillar-trigger:hover{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.08)}
+  .pillar-trigger.open{
+    border-color:rgba(168,85,247,.5);
+    background:linear-gradient(90deg,rgba(168,85,247,.14),rgba(59,130,246,.08));
+    box-shadow:0 0 16px rgba(168,85,247,.18);
+  }
+  .pillar-trigger .p-color{
+    width:10px;height:10px;border-radius:50%;
+    box-shadow:0 0 8px currentColor;flex-shrink:0;
+  }
+  .pillar-trigger .p-name{flex:1;font-family:'JetBrains Mono','Inter',monospace;font-size:13px;color:#fff;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .pillar-trigger .rec-mini{
+    padding:2px 7px;border-radius:5px;font-size:9.5px;font-weight:700;letter-spacing:.4px;
+    background:rgba(168,85,247,.22);color:#C4B5FD;flex-shrink:0;
+  }
+  .pillar-trigger .p-chev{width:14px;height:14px;color:var(--text-2);transition:.2s;flex-shrink:0}
+  .pillar-trigger.open .p-chev{transform:rotate(180deg);color:#A855F7}
+  .pillar-list{
+    display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;
+    background:rgba(11,16,35,.96);backdrop-filter:blur(16px);
+    border:1px solid rgba(168,85,247,.32);border-radius:12px;
+    box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 24px rgba(168,85,247,.10);
+    max-height:280px;overflow-y:auto;padding:6px;
+  }
+  .pillar-list.show{display:block;animation:fadeDown .2s ease}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .pillar-item{
+    display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;
+    padding:8px 10px;border-radius:8px;cursor:pointer;transition:.12s;
+    font-size:12px;color:#fff;
+  }
+  .pillar-item:hover{background:rgba(168,85,247,.10)}
+  .pillar-item.active{background:linear-gradient(90deg,rgba(168,85,247,.18),rgba(59,130,246,.10));border:1px solid rgba(168,85,247,.32)}
+  .pillar-item .rank{
+    width:22px;height:22px;border-radius:50%;
+    background:rgba(255,255,255,.06);color:var(--text-2);
+    display:grid;place-items:center;font-size:10px;font-weight:700;
+  }
+  .pillar-item.active .rank{background:var(--grad-button);color:#fff}
+  .pillar-item .pi-name{
+    font-family:'JetBrains Mono','Inter',monospace;font-weight:600;
+    text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  }
+  .pillar-item .pi-score{
+    font-size:10.5px;color:#10B981;font-weight:700;
+    background:rgba(16,185,129,.15);padding:2px 7px;border-radius:5px;
+  }
+  .pillar-item .pi-score.mid{color:#F59E0B;background:rgba(245,158,11,.15)}
+  .pillar-item .pi-score.low{color:#A1A1AA;background:rgba(255,255,255,.06)}
+  .pillar-item .pi-x{color:#EF4444;font-weight:700;cursor:pointer;padding:0 6px}
+  .pillar-item .pi-meta{font-size:10.5px;color:var(--text-2)}
+
+  /* Threshold info & mode row */
+  .mode-row{
+    display:flex;align-items:center;gap:10px;margin-top:14px;
+    padding:12px 14px;border-radius:11px;
+    background:var(--card-2);border:1px solid var(--border);
+  }
+  .mode-row .toggle-btn{padding:8px 14px;font-size:12px}
+  .mode-row .toggle-btn svg{width:13px;height:13px;margin-right:4px;vertical-align:middle}
+  .threshold-info{
+    margin-left:auto;font-size:11.5px;color:var(--text-2);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .threshold-info b{color:#A855F7;font-weight:700}
+
+  /* Pagination */
+  .preview-pagination{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px;background:var(--card-2);
+    border-top:1px solid var(--border);
+    border-bottom-left-radius:12px;border-bottom-right-radius:12px;
+  }
+  .pgn-info{font-size:11.5px;color:var(--text-2)}
+  .pgn-controls{display:flex;align-items:center;gap:4px}
+  .pgn-btn{
+    min-width:30px;height:30px;padding:0 8px;
+    background:var(--card);border:1px solid var(--border);
+    color:#fff;font-family:inherit;font-size:12px;font-weight:600;
+    cursor:pointer;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+    transition:.12s;
+  }
+  .pgn-btn:hover:not(:disabled){background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.4);color:#A855F7}
+  .pgn-btn.active{background:var(--grad-button);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(123,77,255,.3)}
+  .pgn-btn:disabled{opacity:.4;cursor:not-allowed}
+  .pgn-btn svg{width:13px;height:13px}
+  .pgn-ellipsis{color:var(--text-2);padding:0 4px;font-weight:600}
+
+  /* Target Detection block (legacy retained for compat) */
+  .target-block{
+    margin-top:14px;display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:stretch;
+  }
+  .target-card{
+    background:var(--card-2);border:1px solid var(--border);
+    border-radius:14px;padding:14px 16px;
+  }
+  .target-card .ttl{font-size:11px;font-weight:700;color:var(--text-2);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .target-card .ttl svg{width:13px;height:13px}
+  .target-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:10px;
+    background:linear-gradient(90deg,rgba(123,77,255,.22),rgba(59,130,246,.14));
+    border:1px solid rgba(123,77,255,.45);
+    box-shadow:0 0 16px rgba(123,77,255,.18);
+  }
+  .target-pill .col-name{color:#fff;font-weight:700;font-size:14px;font-family:'JetBrains Mono','Inter',monospace}
+  .target-pill .rec-badge{
+    padding:2px 7px;border-radius:5px;
+    background:rgba(168,85,247,.25);color:#C4B5FD;
+    font-size:10px;font-weight:700;letter-spacing:.4px;
+  }
+  .feature-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .feat-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 10px;border-radius:7px;
+    background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.3);
+    color:#93C5FD;font-size:11.5px;font-weight:600;font-family:'JetBrains Mono','Inter',monospace;
+  }
+  .feat-chip .x{cursor:pointer;opacity:.6;font-weight:700}
+  .feat-chip .x:hover{opacity:1;color:#EF4444}
+
+  .target-actions{
+    display:flex;flex-direction:column;gap:8px;justify-content:center;
+  }
+  .toggle-btn{
+    padding:10px 14px;border-radius:9px;cursor:pointer;
+    font-family:inherit;font-size:12.5px;font-weight:600;
+    border:1px solid var(--border);transition:.15s;text-align:center;
+    background:var(--card);color:var(--text-2);
+  }
+  .toggle-btn.active{
+    background:var(--grad-button);color:#fff;border-color:transparent;
+    box-shadow:0 6px 16px rgba(123,77,255,.3);
+  }
+  .toggle-btn:hover:not(.active){background:var(--card-2);color:#fff}
+
+  /* Footer actions */
+  .stage-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:24px;padding-top:18px;border-top:1px solid var(--border);
+  }
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:14px 24px;border-radius:10px;
+    background:var(--card);border:1px solid var(--border);
+    color:#fff;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;
+    transition:.15s;
+  }
+  .btn-secondary:hover{background:var(--card-2);border-color:rgba(168,85,247,.3)}
+  .btn-secondary svg{width:14px;height:14px}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:10px;
+    background:var(--grad-button);color:#fff;
+    font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;
+    border:0;box-shadow:0 8px 24px rgba(123,77,255,.32);transition:.18s;
+  }
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(123,77,255,.4)}
+  .btn-primary svg{width:14px;height:14px}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* ===== GLOBAL DOCK (right panel) — consistent with dashboard ===== */
+  .dock{
+    grid-area:dock;
+    background:var(--bg-2);
+    border-left:1px solid var(--border);
+    overflow-y:auto;padding:16px 14px 18px;
+  }
+  .dock::-webkit-scrollbar{width:6px}
+  .dock::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:3px}
+  .dock-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:14px;padding:0 4px;
+  }
+  .dock-head h3{font-size:13px;font-weight:700;letter-spacing:.4px;color:#fff}
+  .dock-section{margin-bottom:18px}
+  .ds-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:10px;padding:0 4px;
+  }
+  .ds-head .l{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--text-2);text-transform:uppercase}
+  .ds-head .l svg{width:13px;height:13px}
+  .ds-head .ic{color:var(--text-2);font-size:11px;cursor:pointer}
+  .ds-head .ic:hover{color:#A855F7}
+
+  /* Upload Status card */
+  .upload-status-card{
+    background:linear-gradient(135deg,rgba(123,77,255,.08),rgba(59,130,246,.04));
+    border:1px solid rgba(123,77,255,.22);
+    border-radius:12px;padding:12px;
+  }
+  .us-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-2);margin-bottom:5px}
+  .us-row b{color:#fff;font-weight:700;font-size:12px;letter-spacing:-.1px}
+  .us-bar{
+    height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin:8px 0;
+  }
+  .us-bar div{height:100%;background:var(--grad-button);border-radius:3px;transition:width .3s ease}
+  .us-tier{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .us-tier-label{font-size:10px;font-weight:700;letter-spacing:.5px;color:#10B981;background:rgba(16,185,129,.12);padding:2px 8px;border-radius:5px}
+  .us-upgrade{font-size:11px;color:#A855F7;font-weight:600;text-decoration:none}
+  .us-upgrade:hover{color:#C4B5FD}
+
+  /* Recent Datasets */
+  .recent-list{display:flex;flex-direction:column;gap:6px}
+  .recent-empty{
+    font-size:11px;color:var(--text-2);font-style:italic;
+    padding:10px;border:1px dashed var(--border);border-radius:8px;text-align:center;
+  }
+  .recent-item{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 10px;border-radius:8px;
+    background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.15s;
+  }
+  .recent-item:hover{background:var(--card-2);border-color:rgba(168,85,247,.3)}
+  .recent-item .ric{width:26px;height:26px;border-radius:6px;background:rgba(168,85,247,.15);display:grid;place-items:center;flex-shrink:0;color:#A855F7}
+  .recent-item .ric svg{width:13px;height:13px}
+  .recent-item .rn{flex:1;font-size:11.5px;color:#fff;font-weight:600;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .recent-item .rt{font-size:10px;color:var(--text-2)}
+
+  /* Dock market rows */
+  .dock-row{
+    display:grid;grid-template-columns:18px 70px 1fr auto 28px;
+    gap:7px;align-items:center;padding:6px 4px;border-radius:6px;
+    font-size:11.5px;cursor:pointer;
+  }
+  .dock-row:hover{background:rgba(255,255,255,.03)}
+  .dr-flag{width:18px;height:13px;font-size:11px;display:grid;place-items:center;flex-shrink:0}
+  .dr-name{font-weight:600;color:#fff;font-size:11.5px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .dr-px{font-size:11px;color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  .dr-chg{font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:2px}
+  .dr-chg.up{color:#10B981}
+  .dr-chg.dn{color:#EF4444}
+  .mini{width:30px;height:14px}
+  .dr-cicon{
+    width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    font-weight:700;font-size:9px;color:#0a0e17;flex-shrink:0;
+  }
+  .dr-cicon.btc{background:#F7931A}
+  .dr-cicon.eth{background:#627EEA;color:#fff}
+  .dr-cicon.sol{background:linear-gradient(135deg,#9945FF,#14F195);color:#fff}
+
+  /* Quick Navigation */
+  .quicknav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .qn{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;
+    cursor:pointer;transition:.15s;text-decoration:none;color:var(--text-2);
+  }
+  .qn:hover{border-color:rgba(168,85,247,.4);background:var(--card-2);color:#fff}
+  .qn.active{border-color:rgba(168,85,247,.55);background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(59,130,246,.08));color:#fff}
+  .qn svg{width:16px;height:16px;color:#A855F7}
+  .qn span{font-size:10px;text-align:center;font-weight:500}
+
+  /* Communications */
+  .comm-row{
+    display:flex;align-items:center;gap:9px;padding:8px 8px;border-radius:8px;
+    background:var(--card);border:1px solid var(--border);margin-top:7px;cursor:pointer;transition:.15s;
+  }
+  .comm-row:hover{background:var(--card-2)}
+  .comm-row .ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+  .comm-row .ic svg{width:13px;height:13px}
+  .comm-row .ic.email{background:rgba(245,158,11,.15);color:#fbbf24}
+  .comm-row .ic.zoom{background:rgba(59,130,246,.15);color:#60a5fa}
+  .comm-row .ic.ai{background:rgba(168,85,247,.15);color:#a78bfa}
+  .comm-row .lbl{flex:1;font-size:12px;color:#fff;font-weight:500}
+  .pillc{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+  .pillc.num{background:rgba(245,158,11,.18);color:#fbbf24}
+  .pillc.live{background:rgba(16,185,129,.15);color:#34d399;display:inline-flex;align-items:center;gap:4px}
+  .pillc.new{background:rgba(168,85,247,.18);color:#C4B5FD}
+  .pillc.live::before{content:'';width:6px;height:6px;border-radius:50%;background:#10B981;animation:dotPulse 1.6s infinite}
+
+  /* ===== LIVE ACTIVITY (bottom bar) ===== */
+  .activity{
+    grid-area:activity;
+    border-top:1px solid var(--border);background:var(--bg-2);
+    display:flex;align-items:center;padding:0 22px;gap:16px;overflow:hidden;
+  }
+  .activity-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#34d399;letter-spacing:.6px;flex-shrink:0}
+  .activity-track{flex:1;overflow:hidden;position:relative;height:44px}
+  .activity-list{
+    display:flex;align-items:center;gap:24px;height:100%;
+    animation:actScroll 40s linear infinite;white-space:nowrap;
+  }
+  .activity-list:hover{animation-play-state:paused}
+  @keyframes actScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ai-item{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+  .ai-item .ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center}
+  .ai-item .ic svg{width:13px;height:13px}
+  .ai-item.upl .ic{background:rgba(168,85,247,.15);color:#a78bfa}
+  .ai-item.det .ic{background:rgba(59,130,246,.15);color:#60a5fa}
+  .ai-item.ok .ic{background:rgba(16,185,129,.15);color:#34d399}
+  .ai-item.warn .ic{background:rgba(245,158,11,.15);color:#fbbf24}
+  .ai-item.eml .ic{background:rgba(245,158,11,.15);color:#fbbf24}
+  .ai-item .name{color:#fff;font-weight:500}
+  .ai-item .time{color:var(--text-2);font-size:11px;margin-left:4px}
+  .activity-link{display:inline-flex;align-items:center;gap:5px;color:#A855F7;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}
+  .activity-link svg{width:13px;height:13px}
+
+  /* ===== PREVIEW TABLE — horizontal scroll grab cursor + View All Columns ===== */
+  .preview-actions{
+    display:flex;align-items:center;gap:8px;margin-left:auto;
+  }
+  .btn-view-cols{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 11px;border-radius:7px;
+    background:var(--card-2);border:1px solid var(--border);
+    color:#fff;font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;
+  }
+  .btn-view-cols:hover{background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.4);color:#C4B5FD}
+  .btn-view-cols svg{width:13px;height:13px}
+  .preview-table-wrap{cursor:grab;user-select:none}
+  .preview-table-wrap.grabbing{cursor:grabbing}
+  .preview-table{min-width:max-content}
+
+  /* Modal All Columns */
+  .col-modal{
+    position:fixed;inset:0;z-index:200;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(2,8,20,.78);backdrop-filter:blur(8px);
+  }
+  .col-modal.show{display:flex}
+  .col-modal-card{
+    width:90%;max-width:760px;max-height:80vh;
+    background:var(--bg-2);border:1px solid var(--border);
+    border-radius:16px;padding:20px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .col-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .col-modal-head h3{font-size:16px;font-weight:700;color:#fff}
+  .col-modal-close{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+    background:var(--card);color:var(--text-2);cursor:pointer;display:grid;place-items:center;
+  }
+  .col-modal-close svg{width:14px;height:14px}
+  .col-modal-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  .col-row{
+    display:grid;grid-template-columns:24px 1fr 80px 70px 70px;gap:10px;
+    align-items:center;padding:9px 12px;border-radius:8px;
+    background:var(--card);border:1px solid var(--border);font-size:12px;
+  }
+  .col-row .idx{color:var(--text-2);font-size:10.5px;font-weight:700}
+  .col-row .nm{color:#fff;font-weight:600;font-family:'JetBrains Mono','Inter',monospace;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .col-row .meta{font-size:10.5px;color:var(--text-2);text-align:right}
+  .col-row .meta b{color:#fff}
+
+  /* Old explain CSS retained but unused — minimized to avoid conflicts */
+  .explain{display:none}
+
+  /* Nexa's Analytical Insights sections (inside pillar dropdown) */
+  .ins-section{padding:10px 12px;border-bottom:1px solid var(--border)}
+  .ins-section:last-child{border-bottom:0}
+  .ins-label{
+    font-size:10px;font-weight:700;letter-spacing:.5px;
+    text-transform:uppercase;margin-bottom:5px;
+  }
+  .ins-body{font-size:11.5px;color:#fff;line-height:1.55}
+  .ins-body b{color:#fff;font-weight:700}
+  /* Make pillar-list wider for Nexa's Analytical Insights so 8 sections fit comfortably */
+  #listInsight{min-width:380px;right:0;left:auto;max-height:420px;padding:0}
+  #insightSections{overflow-y:auto;max-height:360px;padding:6px}
+
+  /* Nexa's Analytical Insights — prominent BLUE styling with lightbulb glow */
+  .pillar-insight .pillar-label{
+    font-size:11.5px;font-weight:700;color:#3B82F6;
+    letter-spacing:.4px;
+  }
+  .pillar-trigger.insight-trigger{
+    background:linear-gradient(90deg,rgba(59,130,246,.16),rgba(168,85,247,.08));
+    border:1px solid rgba(59,130,246,.45);
+    box-shadow:0 0 14px rgba(59,130,246,.2);
+  }
+  .pillar-trigger.insight-trigger:hover{
+    background:linear-gradient(90deg,rgba(59,130,246,.24),rgba(168,85,247,.12));
+    border-color:#3B82F6;
+    box-shadow:0 0 22px rgba(59,130,246,.32);
+  }
+  .pillar-trigger.insight-trigger.open{
+    background:linear-gradient(90deg,rgba(59,130,246,.30),rgba(168,85,247,.18));
+    border-color:#60A5FA;
+    box-shadow:0 0 26px rgba(96,165,250,.4);
+  }
+  .pillar-trigger.insight-trigger .p-bulb{
+    width:16px;height:16px;color:#60A5FA;flex-shrink:0;
+    filter:drop-shadow(0 0 6px rgba(96,165,250,.8));
+    animation:bulbPulse 2.4s infinite ease-in-out;
+  }
+  @keyframes bulbPulse{
+    0%,100%{filter:drop-shadow(0 0 4px rgba(96,165,250,.6))}
+    50%{filter:drop-shadow(0 0 12px rgba(96,165,250,1)) drop-shadow(0 0 18px rgba(59,130,246,.5))}
+  }
+  .pillar-trigger.insight-trigger .p-name{
+    font-size:14px;font-weight:700;color:#fff;
+    letter-spacing:-.1px;
+  }
+  .pillar-trigger.insight-trigger .insight-rec{
+    background:linear-gradient(90deg,rgba(59,130,246,.30),rgba(168,85,247,.20));
+    border:1px solid rgba(96,165,250,.5);
+    color:#93C5FD;font-weight:700;font-size:10px;
+  }
+
+  /* Insight list head with fullscreen button */
+  .insight-list-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px;
+    background:linear-gradient(90deg,rgba(59,130,246,.15),rgba(168,85,247,.08));
+    border-bottom:1px solid rgba(59,130,246,.25);
+    border-radius:11px 11px 0 0;
+    position:sticky;top:0;z-index:2;
+    backdrop-filter:blur(14px);
+  }
+  .ilh-title{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:700;color:#60A5FA;letter-spacing:.3px;
+  }
+  .ilh-title svg{width:14px;height:14px;filter:drop-shadow(0 0 6px rgba(96,165,250,.6))}
+  .ilh-fullscreen{
+    width:30px;height:30px;border-radius:7px;
+    background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);
+    color:#60A5FA;cursor:pointer;display:grid;place-items:center;transition:.15s;
+  }
+  .ilh-fullscreen:hover{background:rgba(59,130,246,.28);box-shadow:0 0 14px rgba(96,165,250,.4)}
+  .ilh-fullscreen svg{width:14px;height:14px}
+
+  /* Insight section colored typography (within dropdown + fullscreen) */
+  .ins-section{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .ins-section:last-child{border-bottom:0}
+  .ins-label{
+    font-size:10.5px;font-weight:800;letter-spacing:.5px;
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  .ins-body{font-size:11.5px;color:#fff;line-height:1.6}
+  .ins-body b{color:#93C5FD;font-weight:700}
+
+  /* ===== Fullscreen Insight Modal ===== */
+  .insight-fs{
+    position:fixed;inset:0;z-index:300;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(2,8,20,.86);backdrop-filter:blur(12px);
+    padding:32px;
+  }
+  .insight-fs.show{display:flex;animation:fsFade .25s ease}
+  @keyframes fsFade{from{opacity:0}to{opacity:1}}
+  .insight-fs-card{
+    width:100%;max-width:1100px;height:100%;max-height:92vh;
+    background:linear-gradient(180deg,#0B1023,#06091A);
+    border:1px solid rgba(59,130,246,.3);
+    border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 80px rgba(59,130,246,.15);
+  }
+  .insight-fs-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;
+    background:linear-gradient(90deg,rgba(59,130,246,.18),rgba(168,85,247,.10));
+    border-bottom:1px solid rgba(59,130,246,.25);
+  }
+  .ifs-title{display:flex;align-items:center;gap:14px}
+  .ifs-ic{
+    width:48px;height:48px;border-radius:14px;
+    background:linear-gradient(135deg,#3B82F6,#A855F7);
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 0 24px rgba(59,130,246,.5);
+  }
+  .ifs-ic svg{width:22px;height:22px;animation:bulbPulse 2.4s infinite ease-in-out}
+  .ifs-eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:1.2px;color:#60A5FA;
+    text-transform:uppercase;margin-bottom:3px;
+  }
+  .ifs-method{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.3px}
+  .insight-fs-close{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 16px;border-radius:9px;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+    color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    transition:.15s;
+  }
+  .insight-fs-close:hover{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#FCA5A5}
+  .insight-fs-close svg{width:14px;height:14px}
+  .insight-fs-body{
+    flex:1;overflow-y:auto;padding:24px 32px;
+  }
+  .insight-fs-body .ins-section{
+    padding:18px 0;font-size:14px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .insight-fs-body .ins-label{font-size:13px;letter-spacing:.6px;margin-bottom:8px}
+  .insight-fs-body .ins-body{font-size:14.5px;line-height:1.7;color:#fff;text-align:justify;text-justify:inter-word}
+  .insight-fs-body .ins-body b{color:#93C5FD;font-weight:700}
+  .explain h2{
+    font-size:13px;font-weight:700;letter-spacing:1.2px;
+    color:var(--text-2);text-transform:uppercase;margin-bottom:6px;
+  }
+  .explain h2 + p{font-size:12px;color:var(--text-2);margin-bottom:18px;line-height:1.5}
+
+  .method-header{
+    background:linear-gradient(135deg,rgba(123,77,255,.20),rgba(59,130,246,.10));
+    border:1px solid rgba(123,77,255,.4);border-radius:14px;
+    padding:14px 16px;margin-bottom:16px;
+    display:flex;align-items:center;gap:12px;
+    box-shadow:0 0 24px rgba(123,77,255,.15);
+  }
+  .method-header .ic{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    background:rgba(168,85,247,.22);display:grid;place-items:center;color:#C4B5FD;
+  }
+  .method-header .ic svg{width:18px;height:18px}
+  .method-header .lbl{font-size:10.5px;color:var(--text-2);letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .method-header .nm{font-size:14px;font-weight:700;color:#fff;margin-top:1px}
+
+  .ex-section{margin-bottom:16px}
+  .ex-title{
+    font-size:11.5px;font-weight:700;letter-spacing:.6px;
+    color:var(--text-2);text-transform:uppercase;
+    display:flex;align-items:center;gap:7px;margin-bottom:8px;
+  }
+  .ex-title svg{width:13px;height:13px}
+  .ex-list{display:flex;flex-direction:column;gap:7px}
+  .ex-item{
+    padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;color:#fff;
+    border-left:2.5px solid;
+  }
+  .ex-item.purple{background:rgba(123,77,255,.10);border-color:#A855F7}
+  .ex-item.blue{background:rgba(59,130,246,.10);border-color:#3B82F6}
+  .ex-item.green{background:rgba(16,185,129,.10);border-color:#10B981}
+  .ex-item.orange{background:rgba(245,158,11,.10);border-color:#F59E0B}
+  .ex-item.red{background:rgba(239,68,68,.10);border-color:#EF4444}
+  .ex-item b{color:#fff;font-weight:700}
+
+  /* Hidden file input */
+  .file-hidden{display:none}
+
+  @media (max-width:1280px){
+    .app{grid-template-columns:280px 1fr 360px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== BRAND BLOCK ===== -->
+  <div class="brand">
+    <img src="LOGO%20FINAL.png" alt="Nexlytics">
+  </div>
+
+  <!-- ===== TOPBAR (consistent with dashboard) ===== -->
+  <header class="topbar">
+    <div class="top-center">
+      <button class="pill"><i data-lucide="globe"></i><span>E-Commerce</span><i data-lucide="chevron-down" class="chev"></i></button>
+      <button class="pill"><i data-lucide="layout-grid"></i><span>Workspace</span><i data-lucide="chevron-down" class="chev"></i></button>
+      <div class="search-bar">
+        <i data-lucide="search"></i>
+        <input placeholder="Search anything..." />
+        <span class="kbd">⌘K</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="tier-badge"><span class="free">●</span>Free · <span id="tierUsage">0 / 5</span></span>
+      <div class="live-chip"><span class="dot-live"></span>LIVE</div>
+      <div class="icon-btn"><i data-lucide="bell"></i><span class="badge">3</span></div>
+      <div class="icon-btn"><i data-lucide="settings"></i></div>
+      <div class="avatar">AS</div>
+    </div>
+  </header>
+
+  <!-- ===== DATASET JOURNEY (LEFT) ===== -->
+  <aside class="journey">
+    <h2>Dataset Journey</h2>
+    <p class="intro">Three-stage transparent pipeline that turns raw data into actionable analytics.</p>
+
+    <div class="journey-list">
+      <div class="j-item active">
+        <div class="j-num">1</div>
+        <div class="j-info">
+          <div class="ttl">DATASET UNDERSTANDING</div>
+          <div class="desc">Upload, preview, and let the system analyze structure to detect target &amp; feature variables.</div>
+          <div class="stat j-stat-active">● IN PROGRESS</div>
+        </div>
+      </div>
+      <div class="j-item locked">
+        <div class="j-num">2</div>
+        <div class="j-info">
+          <div class="ttl">METHOD SELECTION</div>
+          <div class="desc">System recommends an analytical method (regression, classification, forecasting) with full reasoning.</div>
+          <div class="stat j-stat-pending">PENDING</div>
+        </div>
+      </div>
+      <div class="j-item locked">
+        <div class="j-num">3</div>
+        <div class="j-info">
+          <div class="ttl">FINAL ANALYTICS OBJECTIVE</div>
+          <div class="desc">Define the end-goal of analysis. Lock dataset and proceed to Data Pipeline.</div>
+          <div class="stat j-stat-pending">PENDING</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tagline at sidebar bottom -->
+    <div class="journey-tagline">
+      <div class="journey-tagline-card">
+        <div class="tagline-icon"><i data-lucide="graduation-cap"></i></div>
+        <div class="tagline-content">
+          <div class="tagline-title">Learn from Every Step</div>
+          <div class="tagline-body">Nexa doesn't just deliver results. It teaches you the process behind every analysis.</div>
+          <div class="tagline-cta">Understand, learn, and improve your data-driven decisions.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== CENTER WORKSPACE ===== -->
+  <main class="center">
+    <div class="stage-head">
+      <div>
+        <h2>DATASET UNDERSTANDING</h2>
+        <p>Drop your file. The system reads it, infers structure, and recommends a target.</p>
+      </div>
+      <div class="ds-selector" id="dsSelector" style="display:none">
+        <span class="ds-name-pill"><i data-lucide="file-spreadsheet"></i><span id="dsName">—</span></span>
+        <div class="ds-stat"><b id="dsRows">—</b>rows</div>
+        <div class="ds-stat"><b id="dsCols">—</b>columns</div>
+        <div class="ds-stat"><b id="dsSize">—</b>file size</div>
+        <div class="ds-stat"><b id="dsId">NEXA-DS-2026-XXXX</b>dataset id</div>
+      </div>
+    </div>
+
+    <!-- 1) Drop zone + Upload Status (70/30 split) -->
+    <div class="upload-row">
+      <div class="card" id="dropCard">
+        <div class="card-title"><i data-lucide="upload-cloud"></i>UPLOAD DATASET</div>
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon"><i data-lucide="upload-cloud"></i></div>
+          <h3>DRAG &amp; DROP YOUR FILE HERE</h3>
+          <p>Supported formats: CSV, Excel (XLSX/XLS), JSON · Free tier max 100MB per file</p>
+          <button class="btn-pick" onclick="document.getElementById('fileInput').click()"><i data-lucide="folder-open"></i>CHOOSE FILE</button>
+          <input type="file" id="fileInput" class="file-hidden" accept=".csv,.tsv,.json,.xlsx,.xls">
+          <div class="drop-cloud">
+            <button class="cloud-btn" onclick="connectCloud('Google Drive')"><i data-lucide="hard-drive"></i>Google Drive</button>
+            <button class="cloud-btn" onclick="connectCloud('Dropbox')"><i data-lucide="package"></i>Dropbox</button>
+            <button class="cloud-btn" onclick="connectCloud('OneDrive')"><i data-lucide="cloud"></i>OneDrive</button>
+            <button class="cloud-btn" onclick="connectCloud('Google Sheets')"><i data-lucide="sheet"></i>Google Sheets</button>
+          </div>
+        </div>
+      </div>
+      <div class="card upload-status-side">
+        <div class="card-title"><i data-lucide="database"></i>UPLOAD STATUS</div>
+        <div class="upload-status-card" id="uploadStatusCard">
+          <div class="us-row"><span>Datasets used</span><b id="usDatasets">0 / 5</b></div>
+          <div class="us-row"><span>Storage</span><b id="usStorage">0 MB / 100 MB</b></div>
+          <div class="us-bar"><div id="usBar" style="width:0%"></div></div>
+          <div class="us-tier"><span class="us-tier-label">FREE TIER</span><a href="#" class="us-upgrade">Upgrade →</a></div>
+        </div>
+        <div class="card-title" style="margin-top:14px;font-size:12px"><i data-lucide="clock"></i>RECENT DATASETS</div>
+        <div id="recentList" class="recent-list">
+          <div class="recent-empty">No datasets yet. Upload your first file to get started.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2) Preview Data (hidden until file loaded) -->
+    <div class="card" id="previewCard" style="display:none;margin-top:14px">
+      <div class="card-title">
+        <i data-lucide="table-2"></i>Preview Data
+        <span style="font-weight:500;color:var(--text-2);font-size:12px;margin-left:10px" id="previewMeta"></span>
+        <div class="preview-actions">
+          <button class="btn-view-cols" onclick="openColumnsModal()"><i data-lucide="columns-3"></i>View All Columns</button>
+          <span style="font-size:11px;color:var(--text-2);font-style:italic"><i data-lucide="move-horizontal" style="width:12px;height:12px;vertical-align:-1px"></i> drag to scroll</span>
+        </div>
+      </div>
+      <div class="preview-table-wrap" id="previewWrap">
+        <table class="preview-table" id="previewTable">
+          <thead><tr id="previewHead"></tr></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <div class="preview-pagination" id="previewPagination">
+        <div class="pgn-info" id="pgnInfo">—</div>
+        <div class="pgn-controls" id="pgnControls"></div>
+      </div>
+    </div>
+
+    <!-- All Columns Modal -->
+    <div class="col-modal" id="colModal">
+      <div class="col-modal-card">
+        <div class="col-modal-head">
+          <h3>All Columns · <span id="colModalCount" style="color:var(--text-2);font-weight:500"></span></h3>
+          <button class="col-modal-close" onclick="closeColumnsModal()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="col-modal-list" id="colModalList"></div>
+      </div>
+    </div>
+
+    <!-- Nexa's Analytical Insights — Fullscreen Modal -->
+    <div class="insight-fs" id="insightFs">
+      <div class="insight-fs-card">
+        <div class="insight-fs-head">
+          <div class="ifs-title">
+            <div class="ifs-ic"><i data-lucide="brain"></i></div>
+            <div>
+              <div class="ifs-eyebrow">NEXA'S ANALYTICAL INSIGHTS</div>
+              <div class="ifs-method" id="insightFsMethod">—</div>
+            </div>
+          </div>
+          <button class="insight-fs-close" onclick="closeInsightFullscreen()"><i data-lucide="x"></i> Close</button>
+        </div>
+        <div class="insight-fs-body" id="insightFsBody"></div>
+      </div>
+    </div>
+
+    <!-- 3) Summary stats (hidden until file loaded) -->
+    <div id="summaryBlock" style="display:none">
+      <div class="card-title" style="margin-top:18px"><i data-lucide="bar-chart-3"></i>Initial Understanding Summary</div>
+      <div class="summary-grid-5">
+        <div class="stat-card">
+          <div class="lbl">Total Records</div>
+          <div class="val" id="statRows">0</div>
+          <div class="sub" id="statRowsSub">parsed rows</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Missing Values</div>
+          <div class="val" id="statMissing">0%</div>
+          <div class="sub" id="statMissingSub">data quality</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Data Uniques</div>
+          <div class="val" id="statUniques">0</div>
+          <div class="sub" id="statUniquesSub">distinct rows</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Duplicate Detected</div>
+          <div class="val" id="statDuplicates">0</div>
+          <div class="sub" id="statDuplicatesSub">duplicate rows</div>
+        </div>
+        <div class="stat-card donut">
+          <div class="donut-wrap"><canvas id="typeDonut"></canvas></div>
+          <div>
+            <div class="lbl" style="margin-bottom:5px">Data Types</div>
+            <div class="donut-legend" id="typeLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="insight-card" id="insightCard">
+        <div class="ic"><i data-lucide="lightbulb"></i></div>
+        <div class="text">
+          <div class="text-title">EARLY INSIGHT</div>
+          <div class="text-body" id="insightText">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4) Target Detection & Recommendation — Three-Pillar Dropdown Layout -->
+    <div id="targetBlock" style="display:none">
+      <div class="card-title" style="margin-top:18px"><i data-lucide="target"></i>Target Detection &amp; Recommendation</div>
+      <div class="three-pillar">
+        <div class="pillar">
+          <div class="pillar-label">Target Variable (Y)</div>
+          <button class="pillar-trigger" id="trgTarget" onclick="togglePillar('target')">
+            <span class="p-color" style="background:#A855F7"></span>
+            <span class="p-name" id="targetYDisplay">—</span>
+            <span class="rec-mini">RECOMMENDED</span>
+            <i data-lucide="chevron-down" class="p-chev"></i>
+          </button>
+          <div class="pillar-list" id="listTarget"></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">Feature Variables (X)</div>
+          <button class="pillar-trigger" id="trgFeature" onclick="togglePillar('feature')">
+            <span class="p-color" style="background:#3B82F6"></span>
+            <span class="p-name" id="featureDisplay">—</span>
+            <span class="rec-mini" id="featureCount">0 features</span>
+            <i data-lucide="chevron-down" class="p-chev"></i>
+          </button>
+          <div class="pillar-list" id="listFeature"></div>
+        </div>
+        <div class="pillar pillar-insight">
+          <div class="pillar-label"><i data-lucide="lightbulb" style="width:13px;height:13px;color:#3B82F6;vertical-align:-2px"></i> Nexa's Analytical Insights</div>
+          <button class="pillar-trigger insight-trigger" id="trgInsight" onclick="togglePillar('insight')">
+            <i data-lucide="lightbulb" class="p-bulb"></i>
+            <span class="p-name" id="insightDisplay">—</span>
+            <span class="rec-mini insight-rec">AI METHOD</span>
+            <i data-lucide="chevron-down" class="p-chev"></i>
+          </button>
+          <div class="pillar-list" id="listInsight">
+            <div class="insight-list-head">
+              <span class="ilh-title"><i data-lucide="brain"></i> Nexa's Analytical Insights</span>
+              <button class="ilh-fullscreen" onclick="openInsightFullscreen()" title="View fullscreen"><i data-lucide="maximize-2"></i></button>
+            </div>
+            <div id="insightSections"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mode-row">
+        <button class="toggle-btn active" id="modeAuto" onclick="setMode('auto')"><i data-lucide="zap"></i>Auto Detect</button>
+        <button class="toggle-btn" id="modeManual" onclick="setMode('manual')"><i data-lucide="edit-3"></i>Edit Manual</button>
+        <span class="threshold-info" id="thresholdInfo"></span>
+      </div>
+    </div>
+
+    <!-- Footer actions -->
+    <div class="stage-foot">
+      <a href="dashboard.html" class="btn-secondary"><i data-lucide="arrow-left"></i>Back to Dashboard</a>
+      <button class="btn-primary" id="continueBtn" disabled>Continue to Method Selection<i data-lucide="arrow-right"></i></button>
+    </div>
+  </main>
+
+  <!-- ===== GLOBAL DOCK (RIGHT) — full dashboard-consistent layout ===== -->
+  <aside class="dock">
+    <div class="dock-head">
+      <h3>GLOBAL DOCK</h3>
+      <i data-lucide="settings-2" style="width:14px;height:14px;color:var(--text-2);cursor:pointer"></i>
+    </div>
+
+    <!-- LIVE MARKET -->
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="trending-up" style="color:#10B981"></i>LIVE MARKET</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="market-list"></div>
+    </div>
+
+    <!-- CRYPTO BOARD -->
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="bitcoin" style="color:#F59E0B"></i>CRYPTO BOARD</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="crypto-list"></div>
+    </div>
+
+    <!-- CURRENCY -->
+    <div class="dock-section">
+      <div class="ds-head">
+        <span class="l"><i data-lucide="banknote" style="color:#3B82F6"></i>CURRENCY</span>
+        <span class="ic">See all</span>
+      </div>
+      <div id="currency-list"></div>
+    </div>
+
+    <!-- QUICK NAVIGATION (MANDATORY) -->
+    <div class="dock-section">
+      <div class="ds-head"><span class="l">QUICK NAVIGATION</span></div>
+      <div class="quicknav">
+        <a href="dashboard.html" class="qn"><i data-lucide="activity"></i><span>Monitor</span></a>
+        <a href="upload-dataset.html" class="qn active"><i data-lucide="upload"></i><span>Upload</span></a>
+        <a href="dashboard.html" class="qn"><i data-lucide="layout-grid"></i><span>BI Builder</span></a>
+        <a href="dashboard.html" class="qn"><i data-lucide="cpu"></i><span>AutoML</span></a>
+        <a href="dashboard.html" class="qn"><i data-lucide="search"></i><span>Research</span></a>
+      </div>
+    </div>
+
+    <!-- COMMUNICATIONS (MANDATORY) -->
+    <div class="dock-section">
+      <div class="ds-head"><span class="l">COMMUNICATIONS</span></div>
+      <div class="comm-row">
+        <div class="ic email"><i data-lucide="mail"></i></div>
+        <div class="lbl">Email</div>
+        <span class="pillc num">12</span>
+      </div>
+      <div class="comm-row">
+        <div class="ic zoom"><i data-lucide="video"></i></div>
+        <div class="lbl">Zoom Meetings</div>
+        <span class="pillc live">2 Live</span>
+      </div>
+      <div class="comm-row">
+        <div class="ic ai"><i data-lucide="sparkles"></i></div>
+        <div class="lbl">Ask Nexa</div>
+        <span class="pillc new">New</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== LIVE ACTIVITY (BOTTOM, MANDATORY) ===== -->
+  <footer class="activity">
+    <div class="activity-label"><span class="dot-live"></span>LIVE ACTIVITY</div>
+    <div class="activity-track">
+      <div class="activity-list" id="activity-list"></div>
+    </div>
+    <div class="activity-link">View All Activity <i data-lucide="chevron-right"></i></div>
+  </footer>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  /* ===== State ===== */
+  const state = {
+    dataset:null,            // {name,size,rows,cols,headers,sampleRows,types,target,features,method}
+    mode:'auto',             // 'auto' | 'manual'
+  };
+
+  /* ===== Helpers ===== */
+  function fmtBytes(n){
+    if(n>=1e9) return (n/1e9).toFixed(2)+' GB';
+    if(n>=1e6) return (n/1e6).toFixed(2)+' MB';
+    if(n>=1e3) return (n/1e3).toFixed(1)+' KB';
+    return n+' B';
+  }
+  function genDatasetId(){
+    const r = Math.floor(1000+Math.random()*9000);
+    return 'NEXA-DS-2026-'+r;
+  }
+  function isNumericValue(v){
+    if(v==='' || v==null) return false;
+    return !isNaN(parseFloat(v)) && isFinite(v);
+  }
+  function isDateValue(v){
+    if(!v) return false;
+    const d = Date.parse(v);
+    return !isNaN(d) && /\d{1,4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,4}/.test(v);
+  }
+  function inferType(values){
+    const filtered = values.filter(v=>v!=='' && v!=null);
+    if(filtered.length === 0) return 'text';
+    let num=0, dt=0;
+    filtered.forEach(v=>{
+      if(isDateValue(v)) dt++;
+      else if(isNumericValue(v)) num++;
+    });
+    const total = filtered.length;
+    if(dt/total > 0.6) return 'date';
+    if(num/total > 0.7) return 'numeric';
+    // ID detection: high cardinality unique strings
+    const uniq = new Set(filtered).size;
+    if(uniq/total > 0.92 && filtered[0]?.length > 6) return 'id';
+    return 'text';
+  }
+
+  /* ===== File Parsing ===== */
+  function parseCSV(text){
+    const lines = text.replace(/\r/g,'').split('\n').filter(l=>l.trim());
+    if(lines.length===0) return null;
+    // Auto-detect delimiter
+    const first = lines[0];
+    const delim = (first.split('\t').length > first.split(',').length) ? '\t' :
+                  (first.split(';').length > first.split(',').length) ? ';' : ',';
+    const headers = first.split(delim).map(h=>h.trim().replace(/^"|"$/g,''));
+    const rows = lines.slice(1).map(l=>l.split(delim).map(c=>c.trim().replace(/^"|"$/g,'')));
+    return {headers, rows};
+  }
+  function parseJSON(text){
+    try{
+      const data = JSON.parse(text);
+      const arr = Array.isArray(data) ? data : (data.data || data.rows || data.results || []);
+      if(arr.length===0) return null;
+      const headers = Object.keys(arr[0]);
+      const rows = arr.map(r=>headers.map(h=>String(r[h]??'')));
+      return {headers, rows};
+    }catch(e){return null}
+  }
+
+  /* ===== Target Detection (heuristic scoring) ===== */
+  const TARGET_KEYWORDS = ['revenue','sales','profit','target','score','outcome','result','amount','total','price','cost','income','y','label','class'];
+  const ID_KEYWORDS = ['id','code','sku','uuid','ref','number'];
+
+  function scoreColumnAsTarget(header, type, values){
+    let score = 0;
+    const lower = header.toLowerCase();
+    // 1) Semantic match
+    if(TARGET_KEYWORDS.some(k=>lower.includes(k))) score += 35;
+    if(ID_KEYWORDS.some(k=>lower===k || lower.endsWith('_'+k) || lower.endsWith(k))) score -= 50;
+    // 2) Data type
+    if(type==='numeric') score += 30;
+    else if(type==='date') score -= 10;
+    else if(type==='id') score -= 60;
+    else if(type==='text') score -= 15;
+    // 3) Variation (only meaningful for numeric)
+    if(type==='numeric'){
+      const nums = values.filter(v=>isNumericValue(v)).map(parseFloat);
+      if(nums.length>1){
+        const mean = nums.reduce((s,n)=>s+n,0)/nums.length;
+        const std = Math.sqrt(nums.reduce((s,n)=>s+(n-mean)**2,0)/nums.length);
+        const cv = mean ? std/Math.abs(mean) : 0;
+        if(cv > 0.05 && cv < 5) score += 15;
+      }
+    }
+    // 4) Cardinality (not too low, not too high)
+    const uniq = new Set(values).size;
+    const total = values.length;
+    const ratio = uniq/total;
+    if(type==='numeric' && ratio > 0.3 && ratio < 0.99) score += 10;
+    return score;
+  }
+
+  /* CRISP-DM Adaptive Threshold — based on Data Understanding phase principles */
+  function calcCrispDmThreshold(scoredCols, rowCount){
+    const scores = scoredCols.map(c=>c.score);
+    const mean = scores.reduce((s,n)=>s+n,0)/scores.length;
+    const variance = scores.reduce((s,n)=>s+(n-mean)**2,0)/scores.length;
+    const std = Math.sqrt(variance);
+    // Size factor — larger datasets allow lower threshold (more candidates considered)
+    let sizeAdjust = 0;
+    if(rowCount < 100) sizeAdjust = 8;        // small → conservative, raise threshold
+    else if(rowCount < 1000) sizeAdjust = 0;  // medium → standard
+    else sizeAdjust = -5;                      // large → permissive
+    // Adaptive threshold: mean + half std minus size adjust, clamped 20-50
+    const raw = mean + std * 0.5 - sizeAdjust;
+    const threshold = Math.max(20, Math.min(50, raw));
+    // Build rationale
+    const sizeClass = rowCount < 100 ? 'small' : rowCount < 1000 ? 'medium' : 'large';
+    const rationale =
+      `Threshold set at <b>${threshold.toFixed(0)}%</b> based on CRISP-DM Data Understanding principles. ` +
+      `Dataset size class is <b>${sizeClass}</b> (${rowCount.toLocaleString()} rows), ` +
+      `score distribution mean is ${mean.toFixed(1)} with standard deviation ${std.toFixed(1)}. ` +
+      `Adaptive formula <i>mean + 0.5×std ${sizeAdjust>0?'+ ':sizeAdjust<0?'- ':''}${Math.abs(sizeAdjust)} size_adjust</i> balances exploration breadth with precision. ` +
+      `Columns scoring above this threshold are surfaced as candidate targets, preserving analyst discretion.`;
+    return {threshold, mean, std, sizeClass, rationale};
+  }
+
+  function detectTargetAndFeatures(headers, rows){
+    const colTypes = headers.map((h,i)=>{
+      const colVals = rows.map(r=>r[i]||'');
+      return {header:h, type:inferType(colVals), values:colVals};
+    });
+    // Score each column
+    const scored = colTypes.map(c=>({...c, score:scoreColumnAsTarget(c.header,c.type,c.values)}));
+    // Normalize scores to 0-100% scale for display
+    const minS = Math.min(...scored.map(c=>c.score));
+    const maxS = Math.max(...scored.map(c=>c.score));
+    const range = (maxS - minS) || 1;
+    scored.forEach(c=>{ c.scorePct = ((c.score - minS) / range) * 100 });
+    // Sort descending by score
+    scored.sort((a,b)=>b.score-a.score);
+    // CRISP-DM threshold
+    const thr = calcCrispDmThreshold(scored, rows.length);
+    // All candidate targets above threshold
+    const candidates = scored.filter(c=>c.scorePct >= thr.threshold);
+    const targetCol = scored[0];
+    const features = scored.slice(1).filter(c=>c.type!=='id').map(c=>c.header);
+    return {target:targetCol.header, targetType:targetCol.type, features, types:colTypes, scored, candidates, thresholdInfo:thr};
+  }
+
+  /* ===== Method Detection — Returns 8-section comprehensive analysis ===== */
+  function detectMethod(targetType, hasDateColumn, uniqueRatio){
+    if(hasDateColumn && targetType==='numeric'){
+      return {
+        name:'Time-Series Forecasting (ARIMA / Prophet)',
+        meaning:'Time-series forecasting predicts future values of a metric based on patterns observed in its historical sequence — combining trend, seasonality, and residual components into a forward-looking estimate.',
+        howItWorks:'The model decomposes the historical signal into trend, seasonal cycle, and noise. ARIMA fits autoregressive and moving-average terms to capture short-term dependencies; Prophet uses additive components with changepoint detection. The fitted model then projects forward with confidence intervals.',
+        reasons:[
+          'Dataset contains <b>timestamp column</b>, indicating temporal structure suitable for forecasting.',
+          'Target variable is <b>continuous numeric</b>, making it ideal for forecast-based models.',
+          'Sequential pattern in data enables capture of trends and seasonality.',
+        ],
+        rejected:[
+          '<b>Linear Regression</b> rejected: ignores temporal dependencies and seasonality patterns.',
+          '<b>Classification</b> not applicable: target is continuous, not categorical.',
+          '<b>Clustering</b> not selected: goal is prediction, not grouping.',
+        ],
+        whatIfOther:'Using Linear Regression would treat each row as independent and miss the autocorrelation, leading to systematically biased forecasts. Classification would force artificial bucketing of continuous values, losing precision. Clustering would describe groups but provide no forward-looking prediction at all.',
+        benefits:[
+          'Predicts future values with confidence intervals for risk assessment.',
+          'Captures seasonality and cyclical patterns automatically.',
+          'Updates dynamically as new data arrives via streaming pipeline.',
+          'Output integrates directly into Primary Monitor cash flow widget.',
+        ],
+        datasetRelation:'This method is a strong fit because your dataset has a temporal index (date column) plus continuous numeric target, the two essential ingredients for forecasting. Without either signal, the choice would shift to regression or classification.',
+        objective:'Forecast <b>future values</b> of the target metric to support proactive decision-making, capacity planning, and revenue/cash-flow projection.',
+      };
+    }
+    if(targetType==='numeric'){
+      return {
+        name:'Numerical Regression Analysis',
+        meaning:'Regression analysis quantifies the relationship between a continuous target variable and a set of predictor variables, producing a model that estimates the target from new feature values along with the strength and direction of each predictor\'s influence.',
+        howItWorks:'The model fits a function (linear or non-linear) that minimizes prediction error across the training data. Each feature receives a coefficient indicating how much the target moves per unit change in that feature, holding others constant. Residual analysis validates assumptions like linearity and homoscedasticity.',
+        reasons:[
+          'Target variable is <b>continuous numeric</b> with sufficient variation, ideal for regression.',
+          'Feature columns include both numeric and categorical, allowing rich predictor space.',
+          'Sample size adequate for stable coefficient estimation.',
+        ],
+        rejected:[
+          '<b>Classification</b> rejected: target is continuous, would require artificial bucketing.',
+          '<b>Clustering</b> not chosen: goal is supervised prediction, not unsupervised grouping.',
+          '<b>Time-series forecasting</b> not applied: no clear temporal index detected.',
+        ],
+        whatIfOther:'Using Classification would discretize the target into bins, losing precision and forcing the analyst to define cutoffs. Clustering would identify natural groupings but offer no predictive equation. Forecasting would require a temporal index this dataset does not provide, so applying it would be incorrect.',
+        benefits:[
+          'Quantifies the impact of each feature on the target with interpretable coefficients.',
+          'Provides confidence intervals for predictions, enabling risk-aware decisions.',
+          'Easily extensible to non-linear models if linearity is violated.',
+          'Output integrates directly into Primary Monitor KPI cards.',
+        ],
+        datasetRelation:'This method aligns with your dataset because the target is genuinely continuous (real-valued, not categorical) and the predictor space is heterogeneous (mix of numeric and categorical features). Regression is the natural choice for these characteristics.',
+        objective:'Predict <b>numeric target outcomes</b> and quantify the contribution of each feature, enabling data-driven decisions and what-if scenario analysis.',
+      };
+    }
+    if(uniqueRatio < 0.05){
+      return {
+        name:'Multi-Class Classification',
+        meaning:'Classification assigns observations to one of a finite set of predefined categories. The model learns the decision boundaries that best separate classes in feature space, then applies those boundaries to new data to predict the most likely class.',
+        howItWorks:'The model (logistic regression, random forest, gradient boosting, etc.) optimizes a probabilistic decision function that maximizes the likelihood of correct class assignment. For each new observation, it returns class probabilities; the highest probability becomes the predicted label.',
+        reasons:[
+          'Target variable is <b>categorical</b> with limited distinct classes, fitting classification.',
+          'Feature space contains numeric and categorical predictors for hybrid modeling.',
+          'Class distribution allows training without severe imbalance.',
+        ],
+        rejected:[
+          '<b>Regression</b> rejected: target is discrete categorical, not continuous.',
+          '<b>Clustering</b> not selected: target labels exist (supervised problem).',
+          '<b>Forecasting</b> not applicable: no temporal structure.',
+        ],
+        whatIfOther:'Using Regression would force the categorical labels onto a numeric scale, breaking interpretability. Clustering would discover groups but ignore the labels you already have, wasting supervised signal. Forecasting requires temporal data this dataset lacks.',
+        benefits:[
+          'Classifies new observations into known categories with probability scores.',
+          'Highlights feature importance for explainable predictions.',
+          'Supports multi-class scenarios with calibrated probabilities.',
+          'Pairs well with Nexa\'s Analytical Insights for anomaly classification.',
+        ],
+        datasetRelation:'Your dataset shows a categorical target with a small number of distinct classes, indicating well-defined groups. Combined with the rich feature mix, classification is the natural supervised method to map features → class labels.',
+        objective:'Assign new observations to the <b>most likely category</b> with calibrated confidence, enabling rule-based triggers, segmentation, and downstream automation.',
+      };
+    }
+    return {
+      name:'Exploratory Data Analysis',
+      meaning:'Exploratory Data Analysis is the disciplined examination of a dataset\'s structure, distribution, and relationships before committing to a predictive model — surfacing patterns, outliers, and quality issues that inform later modeling choices.',
+      howItWorks:'EDA combines summary statistics, distribution visualizations, correlation matrices, and outlier detection. The analyst (or system) iterates through descriptive views to form hypotheses about which features matter, what transformations are needed, and what method ultimately fits.',
+      reasons:[
+        'Target structure is <b>ambiguous</b>; exploratory analysis recommended before model selection.',
+        'Dataset characteristics suggest pattern discovery is more valuable than prediction.',
+        'High cardinality in target column suggests treating it as descriptive rather than predictive.',
+      ],
+      rejected:[
+        '<b>Regression / Classification</b> deferred: target structure unclear at this stage.',
+        '<b>Forecasting</b> not applicable without temporal index.',
+      ],
+      whatIfOther:'Jumping directly into regression or classification with an ambiguous target would produce a fragile model with poor generalization. The honest path is to first understand the data, then choose the method.',
+      benefits:[
+        'Reveals hidden patterns and correlations to inform downstream method selection.',
+        'Identifies data quality issues before modeling pipeline.',
+        'Generates summary statistics and visualizations for quick understanding.',
+        'Sets foundation for refined target definition in Method Selection step.',
+      ],
+      datasetRelation:'Your dataset shows characteristics — ambiguous target type, high cardinality, or insufficient signal — that warrant exploration before locking into a predictive method. EDA respects that ambiguity rather than masking it.',
+      objective:'Gain a <b>structural understanding</b> of the dataset and surface natural groupings before locking the analytical method, ensuring downstream choices are evidence-based.',
+    };
+  }
+
+  /* ===== Render Functions ===== */
+  let typeDonutChart = null;
+  function renderAll(){
+    if(!state.dataset) return;
+    const d = state.dataset;
+    document.getElementById('dsSelector').style.display = 'flex';
+    document.getElementById('dsName').textContent = d.name;
+    document.getElementById('dsRows').textContent = d.rows.toLocaleString();
+    document.getElementById('dsCols').textContent = d.cols;
+    document.getElementById('dsSize').textContent = fmtBytes(d.size);
+    document.getElementById('dsId').textContent = d.id;
+    document.getElementById('tierUsage').textContent = '1 / 5 datasets';
+
+    // Preview table — header
+    const head = document.getElementById('previewHead');
+    head.innerHTML = d.headers.map((h,i)=>{
+      const t = d.types[i].type;
+      const badge = `<span class="col-type-badge ${t}">${t.toUpperCase()}</span>`;
+      return `<th>${h}${badge}</th>`;
+    }).join('');
+    document.getElementById('previewMeta').textContent = `${d.cols} columns · ${d.rows.toLocaleString()} rows`;
+    document.getElementById('previewCard').style.display = 'block';
+    // Pagination init
+    state.currentPage = 1;
+    renderPage();
+
+    // Summary stats
+    document.getElementById('statRows').textContent = d.rows.toLocaleString();
+    document.getElementById('statRowsSub').textContent = `parsed rows · ${d.cols} columns`;
+    document.getElementById('statMissing').textContent = d.missingPct.toFixed(1)+'%';
+    document.getElementById('statMissingSub').textContent =
+      d.missingPct < 2 ? 'excellent quality' : d.missingPct < 10 ? 'minor gaps' : 'requires cleaning';
+    document.getElementById('statUniques').textContent = d.uniques.toLocaleString();
+    document.getElementById('statUniquesSub').textContent = `${((d.uniques/d.rows)*100).toFixed(1)}% distinct`;
+    document.getElementById('statDuplicates').textContent = d.duplicates.toLocaleString();
+    document.getElementById('statDuplicatesSub').textContent = d.duplicates===0 ? 'no duplicates' :
+      d.duplicates < d.rows*0.05 ? 'minor duplicates' : 'significant duplicates';
+
+    // Type donut
+    const typeCount = {numeric:0, text:0, date:0, id:0};
+    d.types.forEach(t=>typeCount[t.type] = (typeCount[t.type]||0)+1);
+    const colors = {numeric:'#3B82F6', text:'#A855F7', date:'#10B981', id:'#F59E0B'};
+    const labels = {numeric:'Numeric', text:'Text', date:'Date', id:'ID/Key'};
+    const labelsArr = Object.keys(typeCount).filter(k=>typeCount[k]>0);
+    const dataArr = labelsArr.map(k=>typeCount[k]);
+    const colorArr = labelsArr.map(k=>colors[k]);
+    if(typeDonutChart) typeDonutChart.destroy();
+    typeDonutChart = new Chart(document.getElementById('typeDonut'),{
+      type:'doughnut',
+      data:{datasets:[{data:dataArr,backgroundColor:colorArr,borderWidth:0,hoverOffset:4}]},
+      options:{cutout:'68%',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}}}
+    });
+    document.getElementById('typeLegend').innerHTML = labelsArr.map((k,i)=>`
+      <div class="row">
+        <span class="lbl-row"><span class="sw" style="background:${colors[k]}"></span>${labels[k]}</span>
+        <span class="v">${dataArr[i]}</span>
+      </div>
+    `).join('');
+    document.getElementById('summaryBlock').style.display = 'block';
+
+    // Insight
+    const insightTexts = [];
+    if(d.missingPct < 2) insightTexts.push(`Excellent data quality (${d.missingPct.toFixed(1)}% missing).`);
+    else if(d.missingPct < 10) insightTexts.push(`Minor missing values (${d.missingPct.toFixed(1)}%) — manageable in Data Quality stage.`);
+    else insightTexts.push(`Significant missing values (${d.missingPct.toFixed(1)}%) — cleaning required before modeling.`);
+    if(typeCount.date>0) insightTexts.push('Time dimension detected — forecasting models become applicable.');
+    if(typeCount.numeric>=3) insightTexts.push(`${typeCount.numeric} numeric columns provide rich predictor space.`);
+    if(d.rows < 100) insightTexts.push('Small sample — consider augmenting before predictive modeling.');
+    document.getElementById('insightText').innerHTML = insightTexts.join(' ');
+
+    // === Three-pillar Target Detection & Recommendation ===
+    document.getElementById('targetYDisplay').textContent = d.target;
+    document.getElementById('featureDisplay').textContent = d.features[0] || '—';
+    document.getElementById('featureCount').textContent = `${d.features.length} feature${d.features.length>1?'s':''}`;
+    document.getElementById('insightDisplay').textContent = d.method.name;
+
+    // Build pillar lists
+    const candList = d.candidates && d.candidates.length>0 ? d.candidates : d.scored.slice(0,5);
+    document.getElementById('listTarget').innerHTML = candList.map((c,i)=>{
+      const lvl = c.scorePct >= 70 ? '' : c.scorePct >= 45 ? 'mid' : 'low';
+      const isActive = c.header === d.target;
+      return `<div class="pillar-item ${isActive?'active':''}" onclick="selectTarget('${c.header}')">
+        <span class="rank">${i+1}</span>
+        <span class="pi-name">${c.header}</span>
+        <span class="pi-score ${lvl}">${c.scorePct.toFixed(0)}%</span>
+      </div>`;
+    }).join('');
+
+    document.getElementById('listFeature').innerHTML = d.features.map(f=>{
+      const t = d.types.find(x=>x.header===f);
+      return `<div class="pillar-item" onclick="event.stopPropagation()">
+        <span class="rank">·</span>
+        <span class="pi-name">${f}</span>
+        <span class="pi-meta">${t?t.type.toUpperCase():''}</span>
+        <span class="pi-x" onclick="removeFeature('${f}');event.stopPropagation();">×</span>
+      </div>`;
+    }).join('');
+
+    // Nexa's Analytical Insights pillar list — 8-section comprehensive narrative
+    const m = d.method;
+    const section = (label, color, content) => `
+      <div class="ins-section">
+        <div class="ins-label" style="color:${color}">${label}</div>
+        <div class="ins-body">${content}</div>
+      </div>`;
+    const insightHtml = `
+      ${section('1 · Detected Method','#A855F7',`<b>${m.name}</b>`)}
+      ${section('2 · What This Method Means','#3B82F6', m.meaning)}
+      ${section('3 · How This Method Works','#10B981', m.howItWorks)}
+      ${section('4 · Why This Method Is The Best Choice','#A855F7', m.reasons.map(t=>`• ${t}`).join('<br>'))}
+      ${section('5 · Why Not Other Methods','#EF4444', m.rejected.map(t=>`• ${t}`).join('<br>'))}
+      ${section('6 · What If Using Other Methods','#F59E0B', m.whatIfOther)}
+      ${section('7 · Key Benefits','#10B981', m.benefits.map(t=>`• ${t}`).join('<br>'))}
+      ${section('8 · Final Analytics Objective','#A855F7', m.objective)}
+      ${section('Connection to Dataset Characteristics','#3B82F6', m.datasetRelation)}
+      ${section('CRISP-DM Threshold Rationale','#10B981', d.thresholdInfo.rationale)}
+    `;
+    document.getElementById('insightSections').innerHTML = insightHtml;
+    // Cache for fullscreen
+    state.insightHtml = insightHtml;
+    state.methodTitle = m.name;
+
+    // Threshold info row
+    document.getElementById('thresholdInfo').innerHTML =
+      `CRISP-DM threshold: <b>${d.thresholdInfo.threshold.toFixed(0)}%</b> · ${candList.length} candidate target(s) · size class: <b>${d.thresholdInfo.sizeClass}</b>`;
+
+    document.getElementById('targetBlock').style.display = 'block';
+
+    // Update Global Dock — Upload Status
+    document.getElementById('usDatasets').textContent = '1 / 5';
+    const sizeMB = (d.size/(1024*1024));
+    document.getElementById('usStorage').textContent = sizeMB.toFixed(1)+' MB / 100 MB';
+    document.getElementById('usBar').style.width = Math.min(100,(sizeMB/100)*100).toFixed(1)+'%';
+
+    // Update Recent Datasets list
+    const recentList = document.getElementById('recentList');
+    if(recentList){
+      recentList.innerHTML = `
+        <div class="recent-item">
+          <div class="ric"><i data-lucide="file-spreadsheet"></i></div>
+          <div style="flex:1;min-width:0">
+            <div class="rn">${d.name}</div>
+            <div class="rt">Just now · ${d.rows.toLocaleString()} rows</div>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById('continueBtn').disabled = false;
+
+    lucide.createIcons();
+  }
+
+  /* ===== Nexa's Analytical Insights — Fullscreen Modal ===== */
+  function openInsightFullscreen(){
+    if(!state.insightHtml) return;
+    document.getElementById('insightFsMethod').textContent = state.methodTitle || 'Detected Method';
+    document.getElementById('insightFsBody').innerHTML = state.insightHtml;
+    document.getElementById('insightFs').classList.add('show');
+    // Close pillar dropdown when fullscreen is open
+    document.getElementById('listInsight').classList.remove('show');
+    document.getElementById('trgInsight').classList.remove('open');
+    lucide.createIcons();
+    // Lock body scroll
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInsightFullscreen(){
+    document.getElementById('insightFs').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  // ESC to close fullscreen
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      closeInsightFullscreen();
+      closeColumnsModal();
+    }
+  });
+
+  /* ===== View All Columns Modal ===== */
+  function openColumnsModal(){
+    if(!state.dataset) return;
+    const d = state.dataset;
+    document.getElementById('colModalCount').textContent = `${d.cols} columns · ${d.rows.toLocaleString()} rows`;
+    const list = document.getElementById('colModalList');
+    list.innerHTML = d.types.map((c,i)=>{
+      const vals = d.allRows.map(r=>r[i]||'').slice(0,500);
+      const filled = vals.filter(v=>v!=='').length;
+      const distinct = new Set(vals.filter(v=>v!=='')).size;
+      const missing = vals.length - filled;
+      return `<div class="col-row">
+        <span class="idx">#${i+1}</span>
+        <span class="nm">${c.header}</span>
+        <span class="meta"><b>${c.type.toUpperCase()}</b> type</span>
+        <span class="meta"><b>${distinct}</b> unique</span>
+        <span class="meta"><b>${missing}</b> empty</span>
+      </div>`;
+    }).join('');
+    document.getElementById('colModal').classList.add('show');
+    lucide.createIcons();
+  }
+  function closeColumnsModal(){
+    document.getElementById('colModal').classList.remove('show');
+  }
+
+  /* ===== Preview Table — Grab to scroll horizontally ===== */
+  (function initGrabScroll(){
+    const wrap = document.getElementById('previewWrap');
+    if(!wrap) return;
+    let isDown=false, startX=0, startY=0, scrollLeft=0, scrollTop=0;
+    wrap.addEventListener('mousedown',e=>{
+      isDown=true; wrap.classList.add('grabbing');
+      startX = e.pageX - wrap.offsetLeft;
+      startY = e.pageY - wrap.offsetTop;
+      scrollLeft = wrap.scrollLeft;
+      scrollTop = wrap.scrollTop;
+    });
+    wrap.addEventListener('mouseleave',()=>{isDown=false;wrap.classList.remove('grabbing')});
+    wrap.addEventListener('mouseup',()=>{isDown=false;wrap.classList.remove('grabbing')});
+    wrap.addEventListener('mousemove',e=>{
+      if(!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - wrap.offsetLeft;
+      const y = e.pageY - wrap.offsetTop;
+      wrap.scrollLeft = scrollLeft - (x - startX);
+      wrap.scrollTop = scrollTop - (y - startY);
+    });
+  })();
+
+  /* ===== Global Dock Market Data — consistent with dashboard ===== */
+  const flagEmoji = (code) => ({US:'🇺🇸',JP:'🇯🇵',EU:'🇪🇺',GB:'🇬🇧',ID:'🇮🇩',SG:'🇸🇬'})[code] || '';
+  function miniSpark(color){
+    const pts = Array.from({length:14},()=>Math.random());
+    let path='';
+    pts.forEach((y,i)=>{const x=(i/13)*30;const yy=14-y*12;path+=(i===0?'M':'L')+x.toFixed(1)+','+yy.toFixed(1)+' '});
+    return `<svg class="mini" viewBox="0 0 30 14"><path d="${path}" fill="none" stroke="${color}" stroke-width="1.2"/></svg>`;
+  }
+  const dockMarkets = [
+    {flag:'US',name:'NASDAQ',px:16823.17,chg:1.20,dir:'up'},
+    {flag:'US',name:'S&P 500',px:5318.94,chg:0.84,dir:'up'},
+    {flag:'JP',name:'NIKKEI 225',px:38834.25,chg:-0.40,dir:'dn'},
+    {flag:'US',name:'DOW JONES',px:39512.42,chg:0.55,dir:'up'},
+    {flag:'GB',name:'FTSE 100',px:8275.40,chg:-0.18,dir:'dn'},
+    {flag:'EU',name:'DAX',px:18420.15,chg:0.33,dir:'up'},
+    {flag:'JP',name:'TOPIX',px:2810.62,chg:-0.22,dir:'dn'},
+    {flag:'ID',name:'IDX COMP',px:7245.18,chg:0.42,dir:'up'},
+    {flag:'SG',name:'STI',px:3411.90,chg:0.15,dir:'up'},
+  ];
+  const dockCryptos = [
+    {pair:'BTC / USD',px:66842.21,chg:-1.35,dir:'dn',cls:'btc',tk:'₿'},
+    {pair:'ETH / USD',px:3421.87,chg:2.10,dir:'up',cls:'eth',tk:'Ξ'},
+    {pair:'SOL / USD',px:165.24,chg:0.90,dir:'up',cls:'sol',tk:'◎'},
+    {pair:'BNB / USD',px:592.40,chg:-0.42,dir:'dn',cls:'btc',tk:'B'},
+    {pair:'XRP / USD',px:0.5188,chg:1.85,dir:'up',cls:'eth',tk:'X'},
+    {pair:'ADA / USD',px:0.4621,chg:-0.95,dir:'dn',cls:'sol',tk:'A'},
+    {pair:'DOGE / USD',px:0.1456,chg:3.20,dir:'up',cls:'btc',tk:'D'},
+    {pair:'AVAX / USD',px:34.18,chg:1.10,dir:'up',cls:'eth',tk:'V'},
+    {pair:'MATIC / USD',px:0.7234,chg:-0.65,dir:'dn',cls:'sol',tk:'M'},
+  ];
+  const dockCurrencies = [
+    {flag:'US',name:'USD → IDR',px:15800,chg:0.24,dir:'up'},
+    {flag:'EU',name:'EUR → IDR',px:17120,chg:0.31,dir:'up'},
+    {flag:'JP',name:'JPY → IDR',px:105.00,chg:-0.10,dir:'dn'},
+    {flag:'SG',name:'SGD → IDR',px:11720,chg:0.18,dir:'up'},
+    {flag:'GB',name:'GBP → IDR',px:20180,chg:0.42,dir:'up'},
+    {flag:'JP',name:'CNY → IDR',px:2185,chg:-0.08,dir:'dn'},
+    {flag:'EU',name:'AUD → IDR',px:10520,chg:0.22,dir:'up'},
+    {flag:'GB',name:'CHF → IDR',px:17640,chg:0.15,dir:'up'},
+  ];
+
+  // See All expansion state
+  const dockExpanded = {market:false, crypto:false, currency:false};
+  function renderDockMarkets(){
+    const ml = document.getElementById('market-list');
+    const marketList = dockExpanded.market ? dockMarkets : dockMarkets.slice(0,3);
+    if(ml) ml.innerHTML = marketList.map(m=>`
+      <div class="dock-row">
+        <span class="dr-flag">${flagEmoji(m.flag)}</span>
+        <span class="dr-name">${m.name}</span>
+        <span class="dr-px">${m.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+        <span class="dr-chg ${m.dir}">${m.dir==='up'?'▲':'▼'} ${Math.abs(m.chg).toFixed(2)}%</span>
+        ${miniSpark(m.dir==='up'?'#10B981':'#EF4444')}
+      </div>`).join('');
+    const cl = document.getElementById('crypto-list');
+    const cryptoList = dockExpanded.crypto ? dockCryptos : dockCryptos.slice(0,3);
+    if(cl) cl.innerHTML = cryptoList.map(c=>`
+      <div class="dock-row">
+        <span class="dr-cicon ${c.cls}">${c.tk}</span>
+        <span class="dr-name">${c.pair}</span>
+        <span class="dr-px">${c.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:c.px<10?4:2})}</span>
+        <span class="dr-chg ${c.dir}">${c.dir==='up'?'▲':'▼'} ${Math.abs(c.chg).toFixed(2)}%</span>
+        ${miniSpark(c.dir==='up'?'#10B981':'#EF4444')}
+      </div>`).join('');
+    const cul = document.getElementById('currency-list');
+    const currencyList = dockExpanded.currency ? dockCurrencies : dockCurrencies.slice(0,4);
+    if(cul) cul.innerHTML = currencyList.map(c=>`
+      <div class="dock-row">
+        <span class="dr-flag">${flagEmoji(c.flag)}</span>
+        <span class="dr-name">${c.name}</span>
+        <span class="dr-px">${c.px.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+        <span class="dr-chg ${c.dir}">${c.dir==='up'?'▲':'▼'} ${Math.abs(c.chg).toFixed(2)}%</span>
+        ${miniSpark(c.dir==='up'?'#10B981':'#EF4444')}
+      </div>`).join('');
+  }
+  renderDockMarkets();
+
+  /* ===== See All Toggle Handler — same behavior as dashboard ===== */
+  function setupDockSeeAllToggle(){
+    const seeAllSpans = document.querySelectorAll('.dock .ds-head .ic');
+    seeAllSpans.forEach(span=>{
+      const sectionLabel = span.closest('.ds-head').querySelector('.l')?.textContent.trim();
+      let key = null;
+      if(sectionLabel?.includes('LIVE MARKET')) key = 'market';
+      else if(sectionLabel?.includes('CRYPTO BOARD')) key = 'crypto';
+      else if(sectionLabel?.includes('CURRENCY')) key = 'currency';
+      if(!key) return;
+      span.style.cursor = 'pointer';
+      span.addEventListener('click',()=>{
+        dockExpanded[key] = !dockExpanded[key];
+        span.textContent = dockExpanded[key] ? 'Show less' : 'See all';
+        renderDockMarkets();
+      });
+    });
+  }
+  setupDockSeeAllToggle();
+  // Realtime tick — every 1.8s
+  setInterval(()=>{
+    dockMarkets.forEach(m=>{
+      m.px*=(1+(Math.random()-0.5)*0.0016);
+      m.chg+=(Math.random()-0.5)*0.08;
+      m.dir=m.chg>=0?'up':'dn';
+    });
+    dockCryptos.forEach(c=>{
+      c.px*=(1+(Math.random()-0.5)*0.003);
+      c.chg+=(Math.random()-0.5)*0.12;
+      c.dir=c.chg>=0?'up':'dn';
+    });
+    dockCurrencies.forEach(c=>{
+      c.px*=(1+(Math.random()-0.5)*0.001);
+      c.chg+=(Math.random()-0.5)*0.06;
+      c.dir=c.chg>=0?'up':'dn';
+    });
+    renderDockMarkets();
+  }, 1800);
+
+  /* ===== Live Activity Ticker — consistent with dashboard ===== */
+  const activityItems = [
+    {cls:'upl',ic:'upload',name:'Dataset uploaded',time:'just now'},
+    {cls:'det',ic:'target',name:'Target detected',time:'1 min ago'},
+    {cls:'ok',ic:'check-circle-2',name:'Validation passed',time:'2 min ago'},
+    {cls:'warn',ic:'alert-triangle',name:'Missing values flagged',time:'3 min ago'},
+    {cls:'eml',ic:'mail',name:'New email received',time:'5 min ago'},
+    {cls:'upl',ic:'database',name:'NEXA-DS-2026-0142 registered',time:'7 min ago'},
+    {cls:'det',ic:'cpu',name:'AutoML Training queued',time:'9 min ago'},
+    {cls:'ok',ic:'sparkles',name:'Nexa insight generated',time:'12 min ago'},
+  ];
+  function renderActivity(){
+    const html = activityItems.concat(activityItems).map(a=>`
+      <div class="ai-item ${a.cls}">
+        <span class="ic"><i data-lucide="${a.ic}"></i></span>
+        <span class="name">${a.name}</span>
+        <span class="time">${a.time}</span>
+      </div>`).join('');
+    const el = document.getElementById('activity-list');
+    if(el){ el.innerHTML = html; lucide.createIcons() }
+  }
+  renderActivity();
+  // Rotate every 8s — surface a new fresh event at the front
+  setInterval(()=>{
+    const events = [
+      {cls:'upl',ic:'upload',name:'New upload activity'},
+      {cls:'det',ic:'target',name:'Target re-detected'},
+      {cls:'ok',ic:'check-circle-2',name:'Pipeline check passed'},
+      {cls:'warn',ic:'alert-triangle',name:'Quality alert'},
+      {cls:'det',ic:'cpu',name:'Method recommendation updated'},
+    ];
+    const ev = {...events[Math.floor(Math.random()*events.length)]};
+    ev.time='just now';
+    activityItems.unshift(ev);
+    activityItems.pop();
+    renderActivity();
+  }, 8000);
+
+  /* ===== Pillar dropdown toggle ===== */
+  function togglePillar(which){
+    const map = {target:'listTarget', feature:'listFeature', insight:'listInsight'};
+    const trgMap = {target:'trgTarget', feature:'trgFeature', insight:'trgInsight'};
+    Object.keys(map).forEach(k=>{
+      const list = document.getElementById(map[k]);
+      const trg = document.getElementById(trgMap[k]);
+      if(k===which){
+        const wasOpen = list.classList.contains('show');
+        list.classList.toggle('show', !wasOpen);
+        trg.classList.toggle('open', !wasOpen);
+      } else {
+        list.classList.remove('show');
+        trg.classList.remove('open');
+      }
+    });
+  }
+  function selectTarget(name){
+    if(!state.dataset || !state.dataset.headers.includes(name)) return;
+    state.dataset.target = name;
+    state.dataset.features = state.dataset.headers.filter(h=>h!==name);
+    renderAll();
+  }
+  // Click-outside to close pillars
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.pillar')){
+      document.querySelectorAll('.pillar-list').forEach(l=>l.classList.remove('show'));
+      document.querySelectorAll('.pillar-trigger').forEach(t=>t.classList.remove('open'));
+    }
+  });
+
+  /* ===== Pagination ===== */
+  function getPageSize(rowCount){
+    if(rowCount < 50) return 10;
+    if(rowCount < 500) return 20;
+    return 50;
+  }
+  function renderPage(){
+    if(!state.dataset) return;
+    const d = state.dataset;
+    const pageSize = getPageSize(d.rows);
+    const totalPages = Math.ceil(d.rows / pageSize);
+    const cur = Math.max(1, Math.min(state.currentPage||1, totalPages));
+    state.currentPage = cur;
+    const start = (cur-1) * pageSize;
+    const end = Math.min(start + pageSize, d.rows);
+    const rowsToShow = d.allRows.slice(start, end);
+
+    const body = document.getElementById('previewBody');
+    body.innerHTML = rowsToShow.map(r=>'<tr>'+r.map(c=>`<td>${c||'—'}</td>`).join('')+'</tr>').join('');
+
+    document.getElementById('pgnInfo').textContent =
+      `Showing ${(start+1).toLocaleString()}-${end.toLocaleString()} of ${d.rows.toLocaleString()} rows · ${pageSize}/page`;
+
+    // Build page controls
+    const ctrls = document.getElementById('pgnControls');
+    let html = `<button class="pgn-btn" ${cur===1?'disabled':''} onclick="goToPage(${cur-1})"><i data-lucide="chevron-left"></i></button>`;
+    const showPages = new Set();
+    showPages.add(1);
+    showPages.add(totalPages);
+    for(let p=cur-1; p<=cur+1; p++){ if(p>=1 && p<=totalPages) showPages.add(p) }
+    const sorted = [...showPages].sort((a,b)=>a-b);
+    sorted.forEach((p,i)=>{
+      if(i>0 && p - sorted[i-1] > 1) html += `<span class="pgn-ellipsis">…</span>`;
+      html += `<button class="pgn-btn ${p===cur?'active':''}" onclick="goToPage(${p})">${p}</button>`;
+    });
+    html += `<button class="pgn-btn" ${cur===totalPages?'disabled':''} onclick="goToPage(${cur+1})"><i data-lucide="chevron-right"></i></button>`;
+    ctrls.innerHTML = html;
+    lucide.createIcons();
+  }
+  function goToPage(p){
+    state.currentPage = p;
+    renderPage();
+  }
+
+  function removeFeature(name){
+    if(!state.dataset) return;
+    state.dataset.features = state.dataset.features.filter(f=>f!==name);
+    renderAll();
+  }
+
+  /* ===== File handling ===== */
+  function handleFile(file){
+    if(!file) return;
+    if(file.size > 100*1024*1024){
+      alert('File exceeds 100MB Free tier limit. Upgrade to Pro for unlimited storage.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e=>{
+      const text = e.target.result;
+      let parsed = null;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if(ext==='json') parsed = parseJSON(text);
+      else parsed = parseCSV(text);
+      if(!parsed || parsed.headers.length===0){
+        alert('Unable to parse file. Please ensure it is a valid CSV/TSV/JSON.');
+        return;
+      }
+      const sampleRows = parsed.rows.slice(0,12);
+      // Compute types
+      const types = parsed.headers.map((h,i)=>{
+        const vals = parsed.rows.map(r=>r[i]||'').slice(0,200);
+        return {header:h, type:inferType(vals), values:vals};
+      });
+      // Missing %
+      const totalCells = parsed.rows.length * parsed.headers.length;
+      let missing = 0;
+      parsed.rows.forEach(r=>r.forEach(c=>{ if(c===''||c==null) missing++ }));
+      const missingPct = totalCells ? (missing/totalCells)*100 : 0;
+      // Uniques & duplicates (row-level)
+      const rowSignatures = parsed.rows.map(r=>r.join('||'));
+      const sigSet = new Set(rowSignatures);
+      const uniques = sigSet.size;
+      const duplicates = parsed.rows.length - uniques;
+      // Target detection (with CRISP-DM threshold)
+      const det = detectTargetAndFeatures(parsed.headers, parsed.rows);
+      // Method detection
+      const hasDate = types.some(t=>t.type==='date');
+      const targetType = types.find(t=>t.header===det.target)?.type || 'numeric';
+      const targetVals = parsed.rows.map(r=>r[parsed.headers.indexOf(det.target)]);
+      const uniqueRatio = new Set(targetVals).size / targetVals.length;
+      const method = detectMethod(targetType, hasDate, uniqueRatio);
+
+      state.dataset = {
+        name:file.name,size:file.size,rows:parsed.rows.length,cols:parsed.headers.length,
+        headers:parsed.headers, sampleRows, allRows:parsed.rows, types, missingPct,
+        uniques, duplicates,
+        target:det.target, features:det.features, scored:det.scored, candidates:det.candidates,
+        thresholdInfo:det.thresholdInfo,
+        method, id:genDatasetId(),
+      };
+      state.currentPage = 1;
+      renderAll();
+    };
+    reader.readAsText(file);
+  }
+
+  /* ===== Drag/drop + file input ===== */
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('dragover')});
+  dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop',e=>{
+    e.preventDefault();dropZone.classList.remove('dragover');
+    handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change',e=>handleFile(e.target.files[0]));
+
+  /* ===== Cloud connect placeholder ===== */
+  function connectCloud(provider){
+    alert(`Connect ${provider}\n\nCloud integration is being prepared. To enable real OAuth flow, configure ${provider} app credentials in Settings → Integrations.`);
+  }
+
+  /* ===== Auto / Manual mode ===== */
+  function setMode(mode){
+    state.mode = mode;
+    document.getElementById('modeAuto').classList.toggle('active', mode==='auto');
+    document.getElementById('modeManual').classList.toggle('active', mode==='manual');
+    if(mode==='auto' && state.dataset){
+      // Re-run auto detection
+      const det = detectTargetAndFeatures(state.dataset.headers, state.dataset.sampleRows);
+      state.dataset.target = det.target;
+      state.dataset.features = det.features;
+      renderAll();
+    } else if(mode==='manual'){
+      // Show simple manual override prompt
+      const newY = prompt('Enter the column name to use as Target Variable (Y):', state.dataset?.target||'');
+      if(newY && state.dataset && state.dataset.headers.includes(newY)){
+        state.dataset.target = newY;
+        state.dataset.features = state.dataset.headers.filter(h=>h!==newY);
+        renderAll();
+      }
+    }
+  }
+
+  /* ===== Continue button ===== */
+  document.getElementById('continueBtn').addEventListener('click',()=>{
+    if(!state.dataset) return;
+    sessionStorage.setItem('nexa_dataset', JSON.stringify({
+      id:state.dataset.id, name:state.dataset.name, target:state.dataset.target,
+      features:state.dataset.features, method:state.dataset.method.name
+    }));
+    alert(`Dataset registered: ${state.dataset.id}\n\nProceeding to Method Selection (next stage in Dataset Journey).`);
+    // Future: window.location = 'method-selection.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "_description": "Example structured output from Nexa AI Agent following Nexlytics XAI principle",
+  "_format_reference": "Nexlytics Spec - AI ENGINE (NEXA) section",
+
+  "DATA_SUMMARY": "Profiled 1500 rows × 11 columns. Type distribution: 4 numerical, 4 categorical, 1 datetime, 1 boolean, 1 text (transaction_id). Total missing values: 30 (mostly in 'region' field at 2% missing rate). Date range covers 120 days from January 2025 to April 2025.",
+
+  "DETECTED_TARGET_VARIABLE": "total_amount",
+
+  "SELECTED_METHOD": "random_forest_regressor",
+
+  "WHY_THIS_METHOD": "The target variable 'total_amount' is continuous numerical (revenue values), making this a regression problem. Random Forest was selected over Linear Regression because: (1) the dataset has 1500 rows which is large enough to leverage ensemble robustness without overfitting, (2) the relationships between features (product, region, channel, segment, quantity) are likely non-linear which Random Forest handles natively, (3) Random Forest provides feature importance scores which align with the Explainable AI principle of Nexlytics. Reference: Hastie, Tibshirani & Friedman (2009) on supervised learning.",
+
+  "WHY_NOT_OTHER_METHODS": "Linear Regression: rejected because relationships between categorical channels/segments and revenue are typically non-linear. ARIMA Forecasting: not selected because the goal is to model relationships not predict future time periods (objective is 'auto' which inferred regression). Isolation Forest: anomaly detection inappropriate when target is specified for prediction. Logistic Regression: only suitable for classification, not continuous targets.",
+
+  "MODEL_RESULT": "rmse_test=2845126.34, mae_test=1832415.21, r2_test=0.823, n_train=1200, n_test=300. Top features by importance: unit_price (0.42), quantity (0.31), product (0.18), discount_pct (0.05), channel (0.04).",
+
+  "INSIGHT": "The Random Forest model shows strong predictive performance on 'total_amount' with R² = 0.823 and RMSE = Rp 2,845,126. This means the model explains approximately 82% of the variance in revenue on unseen data. Unit price and quantity are the dominant drivers of total revenue, accounting for 73% of model importance combined. Product type contributes 18%, suggesting that pricing strategy and bundle size are more impactful than which specific product is sold.",
+
+  "RECOMMENDATION": "The model is reliable enough for production use cases including revenue forecasting and what-if pricing analysis. Suggested actions: (1) Use the model to simulate revenue impact of price changes per product. (2) Monitor anomalies where actual revenue deviates >2 standard deviations from predicted. (3) Re-train monthly to capture seasonal patterns and new products. (4) Investigate whether channel performance can be improved through pricing experiments.",
+
+  "CONFIDENCE_SCORE": "0.82",
+
+  "_method_monitor_trace": [
+    {"step": "profiling", "method": "DataProfiler", "duration_ms": 124},
+    {"step": "target_detection", "method": "total_amount (auto)", "duration_ms": 8},
+    {"step": "model_selection", "method": "random_forest_regressor", "duration_ms": 12},
+    {"step": "training", "method": "RandomForestRegressor.fit", "duration_ms": 1843},
+    {"step": "evaluation", "method": "Insight generation", "duration_ms": 5}
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Setting up your workspace — Nexlytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#070b14;--card:#0f1525;--border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.14);--text:#e5e7eb;--muted:#9ca3af;--dim:#6b7280;
+}
+html,body{height:100%}
+body{
+  font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;display:grid;place-items:center;padding:32px 16px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 700px at 80% 0%,rgba(34,211,238,.10),transparent 60%),
+    radial-gradient(900px 700px at 0% 100%,rgba(192,38,211,.10),transparent 60%);
+}
+.curve-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4}
+.curve-bg svg{width:100%;height:100%}
+
+.card{
+  width:100%;max-width:440px;
+  background:linear-gradient(180deg,#0f1525,#0a0f1d);
+  border:1px solid var(--border-strong);
+  border-radius:24px;padding:32px 32px 28px;
+  box-shadow:0 60px 120px -40px rgba(99,102,241,.25),0 0 0 1px rgba(99,102,241,.06);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:24px;
+  background:linear-gradient(135deg,rgba(192,38,211,.10),transparent 50%,rgba(34,211,238,.08));
+  opacity:.6;pointer-events:none;
+}
+.brand{display:flex;justify-content:center;margin:-16px 0 6px;position:relative}
+.brand img{height:140px;max-width:100%;width:auto;object-fit:contain;mix-blend-mode:lighten;image-rendering:-webkit-optimize-contrast}
+
+.rocket-wrap{
+  display:flex;justify-content:center;margin:14px 0 18px;position:relative;
+}
+.rocket-wrap svg{width:64px;height:64px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.title{
+  text-align:center;font-size:22px;font-weight:700;color:#fff;letter-spacing:-.4px;
+  margin-bottom:6px;position:relative;
+}
+.subtitle{text-align:center;font-size:13.5px;color:var(--muted);position:relative;margin-bottom:18px}
+
+/* Progress bar */
+.progress-wrap{margin:0 0 6px;position:relative}
+.progress-bar{
+  width:100%;height:14px;background:#0a0f1d;border:1px solid var(--border);
+  border-radius:99px;overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#c026d3,#7c3aed,#3b82f6,#22d3ee);
+  background-size:200% 100%;
+  transition:width .4s ease;
+  animation:flow 2.5s linear infinite;
+}
+@keyframes flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.progress-bar::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(0,0,0,.15) 0 8px,transparent 8px 16px);
+  animation:stripe 1.6s linear infinite;
+  border-radius:99px;
+  pointer-events:none;
+}
+@keyframes stripe{0%{background-position:0 0}100%{background-position:32px 0}}
+.progress-num{
+  text-align:right;font-family:'Inter',sans-serif;
+  font-size:13px;font-weight:700;color:#fff;margin-top:6px;
+}
+
+/* Process list */
+.section-title{
+  font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#a78bfa;
+  text-transform:uppercase;margin:18px 0 10px;display:flex;align-items:center;gap:6px;position:relative;
+}
+.section-title svg{width:14px;height:14px}
+.proc-list{display:flex;flex-direction:column;gap:10px;position:relative}
+.proc-row{
+  display:flex;align-items:center;gap:10px;font-size:13px;
+}
+.proc-row .ic{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:rgba(255,255,255,.04);border:1px solid var(--border-strong);
+  transition:.3s;
+}
+.proc-row .ic svg{width:13px;height:13px;color:var(--muted)}
+.proc-row.done .ic{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.4)}
+.proc-row.done .ic svg{color:#4ade80}
+.proc-row.active .ic{
+  background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5);
+}
+.proc-row.active .ic svg{color:#a78bfa;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proc-row.done .lbl{color:#fff}
+.proc-row.active .lbl{color:#fff;font-weight:600}
+.proc-row .lbl{color:var(--muted);transition:.2s}
+
+/* Insight box */
+.insight{
+  margin-top:18px;padding:12px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(34,211,238,.05));
+  border:1px solid rgba(139,92,246,.2);position:relative;
+}
+.insight .head{
+  font-size:11px;font-weight:700;letter-spacing:.6px;color:#c4b5fd;
+  display:flex;align-items:center;gap:5px;margin-bottom:5px;text-transform:uppercase;
+}
+.insight .head svg{width:12px;height:12px}
+.insight p{font-size:12.5px;color:var(--muted);line-height:1.5;font-style:italic}
+</style>
+</head>
+<body>
+<div class="curve-bg">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="rgba(34,211,238,.08)" stroke-width="1.5" fill="none">
+      <path d="M-100 200 Q 300 150 600 350 T 1500 250"/>
+      <path d="M-100 400 Q 300 350 600 550 T 1500 450"/>
+      <path d="M-100 600 Q 300 550 600 750 T 1500 650"/>
+    </g>
+  </svg>
+</div>
+
+<div class="card">
+  <div class="brand"><img src="LOGO%20FINAL.png" alt="Nexlytics"></div>
+
+  <div class="rocket-wrap">
+    <svg viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a78bfa"/>
+          <stop offset="1" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6 C 22 14 16 26 16 38 L 16 46 L 24 46 L 24 38 C 24 30 28 22 32 18 C 36 22 40 30 40 38 L 40 46 L 48 46 L 48 38 C 48 26 42 14 32 6 Z" fill="url(#rg)" stroke="#fff" stroke-opacity=".15" stroke-width=".8"/>
+      <circle cx="32" cy="28" r="4" fill="#0f1525" stroke="#22d3ee" stroke-width="1.5"/>
+      <path d="M16 46 L 12 56 L 20 50 Z" fill="#f59e0b"/>
+      <path d="M48 46 L 52 56 L 44 50 Z" fill="#f59e0b"/>
+      <path d="M28 50 L 32 60 L 36 50 Z" fill="#ef4444"/>
+    </svg>
+  </div>
+
+  <div class="title">Setting up your workspace</div>
+  <div class="subtitle">Preparing your personalized dashboard...</div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-num"><span id="progressNum">0</span>%</div>
+  </div>
+
+  <div class="section-title"><i data-lucide="list-checks"></i>Current Process</div>
+  <div class="proc-list" id="procList">
+    <div class="proc-row" data-step="0"><div class="ic"><i data-lucide="circle"></i></div><div class="lbl">Creating your account</div></div>
+    <div class="proc-row" data-step="1"><div class="ic"><i data-lucide="circle"></i></div><div class="lbl">Initializing system</div></div>
+    <div class="proc-row" data-step="2"><div class="ic"><i data-lucide="circle"></i></div><div class="lbl">Connecting data source</div></div>
+    <div class="proc-row" data-step="3"><div class="ic"><i data-lucide="circle"></i></div><div class="lbl">Generating dashboard</div></div>
+    <div class="proc-row" data-step="4"><div class="ic"><i data-lucide="circle"></i></div><div class="lbl">Activating AI insight</div></div>
+  </div>
+
+  <div class="insight">
+    <div class="head"><i data-lucide="lightbulb"></i>What's happening</div>
+    <p>"We are analyzing your data and preparing real-time insights for your business."</p>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  const fill = document.getElementById('progressFill');
+  const num = document.getElementById('progressNum');
+  const rows = document.querySelectorAll('.proc-row');
+
+  // Progress animation: 0 to 100% in ~7 seconds
+  // Step transitions at 0%, 20%, 40%, 60%, 80%, 100%
+  let progress = 0;
+  let activeStep = 0;
+
+  function setActiveStep(idx){
+    rows.forEach((r, i)=>{
+      r.classList.remove('active','done');
+      const ic = r.querySelector('.ic');
+      if(i < idx){
+        r.classList.add('done');
+        ic.innerHTML = '<i data-lucide="check"></i>';
+      } else if(i === idx){
+        r.classList.add('active');
+        ic.innerHTML = '<i data-lucide="loader-2"></i>';
+      } else {
+        ic.innerHTML = '<i data-lucide="circle"></i>';
+      }
+    });
+    lucide.createIcons();
+  }
+
+  setActiveStep(0);
+
+  const total = 7000; // ms
+  const start = Date.now();
+  function tick(){
+    const elapsed = Date.now() - start;
+    progress = Math.min(100, Math.round((elapsed/total)*100));
+    fill.style.width = progress + '%';
+    num.textContent = progress;
+
+    const newStep = Math.min(4, Math.floor(progress/20));
+    if(newStep !== activeStep){
+      activeStep = newStep;
+      setActiveStep(activeStep);
+    }
+
+    if(progress < 100){
+      requestAnimationFrame(tick);
+    } else {
+      // All done — mark final step done and redirect
+      rows.forEach(r=>{
+        r.classList.remove('active');
+        r.classList.add('done');
+        r.querySelector('.ic').innerHTML = '<i data-lucide="check"></i>';
+      });
+      lucide.createIcons();
+      setTimeout(()=> window.location='dashboard.html', 700);
+    }
+  }
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>
